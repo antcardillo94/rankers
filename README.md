@@ -12,6 +12,7 @@ One-page marketing site for Rankers, a local SEO agency. A single self-contained
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icon set built from the pin mark |
 | `robots.txt`, `sitemap.xml` | Crawl files, single URL |
 | `vercel.json` | Headers, cache rules, clean URLs, and the www to apex redirect |
+| `api/contact.js` | Serverless contact form handler, sends leads via Resend |
 | `.vercelignore` | Files that should not be served on the deployment |
 
 ## Editing
@@ -37,6 +38,19 @@ Examples:
 - Plausible: append `https://plausible.io` to both `script-src` and `connect-src`.
 - Fathom: append `https://cdn.usefathom.com` to `script-src`.
 - Cal.com inline embed: append `https://app.cal.com` to `script-src` and add a new `frame-src https://app.cal.com https://cal.com;` directive, because `default-src 'self'` currently blocks third-party iframes.
+
+## Contact form
+
+The form in the final CTA posts JSON to `/api/contact`, a Vercel Node function that emails the lead to hello@rankers.so through Resend with reply-to set to the submitter.
+
+Setup it needs once:
+
+1. Create a Resend account and API key, then add it in Vercel: project Settings, Environment Variables, name `RESEND_API_KEY`, all environments. The key lives only there, never in the repo. Until it is set, the endpoint returns a 500 with "not configured" and the form falls back to offering the mailto link.
+2. Verify rankers.so as a sending domain in Resend (Domains, Add domain) and add the DNS records it shows. Without this, Resend refuses to send from hello@rankers.so.
+
+Spam handling is same-origin only, so the CSP stays untouched: a hidden honeypot field (filled means silently dropped), a minimum three second time-to-submit, and per-IP rate limiting of five requests per ten minutes. The rate limit is in memory per warm function instance, which is fine as a nuisance brake but not a hard guarantee across instances.
+
+Server-side validation rejects missing name, business, or email and malformed emails with a JSON error the front end shows inline.
 
 ## Deploying
 

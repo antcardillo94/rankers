@@ -264,6 +264,35 @@ section{padding:104px 0}
 .stop h3{margin-bottom:11px}
 .stop p{color:var(--muted);font-size:.96rem}
 
+/* packages */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.price{
+  background:#fff;border:1px solid var(--line);border-radius:5px;padding:34px 30px;
+  display:flex;flex-direction:column;
+}
+.price-feature{border:2px solid var(--ink);position:relative}
+.price-flag{
+  position:absolute;top:-11px;left:30px;background:var(--amber);color:#20160A;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:2px;
+}
+.price h3{font-size:1.06rem;margin-bottom:8px}
+.price-for{color:var(--muted);font-size:.9rem;min-height:44px}
+.price ul{list-style:none;padding:0;margin:24px 0 28px;flex:1}
+.price li{
+  font-size:.93rem;padding:9px 0 9px 26px;position:relative;border-top:1px solid var(--line);
+  color:#243645;
+}
+.price li:first-child{border-top:none}
+.price li::before{
+  content:"";position:absolute;left:2px;top:16px;width:10px;height:10px;border-radius:2px;
+  background:var(--green);
+}
+.price .btn{width:100%}
+.price-note{
+  font-family:var(--mono);font-size:.76rem;color:var(--muted);text-align:center;margin-top:28px;
+}
+
 /* faq */
 .faq-wrap{max-width:820px}
 details{border-top:1px solid var(--line)}
@@ -302,6 +331,31 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg);
 }
 
+/* lead form */
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-full{grid-column:1/-1}
+.field label{font-size:.88rem;font-weight:500;color:#C3D3DE}
+.field input,.field textarea{
+  font:inherit;font-size:.95rem;line-height:1.4;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:3px;padding:11px 12px;width:100%;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:2px}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--amber-deep)}
+.field-err{font-size:.82rem;color:var(--amber);display:none}
+.field-err.show{display:block}
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+.form-foot .btn[disabled]{opacity:.65;cursor:default;transform:none}
+.form-status{grid-column:1/-1;font-size:.95rem;color:#C3D3DE;margin-top:0}
+.form-status:empty{display:none}
+.form-status a{color:var(--amber)}
+.form-ok{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:5px;padding:32px;margin-top:32px}
+.form-ok:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.form-ok h3{color:#fff;margin-bottom:10px}
+.form-ok p{color:#C3D3DE;font-size:.98rem;margin-top:0}
+
 /* footer */
 .foot{background:var(--ink);color:#8FA3B3;border-top:1px solid var(--line-dark);padding:44px 0}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -323,6 +377,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
 }
 @media(max-width:820px){
   .svc-grid{grid-template-columns:1fr;gap:0}
+  .price-grid{grid-template-columns:1fr}
   .route{grid-template-columns:1fr;gap:34px}
   .route::before{display:none}
   .stop{padding-top:0;padding-left:40px}
@@ -338,6 +393,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   .pack-row{height:70px;padding:0 11px}
   .biz-name{font-size:.94rem}
   .you-tag{display:none}
+  .lead-form{grid-template-columns:1fr}
   .foot-in{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
@@ -384,6 +440,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <a href="#who">Who we help</a>
       <a href="#services">What we do</a>
       <a href="#process">Process</a>
+      <a href="#packages">Packages</a>
       <a href="#faq">FAQ</a>
       <a href="#book" class="btn btn-primary btn-sm nav-cta">Book a call</a>
     </div>
@@ -586,7 +643,61 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   </div>
 </section>
 
-<section id="faq" class="band-light">
+<section id="packages" class="band-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Packages</p>
+      <h2>Three ways to work together</h2>
+      <p>Pricing depends on how many locations you run and how wide your service area is, quoted after the audit.</p>
+    </div>
+    <div class="price-grid reveal">
+      <div class="price">
+        <h3>Foundation</h3>
+        <p class="price-for">One location that needs the fundamentals done properly.</p>
+        <ul>
+          <li>Google Business Profile rebuild and ongoing management</li>
+          <li>Citation audit and cleanup across the directories that feed Google</li>
+          <li>Local technical fixes and LocalBusiness schema</li>
+          <li>Review request flow built and running</li>
+          <li>Core service pages written and live</li>
+          <li>Monthly report and call</li>
+        </ul>
+        <a href="#book" class="btn btn-dark">Book a call</a>
+      </div>
+      <div class="price price-feature">
+        <span class="price-flag">Most common</span>
+        <h3>Radius</h3>
+        <p class="price-for">One location competing across a real service area.</p>
+        <ul>
+          <li>Everything in Foundation</li>
+          <li>Four service and city pages a month</li>
+          <li>Local link building through chambers, suppliers, and trade associations</li>
+          <li>AI search visibility: entity consistency, structured data, and citation seeding</li>
+          <li>Review response handling</li>
+          <li>Grid rank tracking across every zip code you serve</li>
+        </ul>
+        <a href="#book" class="btn btn-primary">Book a call</a>
+      </div>
+      <div class="price">
+        <h3>Territory</h3>
+        <p class="price-for">Multiple locations, franchises, or a footprint spanning regions.</p>
+        <ul>
+          <li>Everything in Radius</li>
+          <li>Every profile managed at scale</li>
+          <li>Location page templates and rollout</li>
+          <li>Bulk listing management and duplicate suppression</li>
+          <li>Reporting rolled up by location and region</li>
+          <li>Competitor position monitoring</li>
+          <li>Twice-monthly calls</li>
+        </ul>
+        <a href="#book" class="btn btn-dark">Book a call</a>
+      </div>
+    </div>
+    <p class="price-note">Franchise and enterprise pricing on request.</p>
+  </div>
+</section>
+
+<section id="faq">
   <div class="wrap faq-wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Questions</p>
@@ -594,36 +705,36 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
     </div>
     <div class="reveal">
       <details>
+        <summary>Why do competitors with worse reviews outrank me?</summary>
+        <p>Google weighs three things in the map pack: proximity to the searcher, relevance of your profile to what they typed, and prominence. Reviews are one input into prominence. A competitor with half your review count can still beat you on category selection, service listings, or a cleaner citation footprint. Those are all fixable, and they are usually where we start.</p>
+      </details>
+      <details>
+        <summary>I search my own business and I come up first. Isn't that fine?</summary>
+        <p>That is the most common false positive in local search. Google personalizes results by location and search history, so standing in your own shop searching your own name is the easiest test there is to pass. What matters is where you land for someone two towns over searching a service instead of a brand. We measure position on a grid across your entire service area, and it is usually a different picture.</p>
+      </details>
+      <details>
         <summary>How long before I see results?</summary>
-        <p>Profile and listing fixes can move map pack position in two to six weeks because they correct data Google already has. Ranking a new city page in organic results usually takes three to five months. Anyone promising page one in thirty days is either lying or counting a keyword nobody searches.</p>
+        <p>Profile and listing corrections can move map pack position in two to six weeks, because they fix data Google already has. Ranking a new city page in organic results takes three to five months. Anyone promising page one in thirty days is counting a keyword nobody searches.</p>
+      </details>
+      <details>
+        <summary>Can you rank me in towns where I have no office?</summary>
+        <p>Partly, and the limit is worth being honest about. Map pack results are tied to a physical address, so you will not appear in the three-pack in a town twenty miles out. What you can win is the organic results directly below it, which is exactly what a service area page is built for. Those searches often carry the bigger jobs anyway.</p>
       </details>
       <details>
         <summary>What does this cost?</summary>
-        <p>We work on monthly retainers, priced on the number of locations and the size of your service area. You get a firm quote after the audit, so the price reflects the actual work. There is no long contract.</p>
+        <p>Monthly retainers, priced on how many locations you run and how wide your service area is. We quote after the audit so the number reflects real scope instead of a guess. Nothing longer than the first ninety days is committed.</p>
       </details>
       <details>
-        <summary>Do you only work with businesses in Rhode Island?</summary>
-        <p>No. We are based in Providence and work with businesses across the US. Local SEO is done remotely, and the only thing that has to be local is your customer base.</p>
+        <summary>Does any of this still matter if AI is answering the searches?</summary>
+        <p>More than it did before. ChatGPT, Gemini, and AI Overviews pull from the same sources Google does: your profile, your citations, review platforms, and the structured data on your site. The businesses getting named in AI answers are the ones with a clean and consistent footprint across all of them. Same work, a few extra steps.</p>
       </details>
       <details>
         <summary>What access do you need from me?</summary>
-        <p>Manager access to your Google Business Profile, plus Google Analytics, Search Console, and your website CMS. You stay the owner of every account. We never take ownership of a profile, and you keep everything if we part ways.</p>
-      </details>
-      <details>
-        <summary>Do you write the content or do I?</summary>
-        <p>We do. Service and city pages are written in-house, then sent to you for review before publishing. For regulated categories like banking and healthcare, we build in a compliance review step.</p>
-      </details>
-      <details>
-        <summary>Is there a contract?</summary>
-        <p>The first 90 days are committed because that is how long the foundation work takes to show up. After that it is month to month with 30 days notice.</p>
-      </details>
-      <details>
-        <summary>How do you report on results?</summary>
-        <p>A monthly report covering map pack position across your service area, calls and direction requests from your profile, form fills, and organic traffic to money pages. Rankings are context. Calls are the number.</p>
+        <p>Manager access to your Google Business Profile, plus Analytics, Search Console, and your CMS. You stay the owner of every account. We never take ownership of a profile, and everything stays yours if we part ways.</p>
       </details>
       <details>
         <summary>What if I already have an agency?</summary>
-        <p>Start with the audit. It will tell you plainly whether what you are paying for is working, and you can take that report anywhere, including back to your current agency.</p>
+        <p>Start with the audit. It will tell you plainly whether what you are paying for is working, and the report is yours to take anywhere, including back to your current agency.</p>
       </details>
     </div>
   </div>
@@ -635,10 +746,45 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <p class="eyebrow">Free 20-minute call</p>
       <h2>Find out where you rank right now</h2>
       <p>Send your business name and the towns you serve. We will pull your current map pack position across your service area before we talk, and walk you through it on the call. No deck, no pitch, and you keep the report either way.</p>
-      <div class="cta-actions">
-        <a href="mailto:hello@rankers.so" class="btn btn-primary">Email hello@rankers.so</a>
-        <a href="mailto:hello@rankers.so?subject=Book%20a%20call" class="btn btn-ghost">Book a time</a>
-      </div>
+      <form class="lead-form" id="lead-form" method="post" action="/api/contact" novalidate>
+        <div class="field">
+          <label for="lf-name">Name *</label>
+          <input id="lf-name" name="name" type="text" autocomplete="name" required aria-describedby="lf-name-err">
+          <p class="field-err" id="lf-name-err">Enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="lf-business">Business name *</label>
+          <input id="lf-business" name="business" type="text" autocomplete="organization" required aria-describedby="lf-business-err">
+          <p class="field-err" id="lf-business-err">Enter your business name.</p>
+        </div>
+        <div class="field">
+          <label for="lf-email">Email *</label>
+          <input id="lf-email" name="email" type="email" autocomplete="email" required aria-describedby="lf-email-err">
+          <p class="field-err" id="lf-email-err">Enter a valid email address.</p>
+        </div>
+        <div class="field">
+          <label for="lf-website">Website</label>
+          <input id="lf-website" name="website" type="url" autocomplete="url" placeholder="https://" aria-describedby="lf-website-err">
+          <p class="field-err" id="lf-website-err">Enter a full URL starting with https, or leave it empty.</p>
+        </div>
+        <div class="field field-full">
+          <label for="lf-towns">Towns or cities you serve</label>
+          <input id="lf-towns" name="towns" type="text">
+        </div>
+        <div class="field field-full">
+          <label for="lf-message">Message</label>
+          <textarea id="lf-message" name="message"></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="lf-company">Leave this field empty</label>
+          <input id="lf-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary" id="lf-submit">Send</button>
+          <a href="#" class="btn btn-ghost">Book a time</a>
+        </div>
+        <p class="form-status" id="lf-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="checklist">
       <h3>What you get on the call</h3>
@@ -667,6 +813,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
     <div class="foot-links">
       <a href="#who">Who we help</a>
       <a href="#services">What we do</a>
+      <a href="#packages">Packages</a>
       <a href="mailto:hello@rankers.so">Contact</a>
     </div>
     <p class="foot-copy">© 2026 Rankers · Providence, RI</p>
@@ -714,6 +861,93 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
     targets.forEach(function(t){ io.observe(t); });
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+  var form = document.getElementById('lead-form');
+  if (form) {
+    var t0 = Date.now();
+    var statusEl = document.getElementById('lf-status');
+    var submitBtn = document.getElementById('lf-submit');
+
+    function field(id){ return document.getElementById(id); }
+
+    function setError(input, on){
+      var err = document.getElementById(input.id + '-err');
+      if (on) {
+        input.setAttribute('aria-invalid', 'true');
+        if (err) err.classList.add('show');
+      } else {
+        input.removeAttribute('aria-invalid');
+        if (err) err.classList.remove('show');
+      }
+    }
+
+    function validate(){
+      var firstBad = null;
+      [field('lf-name'), field('lf-business'), field('lf-email'), field('lf-website')].forEach(function(input){
+        var bad = !input.checkValidity() || (input.required && !input.value.trim());
+        setError(input, bad);
+        if (bad && !firstBad) firstBad = input;
+      });
+      if (firstBad) firstBad.focus();
+      return !firstBad;
+    }
+
+    function fail(message){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send';
+      statusEl.innerHTML = '';
+      statusEl.appendChild(document.createTextNode((message || 'Something went wrong and the message did not send.') + ' You can also email '));
+      var a = document.createElement('a');
+      a.href = 'mailto:hello@rankers.so';
+      a.textContent = 'hello@rankers.so';
+      statusEl.appendChild(a);
+      statusEl.appendChild(document.createTextNode(' directly.'));
+    }
+
+    function succeed(name){
+      var ok = document.createElement('div');
+      ok.className = 'form-ok';
+      ok.setAttribute('tabindex', '-1');
+      var h = document.createElement('h3');
+      h.textContent = 'Request received';
+      var p = document.createElement('p');
+      p.textContent = 'Thanks' + (name ? ', ' + name : '') + '. We will pull your map pack positions and reply from hello@rankers.so within one business day.';
+      ok.appendChild(h);
+      ok.appendChild(p);
+      form.parentNode.replaceChild(ok, form);
+      ok.focus();
+    }
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (!validate()) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.textContent = '';
+      var payload = {
+        name: field('lf-name').value.trim(),
+        business: field('lf-business').value.trim(),
+        email: field('lf-email').value.trim(),
+        website: field('lf-website').value.trim(),
+        towns: field('lf-towns').value.trim(),
+        message: field('lf-message').value.trim(),
+        company: field('lf-company').value,
+        elapsed: Date.now() - t0
+      };
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        return r.json().then(function(d){ return { ok: r.ok, data: d }; }, function(){ return { ok: false, data: {} }; });
+      }).then(function(res){
+        if (res.ok) succeed(payload.name);
+        else fail(res.data && res.data.error);
+      }).catch(function(){
+        fail('The request did not go through.');
+      });
+    });
   }
 })();
 </script>
