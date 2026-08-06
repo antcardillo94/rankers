@@ -5,10 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local SEO Agency for Home Services, Banks &amp; Local Brands | Rankers</title>
 <meta name="description" content="Rankers is a local SEO agency that gets home services companies, banks, and multi-location brands into the top three map results in every town they serve.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Overpass:wght@600;700;800;900&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://rankers.so/">
+<meta name="theme-color" content="#0D1A29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rankers">
+<meta property="og:url" content="https://rankers.so/">
+<meta property="og:title" content="Local SEO Agency for Home Services, Banks &amp; Local Brands | Rankers">
+<meta property="og:description" content="Rankers is a local SEO agency that gets home services companies, banks, and multi-location brands into the top three map results in every town they serve.">
+<meta property="og:image" content="https://rankers.so/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rankers. Local SEO for businesses that serve a service area.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local SEO Agency for Home Services, Banks &amp; Local Brands | Rankers">
+<meta name="twitter:description" content="Rankers is a local SEO agency that gets home services companies, banks, and multi-location brands into the top three map results in every town they serve.">
+<meta name="twitter:image" content="https://rankers.so/og-default.png">
+<meta name="twitter:image:alt" content="Rankers. Local SEO for businesses that serve a service area.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{
+  font-family:"Overpass";
+  font-style:normal;
+  font-weight:700 900;
+  font-display:swap;
+  src:url(/fonts/overpass-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Public Sans";
+  font-style:normal;
+  font-weight:400 500;
+  font-display:swap;
+  src:url(/fonts/public-sans-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 :root{
   --ink:#0D1A29;
   --ink-2:#152738;
@@ -227,40 +270,6 @@ section{padding:104px 0}
 .stop h3{margin-bottom:11px}
 .stop p{color:var(--muted);font-size:.96rem}
 
-/* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.price{
-  background:#fff;border:1px solid var(--line);border-radius:5px;padding:34px 30px;
-  display:flex;flex-direction:column;
-}
-.price-feature{border:2px solid var(--ink);position:relative}
-.price-flag{
-  position:absolute;top:-11px;left:30px;background:var(--amber);color:#20160A;
-  font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
-  padding:4px 10px;border-radius:2px;
-}
-.price h3{font-size:1.06rem;margin-bottom:8px}
-.price-for{color:var(--muted);font-size:.9rem;min-height:44px}
-.price-tag{
-  font-family:var(--display);font-weight:900;font-size:2.5rem;letter-spacing:-0.04em;
-  margin:20px 0 4px;line-height:1;
-}
-.price-tag span{font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:0}
-.price ul{list-style:none;padding:0;margin:24px 0 28px;flex:1}
-.price li{
-  font-size:.93rem;padding:9px 0 9px 26px;position:relative;border-top:1px solid var(--line);
-  color:#243645;
-}
-.price li:first-child{border-top:none}
-.price li::before{
-  content:"";position:absolute;left:2px;top:16px;width:10px;height:10px;border-radius:2px;
-  background:var(--green);
-}
-.price .btn{width:100%}
-.price-note{
-  font-family:var(--mono);font-size:.76rem;color:var(--muted);text-align:center;margin-top:28px;
-}
-
 /* faq */
 .faq-wrap{max-width:820px}
 details{border-top:1px solid var(--line)}
@@ -320,7 +329,6 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
 }
 @media(max-width:820px){
   .svc-grid{grid-template-columns:1fr;gap:0}
-  .price-grid{grid-template-columns:1fr}
   .proof-grid{grid-template-columns:1fr}
   .proof-item{border-right:none;border-bottom:1px solid var(--line-dark)}
   .route{grid-template-columns:1fr;gap:34px}
@@ -362,7 +370,6 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <a href="#who">Who we help</a>
       <a href="#services">What we do</a>
       <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#book" class="btn btn-primary btn-sm nav-cta">Book a call</a>
     </div>
@@ -582,62 +589,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   </div>
 </section>
 
-<section id="pricing" class="band-light">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Pricing</p>
-      <h2>Flat monthly, no long contract</h2>
-      <p>Month to month after the first 90 days. Cancel with 30 days notice and keep everything we built.</p>
-    </div>
-    <div class="price-grid reveal">
-      <div class="price">
-        <h3>Local audit</h3>
-        <p class="price-for">A one-time teardown if you want the plan before the partner.</p>
-        <div class="price-tag">$2,000</div>
-        <ul>
-          <li>Grid ranking report by zip code</li>
-          <li>Profile and listings audit</li>
-          <li>Top three competitor teardown</li>
-          <li>Prioritized 90-day fix list</li>
-          <li>Walkthrough call</li>
-        </ul>
-        <a href="#book" class="btn btn-dark">Request an audit</a>
-      </div>
-      <div class="price price-feature">
-        <span class="price-flag">Most common</span>
-        <h3>Single location</h3>
-        <p class="price-for">One business, one service area, everything handled.</p>
-        <div class="price-tag">$1,800<span>/mo</span></div>
-        <ul>
-          <li>Profile management and posts</li>
-          <li>Four service or city pages a month</li>
-          <li>Citation cleanup and building</li>
-          <li>Local link outreach</li>
-          <li>Review generation flow</li>
-          <li>Monthly report and call</li>
-        </ul>
-        <a href="#book" class="btn btn-primary">Book a call</a>
-      </div>
-      <div class="price">
-        <h3>Multi-location</h3>
-        <p class="price-for">Several branches, franchises, or a wide service radius.</p>
-        <div class="price-tag">$4,000<span>/mo</span></div>
-        <ul>
-          <li>Everything in single location</li>
-          <li>All profiles managed at scale</li>
-          <li>Location page templates and rollout</li>
-          <li>Bulk listing management</li>
-          <li>Reporting rolled up by region</li>
-          <li>Twice-monthly calls</li>
-        </ul>
-        <a href="#book" class="btn btn-dark">Book a call</a>
-      </div>
-    </div>
-    <p class="price-note">Franchise and enterprise pricing on request.</p>
-  </div>
-</section>
-
-<section id="faq">
+<section id="faq" class="band-light">
   <div class="wrap faq-wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Questions</p>
@@ -647,6 +599,10 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <details>
         <summary>How long before I see results?</summary>
         <p>Profile and listing fixes can move map pack position in two to six weeks because they correct data Google already has. Ranking a new city page in organic results usually takes three to five months. Anyone promising page one in thirty days is either lying or counting a keyword nobody searches.</p>
+      </details>
+      <details>
+        <summary>What does this cost?</summary>
+        <p>We work on monthly retainers, priced on the number of locations and the size of your service area. You get a firm quote after the audit, so the price reflects the actual work. There is no long contract.</p>
       </details>
       <details>
         <summary>Do you only work with businesses in Rhode Island?</summary>
@@ -712,7 +668,6 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
     <div class="foot-links">
       <a href="#who">Who we help</a>
       <a href="#services">What we do</a>
-      <a href="#pricing">Pricing</a>
       <a href="mailto:hello@rankers.so">Contact</a>
     </div>
     <p class="foot-copy">© 2026 Rankers · Providence, RI</p>
