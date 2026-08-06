@@ -138,6 +138,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 }
 .nav-links a:hover{color:var(--amber)}
 .nav-cta{margin-left:6px}
+.nav-links a.nav-cta,.nav-links a.nav-cta:hover{color:#20160A}
 
 /* ---------- hero ---------- */
 .hero{background:var(--ink);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
@@ -156,7 +157,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* ---------- map card (signature) ---------- */
 .mapcard{
-  background:var(--card);border-radius:6px;position:relative;
+  background:var(--card);color:var(--ink);border-radius:6px;position:relative;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
   overflow:hidden;
 }
@@ -221,7 +222,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* ---------- proof strip ---------- */
 .proof{background:var(--ink-2);color:#fff;padding:0}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line-dark)}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid var(--line-dark)}
 .proof-item{padding:34px 30px;border-right:1px solid var(--line-dark)}
 .proof-num{font-family:var(--display);font-weight:800;font-size:2.1rem;color:var(--amber);letter-spacing:-0.03em;line-height:1}
 .proof-label{color:#A6BBC9;font-size:.92rem;margin-top:10px;line-height:1.45}
@@ -354,6 +355,28 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Rankers",
+  "url": "https://rankers.so/",
+  "logo": "https://rankers.so/apple-touch-icon.png",
+  "image": "https://rankers.so/og-default.png",
+  "description": "Rankers is a local SEO agency that gets home services companies, banks, and multi-location brands into the top three map results in every town they serve.",
+  "email": "hello@rankers.so",
+  "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Providence",
+    "addressRegion": "RI",
+    "addressCountry": "US"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -447,6 +470,8 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
   </div>
 </header>
 
+<main>
+
 <section class="proof" style="padding:0">
   <div class="wrap" style="padding-left:0;padding-right:0">
     <div class="proof-grid">
@@ -457,10 +482,6 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <div class="proof-item">
         <div class="proof-num">78%</div>
         <p class="proof-label">Growth in organic signups from that same program</p>
-      </div>
-      <div class="proof-item">
-        <div class="proof-num">20+</div>
-        <p class="proof-label">Bank, credit union, and local service sites optimized</p>
       </div>
     </div>
   </div>
@@ -640,7 +661,7 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
       <p>Send your business name and the towns you serve. We will pull your current map pack position across your service area before we talk, and walk you through it on the call. No deck, no pitch, and you keep the report either way.</p>
       <div class="cta-actions">
         <a href="mailto:hello@rankers.so" class="btn btn-primary">Email hello@rankers.so</a>
-        <a href="#" class="btn btn-ghost">Book a time</a>
+        <a href="mailto:hello@rankers.so?subject=Book%20a%20call" class="btn btn-ghost">Book a time</a>
       </div>
     </div>
     <div class="checklist">
@@ -655,6 +676,8 @@ details p{padding:0 40px 26px 0;color:var(--muted);font-size:.98rem}
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="foot">
   <div class="wrap foot-in">
