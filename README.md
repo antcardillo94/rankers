@@ -12,7 +12,6 @@ One-page marketing site for Rankers, a local SEO agency. A single self-contained
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icon set built from the pin mark |
 | `robots.txt`, `sitemap.xml` | Crawl files, single URL |
 | `vercel.json` | Headers, cache rules, clean URLs, and the www to apex redirect |
-| `api/contact.js` | Serverless contact form handler, sends leads via Resend |
 | `.vercelignore` | Files that should not be served on the deployment |
 
 ## Editing
@@ -30,7 +29,7 @@ Things to know:
 The Content-Security-Policy in `vercel.json` blocks every third-party origin. Adding Plausible, Fathom, or a Cal.com inline embed later means editing this line in `vercel.json`:
 
 ```
-"value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+"value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 ```
 
 Examples:
@@ -39,18 +38,24 @@ Examples:
 - Fathom: append `https://cdn.usefathom.com` to `script-src`.
 - Cal.com inline embed: append `https://app.cal.com` to `script-src` and add a new `frame-src https://app.cal.com https://cal.com;` directive, because `default-src 'self'` currently blocks third-party iframes.
 
+The one third-party origin already allowed is `https://api.web3forms.com` in `connect-src`, which the contact form needs. Nothing else is opened up.
+
 ## Contact form
 
-The form in the final CTA posts JSON to `/api/contact`, a Vercel Node function that emails the lead to hello@rankers.so through Resend with reply-to set to the submitter.
+The form in the final CTA posts JSON straight to [Web3Forms](https://web3forms.com) at `https://api.web3forms.com/submit`, which emails the lead to the inbox tied to the access key. No serverless function and no backend of our own.
 
-Setup it needs once:
+How it is wired:
 
-1. Create a Resend account and API key, then add it in Vercel: project Settings, Environment Variables, name `RESEND_API_KEY`, all environments. The key lives only there, never in the repo. Until it is set, the endpoint returns a 500 with "not configured" and the form falls back to offering the mailto link.
-2. Verify rankers.so as a sending domain in Resend (Domains, Add domain) and add the DNS records it shows. Without this, Resend refuses to send from hello@rankers.so.
+- The public access key lives in a hidden `access_key` input in `index.html`. Web3Forms keys are designed to be public, so it is committed rather than kept in an environment variable. There is nothing to configure in Vercel.
+- Two more hidden inputs set what the notification looks like: `subject` ("New lead from rankers.so") and `from_name` ("Rankers website"). The submitter's `email` field becomes the reply-to.
+- The script collects every field with `FormData`, POSTs it as JSON with `Accept: application/json`, and treats `success: true` in the response body as a send. Anything else falls back to offering the mailto link.
+- Changing the destination inbox is done in the Web3Forms dashboard, not in this repo. Rotating the key means pasting a new one into the hidden input.
 
-Spam handling is same-origin only, so the CSP stays untouched: a hidden honeypot field (filled means silently dropped), a minimum three second time-to-submit, and per-IP rate limiting of five requests per ten minutes. The rate limit is in memory per warm function instance, which is fine as a nuisance brake but not a hard guarantee across instances.
+Spam handling is a hidden honeypot field named `botcheck`, the Web3Forms convention: if it comes back filled, Web3Forms drops the submission. Web3Forms also applies its own rate limiting.
 
-Server-side validation rejects missing name, business, or email and malformed emails with a JSON error the front end shows inline.
+Validation is client side only now, in `index.html`: required name, business, and email, plus a URL check on the website field. Errors show inline under each field.
+
+The form's `action` attribute points at Web3Forms so the markup reads correctly, but the submit handler always calls `preventDefault()` and sends through `fetch`. `form-action 'self'` in the CSP stays as it is, which means a plain non-JS submit would be blocked; the form has always needed JS to work.
 
 ## Deploying
 
