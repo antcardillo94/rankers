@@ -1,8 +1,8 @@
 ---
 import { site } from '../config/site';
-interface Props { cta?: boolean }
-const { cta = false } = Astro.props;
-const { result } = site;
+interface Props { cta?: boolean; local?: boolean }
+const { cta = false, local = false } = Astro.props;
+const { result, localResult } = site;
 ---
 {result && (
   <div class="result">
@@ -19,6 +19,19 @@ const { result } = site;
     </div>
   </div>
 )}
+{local && localResult && (
+  <div class="result local">
+    <div class="figures">
+      <h2>{localResult.figure}</h2>
+      <p>{localResult.label}</p>
+    </div>
+    <div class="context">
+      <h3>{localResult.title}</h3>
+      <p>{localResult.sentence}</p>
+      <a class="more" href="/local-seo/">See local SEO services</a>
+    </div>
+  </div>
+)}
 {result?.evidence && (
   <figure>
     <img src={result.evidence.src} alt={result.evidence.alt} width={result.evidence.width} height={result.evidence.height} loading="lazy" />
@@ -28,6 +41,8 @@ const { result } = site;
 
 <style>
   .result { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px 72px; align-items: center; }
+  .local { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
+  .local .more { margin-top: 10px; }
   h2 { font-size: clamp(50px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
   h2 i { font: 500 0.6em/1 var(--body); color: var(--green); vertical-align: 0.1em; }
   .figures p { margin-top: 6px; font-size: 18px; color: var(--muted); }
@@ -42,5 +57,5 @@ const { result } = site;
   img { height: auto; border: 1px solid var(--line); border-radius: 6px; }
   figcaption { margin-top: 12px; }
   @media (max-width: 900px) { .result { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 640px) { .btn { width: 100%; } }
+  @media (max-width: 640px) { .btn { width: 100%; } .local { margin-top: 40px; padding-top: 40px; } }
 </style>

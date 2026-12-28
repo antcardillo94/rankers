@@ -55,7 +55,7 @@ Write articles in Pages CMS. [docs/blog-editor.md](docs/blog-editor.md) covers c
 
 Articles are `.md` files in `src/content/blog/`, with images in `src/assets/blog/`. The first published article creates `/blog/`, its navigation link, the homepage section and the sitemap entries. Drafts and future-dated articles are left out of the build. To view them, run `SHOW_DRAFTS=1 npm run dev`.
 
-For a case study, add an `.mdx` file to `src/content/work/` and set `draft: false`. The first one creates `/work/` and its sitemap entries. Until then, the Results link in `src/config/navigation.ts` points to the result on the homepage, so change it to `/work/` at that point.
+For a case study, add an `.mdx` file to `src/content/work/` and set `draft: false`. The first one creates `/work/` and its sitemap entries. Add a Results link to `/work/` in `src/config/navigation.ts` at that point.
 
 ## Form
 

@@ -36,6 +36,7 @@ const how = [
       <div class="stack">
         <h2>Where I come from</h2>
         <p class="lead">{site.experience} {site.result?.sentence}</p>
+        {site.localResult && <p class="lead">On the local side, {site.localResult.title.replace(/\.$/, '')}. {site.localResult.sentence}</p>}
         <p class="lead">Software buyers and homeowners search differently, but both want a straight answer from someone who seems to know the job. I bring the same habits to both.</p>
         {site.linkedin && <a class="more" href={site.linkedin}>Find me on LinkedIn</a>}
       </div>

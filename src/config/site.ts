@@ -23,6 +23,7 @@ interface Site {
     sentence: string;
     evidence?: Image & { caption: string; period?: string };
   };
+  localResult?: { figure: string; label: string; title: string; sentence: string };
   /** Shown at 4:5. */
   photo?: Image;
   linkedin?: string;
@@ -38,11 +39,17 @@ export const site: Site = {
   email: 'hello@rankers.so',
   booking: 'https://cal.com/anthony-cardillo',
   description: 'SEO for local service businesses and SaaS companies.',
-  experience: "I’ve spent about six years working on SEO and content for B2B SaaS.",
+  experience: "I’ve spent the past seven years working on SEO and content for B2B SaaS.",
   result: {
     sentence:
       'I led content at a SaaS company as organic traffic grew from 90K to over 300K monthly visits.',
     evidence: undefined,
+  },
+  localResult: {
+    figure: '$30K+',
+    label: 'New business booked within 90 days',
+    title: 'I helped an electrician who was starting from zero.',
+    sentence: 'They were overflowing with leads and booked over $30K in new business within 90 days of starting with me.',
   },
   photo: undefined,
   linkedin: undefined,
