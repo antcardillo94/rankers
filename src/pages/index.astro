@@ -61,9 +61,9 @@ const { photo, testimonials } = site;
     </div>
   </section>
 
-  <section class="proof" aria-label="Experience">
+  <section class="proof" id="results" aria-label="Experience">
     <div class="wrap">
-      <Result link />
+      <Result cta />
       {testimonials.map((t) => (
         <figure class="quote">
           <blockquote class="lead">“{t.quote}”</blockquote>

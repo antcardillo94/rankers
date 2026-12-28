@@ -6,7 +6,7 @@ export interface NavLink {
 export const headerLinks: NavLink[] = [
   { label: 'Local SEO', href: '/local-seo/' },
   { label: 'SaaS SEO', href: '/saas-seo/' },
-  { label: 'Results', href: '/work/' },
+  { label: 'Results', href: '/#results' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'About', href: '/about/' },
 ];

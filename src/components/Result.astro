@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
-interface Props { link?: boolean }
-const { link = false } = Astro.props;
+interface Props { cta?: boolean }
+const { cta = false } = Astro.props;
 const { result } = site;
 ---
 {result && (
@@ -15,7 +15,7 @@ const { result } = site;
       <h3>I led content at a SaaS company through this growth.</h3>
       <p>My job was the content side. A number like this takes more than one person, so I don’t claim every visit as mine.</p>
       <p>{site.experience}</p>
-      {link && <a class="more" href="/work/">See the full result</a>}
+      {cta && <a class="btn" href="/free-seo-review/">Grow my traffic</a>}
     </div>
   </div>
 )}
@@ -37,9 +37,10 @@ const { result } = site;
   .after { width: 100%; background: var(--green); }
   h3 { font-size: 23px; }
   .context p { margin-top: 12px; color: var(--muted); }
-  .more { margin-top: 6px; }
+  .btn { margin-top: 24px; }
   figure { margin-top: 40px; }
   img { height: auto; border: 1px solid var(--line); border-radius: 6px; }
   figcaption { margin-top: 12px; }
   @media (max-width: 900px) { .result { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .btn { width: 100%; } }
 </style>

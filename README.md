@@ -41,7 +41,7 @@ Fill in the blank values in `src/config/site.ts`. Put image files in `public/ima
 
 ## Articles and case studies
 
-Add an `.mdx` file to `src/content/blog/` or `src/content/work/` and set `draft: false`. Case studies are listed on `/work/`, which always exists and shows the main result. The first published article creates `/blog/`, its navigation link and the sitemap entries. Entries are drafts by default. To view drafts, run `SHOW_DRAFTS=1 npm run dev`.
+Add an `.mdx` file to `src/content/blog/` or `src/content/work/` and set `draft: false`. The first published case study creates `/work/` and its sitemap entries. Until then, the Results link in `src/config/navigation.ts` points to the result on the homepage, so change it to `/work/` at that point. The first published article creates `/blog/`, its navigation link and the sitemap entries. Entries are drafts by default. To view drafts, run `SHOW_DRAFTS=1 npm run dev`.
 
 ## Form
 

@@ -37,7 +37,7 @@ const how = [
         <h2>Where I come from</h2>
         <p class="lead">{site.experience} {site.result?.sentence}</p>
         <p class="lead">Software buyers and homeowners search differently, but both want a straight answer from someone who seems to know the job. I bring the same habits to both.</p>
-        <p class="links"><a class="more" href="/work/">See the result</a>{site.linkedin && <a class="more" href={site.linkedin}>Find me on LinkedIn</a>}</p>
+        {site.linkedin && <a class="more" href={site.linkedin}>Find me on LinkedIn</a>}
       </div>
       {!photo && (
         <div class="work">
@@ -82,7 +82,6 @@ const how = [
   .background { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: start; }
   .background.photo { grid-template-columns: 380px 1fr; align-items: center; }
   .background img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
-  .links { display: flex; flex-wrap: wrap; gap: 0 28px; }
   .work ol { margin-top: 24px; }
   .work li { display: grid; grid-template-columns: 30px 1fr; gap: 18px; }
   .work li + li { margin-top: 24px; }
