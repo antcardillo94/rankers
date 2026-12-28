@@ -1,0 +1,61 @@
+---
+import { headerLinks, reviewLink, collectionLinks } from '../config/navigation';
+import { getWork, getPosts } from '../lib/content';
+import { site } from '../config/site';
+
+const path = Astro.url.pathname;
+const links = [
+  ...headerLinks,
+  ...((await getWork()).length ? [collectionLinks.work] : []),
+  ...((await getPosts()).length ? [collectionLinks.blog] : []),
+];
+const current = (href: string) =>
+  path === href ? 'page' : path.startsWith(href) ? 'true' : undefined;
+---
+<header class="on-green">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-label={`${site.name} home`} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2" /></svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn cta" href={reviewLink.href} aria-current={current(reviewLink.href)}>{reviewLink.label}</a>
+  </div>
+</header>
+<script src="../scripts/menu.ts"></script>
+
+<style>
+  .bar { display: flex; align-items: center; min-height: 88px; }
+  .wordmark { font: 600 26px/1 var(--serif); letter-spacing: -0.02em; text-decoration: none; padding-block: 12px; }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 32px; margin-right: 32px; }
+  nav a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration-color: transparent; text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  nav a:hover, nav a[aria-current] { text-decoration-color: currentColor; }
+  .cta { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+  .menu-button { display: none; }
+
+  @media (max-width: 860px) {
+    .bar { flex-wrap: wrap; min-height: 72px; }
+    .wordmark { font-size: 23px; }
+    .cta { order: 1; margin-left: auto; padding-inline: 14px; }
+    .menu-button {
+      order: 2; display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; margin: 0 -11px 0 6px; padding: 0;
+      background: none; border: 0; border-radius: var(--radius); color: inherit; cursor: pointer;
+    }
+    nav { order: 3; display: none; width: 100%; margin: 0; padding-bottom: 16px; }
+    .menu-button[aria-expanded='true'] ~ nav { display: block; }
+    nav ul { display: block; margin: 0; }
+    nav li { border-top: 1px solid rgb(220 231 223 / 0.3); }
+    nav a { min-height: 54px; font-size: 19px; }
+  }
+  @media (max-width: 350px) {
+    .wordmark { font-size: 20px; }
+    .cta { font-size: 14px; padding-inline: 10px; }
+  }
+</style>

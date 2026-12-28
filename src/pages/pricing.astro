@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PromiseBlock from '../components/Promise.astro';
+import Questions from '../components/Questions.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { offers, localOffer, growthOffer, comparison, rebuild, refundPromise, leadsPromise, profileNote, usd } from '../config/offers';
+import { pricingQuestions } from '../config/questions';
+import { service } from '../lib/schema';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing/' }];
+---
+<Base
+  title="SEO pricing: $1,200 or $2,000 a month | Rankers.so"
+  description="Local SEO is $1,200 a month and Growth SEO is $2,000. See the full scope, the terms and every condition on the money-back and leads promises."
+  og="pricing"
+  ogAlt="Know the price before you call. Rankers.so"
+  trail={trail}
+  schema={[service(localOffer, '/pricing/'), service(growthOffer, '/pricing/')]}
+>
+  <PageHero title="Know the price before you call" trail={trail}>
+    <p class="lead">Two monthly plans and one rebuild price. Everything you get is on this page, including the conditions.</p>
+  </PageHero>
+
+  <section class="section compare">
+    <div class="wrap">
+      <h2>Compare the plans</h2>
+      <table role="table">
+        <caption class="visually-hidden">Local SEO and Growth SEO compared</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col"><span class="visually-hidden">What’s included</span></th>
+            {offers.map((o) => (
+              <th role="columnheader" scope="col">
+                <span class="name">{o.name}</span>
+                <span class="amount">{usd(o.price)}</span>
+                <span class="per">a month</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {comparison.map((row) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{row.label}</th>
+              <td role="cell">{row.local}</td>
+              <td role="cell">{row.growth}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="free">{profileNote}</p>
+    </div>
+  </section>
+
+  <section class="section tint" id="promises">
+    <div class="wrap">
+      <h2>What happens if it doesn’t work</h2>
+      <div class="promises">
+        <PromiseBlock promise={leadsPromise} full />
+        <PromiseBlock promise={refundPromise} full />
+      </div>
+    </div>
+  </section>
+
+  <section class="section rebuild">
+    <div class="wrap grid">
+      <h2>{rebuild.name}</h2>
+      <div>
+        <p class="display">{usd(rebuild.price)}, or {usd(rebuild.retainerPrice)} with a six-month retainer</p>
+        <p>{rebuild.scope}. You pay half up front and half at launch.</p>
+        <p>Most businesses don’t need one. I’ll only suggest it when fixing the old site would cost you more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section near terms">
+    <div class="wrap">
+      <h2>Terms in plain English</h2>
+      <p class="lead">Both plans run for six months. After that you’re month to month. You keep every page, profile and login if you leave. I take one client per trade in each area.</p>
+    </div>
+  </section>
+
+  <div class="faq"><Questions title="Pricing questions" items={pricingQuestions} /></div>
+
+  <FinalCta
+    title="Not sure which plan fits?"
+    text="Send me your website. I’ll tell you what I’d fix first and which plan covers it."
+  />
+</Base>
+
+<style>
+  table { width: 100%; margin-top: 32px; border-collapse: collapse; table-layout: fixed; }
+  th, td { text-align: left; vertical-align: top; padding: 18px var(--gap) 18px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  thead th { border-bottom: 3px solid var(--green); padding-top: 0; }
+  thead th:first-child { width: 25%; }
+  tbody th { font-weight: 600; }
+  td:last-child, th:last-child { padding-right: 0; }
+  .name { display: block; font: 600 20px/1.35 var(--sans); }
+  .amount { display: inline-block; margin-top: 8px; font: 500 clamp(36px, 5vw, 68px)/1.1 var(--serif); letter-spacing: -0.025em; }
+  .per { color: var(--muted); margin-left: 10px; }
+  .free { margin-top: 24px; font-weight: 600; }
+
+  .promises { display: grid; grid-template-columns: 7fr 4fr; gap: 32px 80px; margin-top: 32px; }
+
+  .rebuild h2 { grid-column: 1 / 5; }
+  .rebuild .grid > div { grid-column: 5 / 13; }
+  .rebuild .display { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; letter-spacing: -0.012em; max-width: 18em; }
+  .rebuild p + p { margin-top: 16px; }
+  .terms .lead { margin-top: 20px; max-width: 60ch; }
+  .faq :global(#faq) { padding-top: 0; }
+
+  @media (max-width: 860px) {
+    .promises { grid-template-columns: 1fr; }
+    .rebuild h2, .rebuild .grid > div { grid-column: 1 / -1; }
+    .rebuild .grid > div { margin-top: 16px; }
+  }
+  /* On phones each row label takes its own line above the two answers. */
+  @media (max-width: 640px) {
+    table, thead, tbody, caption { display: block; }
+    tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+    thead tr { border-bottom: 3px solid var(--green); padding-top: 0; }
+    th, td, thead th { border: 0; padding: 0; font-size: 16px; line-height: 1.5; }
+    tbody th { grid-column: 1 / -1; margin-bottom: 4px; font-size: 17px; }
+    thead th:first-child { position: absolute; width: 1px; }
+    .per { display: block; margin-left: 0; }
+    .name { font-size: 18px; }
+  }
+</style>

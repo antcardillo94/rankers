@@ -1,0 +1,106 @@
+---
+import { site } from '../config/site';
+
+const types = [
+  ['Local service', 'local'],
+  ['SaaS', 'saas'],
+  ['Multi-location', 'multi'],
+  ['Other', 'other'],
+];
+---
+<div id="form-region">
+<form id="review-form" action={site.form.action} method="POST" aria-labelledby="form-title">
+  <h2 id="form-title">Request your review</h2>
+  <p class="small muted">Every field is required unless it says optional.</p>
+
+  <input type="hidden" name="access_key" value={site.form.accessKey} />
+  <input type="hidden" name="subject" value="New SEO review request from rankers.so" />
+  <input type="hidden" name="from_name" value="Rankers website" />
+  <div class="trap" aria-hidden="true">
+    <label for="botcheck">Leave this field empty</label>
+    <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+    <p class="error" id="name-error"></p>
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+    <p class="error" id="email-error"></p>
+  </div>
+  <div class="field">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" required aria-describedby="website-hint website-error" />
+    <p class="hint small" id="website-hint">For example, yourbusiness.com</p>
+    <p class="error" id="website-error"></p>
+  </div>
+  <fieldset class="field" id="type-group" aria-describedby="type-error">
+    <legend>Business type</legend>
+    <div class="types">
+      {types.map(([label, id]) => (
+        <label for={`type-${id}`}><input id={`type-${id}`} type="radio" name="business_type" value={label} required />{label}</label>
+      ))}
+    </div>
+    <p class="error" id="type-error"></p>
+  </fieldset>
+  <div class="field" id="towns-field">
+    <label for="towns">Towns you serve <span>(optional)</span></label>
+    <input id="towns" name="towns" type="text" />
+  </div>
+  <div class="field">
+    <label for="message">Anything I should know? <span>(optional)</span></label>
+    <textarea id="message" name="message" rows="4"></textarea>
+  </div>
+
+  <button class="btn" type="submit">Send my request</button>
+  <p class="status" id="form-status" role="alert" data-email={site.email}></p>
+  <p class="small muted privacy">I only use this to do your review and reply. <a href="/privacy/">Read the privacy page</a></p>
+</form>
+</div>
+<script src="../scripts/form.ts"></script>
+
+<style>
+  form { border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; }
+  h2 { font-size: 30px; }
+  h2 + p { margin-top: 8px; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .field { margin-top: 24px; border: 0; min-width: 0; }
+  .field > label, legend { display: block; font-weight: 600; margin-bottom: 6px; padding: 0; }
+  label span { font-weight: 400; color: var(--muted); }
+  input[type='text'], input[type='email'], textarea {
+    display: block; width: 100%; min-height: 50px; padding: 11px 14px;
+    font: inherit; color: var(--ink); background: var(--white);
+    border: 1px solid var(--field-line); border-radius: var(--radius); transition: border-color 160ms;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+  .hint { margin-top: 6px; color: var(--muted); }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .types label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  input[type='radio'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
+  [aria-invalid='true'] { border-color: var(--error) !important; border-width: 2px !important; }
+  .error { color: var(--error); font-size: 15px; font-weight: 500; line-height: 1.5; }
+  .error:not(:empty) { margin-top: 6px; }
+  .btn { width: 100%; margin-top: 32px; }
+  .btn[aria-disabled='true'] { cursor: progress; }
+  .status { color: var(--error); font-weight: 500; }
+  .status:not(:empty) { margin-top: 16px; }
+  .privacy { margin-top: 16px; }
+
+  /* Towns only matter for local and multi-location. A noscript rule keeps it visible without JavaScript. */
+  @supports selector(:has(*)) {
+    #towns-field { display: none; }
+    form:has(#type-local:checked) #towns-field, form:has(#type-multi:checked) #towns-field { display: block; }
+  }
+  #form-region :global(.sent) { border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; }
+  #form-region :global(.sent:focus) { outline: none; }
+  #form-region :global(.sent h2) { font-size: 30px; }
+  #form-region :global(.sent p) { margin-top: 12px; }
+  @media (max-width: 640px) {
+    form, #form-region :global(.sent) { padding: 24px 20px 28px; }
+    h2 { font-size: 26px; }
+  }
+</style>

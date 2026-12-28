@@ -1,0 +1,74 @@
+---
+// Builds /work/ and /work/[slug]/ only when at least one published entry exists.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Prose from '../../components/Prose.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { getWork } from '../../lib/content';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const entries = await getWork();
+  if (!entries.length) return [];
+  return [
+    { params: { slug: undefined }, props: { entries } },
+    ...entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+  ];
+}
+
+interface Props {
+  entries?: CollectionEntry<'work'>[];
+  entry?: CollectionEntry<'work'>;
+}
+const { entries = [], entry } = Astro.props;
+const root = [{ label: 'Home', href: '/' }, { label: 'Work', href: '/work/' }];
+const trail = entry ? [...root, { label: entry.data.title, href: `/work/${entry.id}/` }] : root;
+const Content = entry && (await render(entry)).Content;
+const title = entry ? entry.data.title : 'Results from client work';
+const schema = entry
+  ? [{
+      '@type': 'Article',
+      headline: entry.data.title,
+      description: entry.data.description,
+      datePublished: entry.data.published.toISOString(),
+      dateModified: (entry.data.updated ?? entry.data.published).toISOString(),
+      author: { '@id': `${site.url}/#anthony` },
+      publisher: { '@id': `${site.url}/#organization` },
+      mainEntityOfPage: `${site.url}/work/${entry.id}/`,
+    }]
+  : [];
+---
+<Base
+  title={`${title} | Rankers.so`}
+  description={entry ? entry.data.description : 'Case studies from SEO work by Anthony at Rankers.so.'}
+  trail={trail}
+  schema={schema}
+  type={entry ? 'article' : 'website'}
+  noindex={entry?.data.draft}
+>
+  <PageHero title={title} trail={trail}>
+    {entry && <p class="lead">{entry.data.result}{entry.data.period && ` Reporting period: ${entry.data.period}.`}</p>}
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      {Content && <Prose><Content /></Prose>}
+      {!entry && (
+        <ul>
+          {entries.map((e) => (
+            <li><h2><a href={`/work/${e.id}/`}>{e.data.title}</a></h2><p>{e.data.result}</p></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <FinalCta
+    title="Find out what’s holding your website back."
+    text="Send me your website. I’ll look at where you show up, who’s ahead of you and what I’d fix first."
+  />
+</Base>
+
+<style>
+  li { padding-block: 28px; border-top: 1px solid var(--line); }
+  li p { margin-top: 8px; }
+</style>

@@ -1,0 +1,50 @@
+---
+import type { Offer, Promise_ } from '../config/offers';
+import { rebuild, usd } from '../config/offers';
+import Price from './Price.astro';
+import PromiseBlock from './Promise.astro';
+
+interface Props {
+  title: string;
+  offer: Offer;
+  /** Extra scope line for this page’s audience. */
+  extra?: string;
+  promises: Promise_[];
+  note?: string;
+}
+const { title, offer, extra, promises, note } = Astro.props;
+---
+<section class="section" id="price">
+  <div class="wrap grid">
+    <div class="price-col">
+      <h2>{title}</h2>
+      <Price amount={offer.price} />
+      <p>Six months, then month to month.</p>
+      <p>Need a new site? Rebuilds are {usd(rebuild.price)}, or {usd(rebuild.retainerPrice)} with a six-month retainer.</p>
+      <a class="link" href="/pricing/">See full pricing and terms</a>
+    </div>
+    <div class="scope-col">
+      <ul class="scope">
+        {offer.scope.map((line) => <li>{line}</li>)}
+        {extra && <li>{extra}</li>}
+      </ul>
+      {note && <p class="note">{note}</p>}
+      <div class="promises">{promises.map((p) => <PromiseBlock promise={p} />)}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .price-col { grid-column: 1 / 6; }
+  .price-col :global(.price) { margin-block: 28px 20px; }
+  .price-col > p { max-width: 34ch; }
+  .price-col > p + p { margin-top: 12px; }
+  .link { margin-top: 8px; }
+  .scope-col { grid-column: 7 / 13; }
+  .note { margin-top: 24px; font-weight: 600; }
+  .promises { display: grid; gap: 28px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .price-col, .scope-col { grid-column: 1 / -1; }
+    .scope-col { margin-top: 28px; }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../config/site';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }];
+
+const beliefs = [
+  ['Measure first.', 'I record your starting numbers before I change a word. Otherwise nobody can say what the work did.'],
+  ['Start near the sale.', 'One page that brings in jobs or demos beats 20 that bring in readers.'],
+  ['Nobody controls Google.', 'I can make you easier to find and easier to choose. I can’t promise you a position.'],
+  ['Write for the person searching.', 'If a page wouldn’t help the customer standing in front of you, it doesn’t belong on your website.'],
+];
+---
+<Base
+  title="About Anthony, independent SEO consultant | Rankers.so"
+  description="I’m Anthony, the person behind Rankers.so in Providence, Rhode Island. Read how I work, what I believe about SEO and what working together is like."
+  og="about"
+  ogAlt="I’m Anthony. I do the work myself. Rankers.so"
+  trail={trail}
+>
+  <PageHero title={"I’m Anthony.\nI do the work myself."} trail={trail}>
+    <p class="lead">Rankers is an independent SEO practice in {site.city}, {site.region}. You hire me and you get me.</p>
+  </PageHero>
+
+  <section class={`section background${site.photo ? ' with-photo' : ''}`}>
+    <div class="wrap grid">
+      {site.photo && <img src={site.photo.src} alt={site.photo.alt} width={site.photo.width} height={site.photo.height} />}
+      <div class="text">
+        <h2>Where I come from</h2>
+        <p class="lead">{site.experience}</p>
+        {site.result && <p class="lead">{site.result.sentence}</p>}
+        <p class="lead">Software buyers and homeowners search differently, but both want a straight answer from someone who seems to know the job. I bring the same habits to both.</p>
+        {site.linkedin && <a class="link" href={site.linkedin}>Find me on LinkedIn</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint beliefs">
+    <div class="wrap">
+      <h2>What I believe about SEO</h2>
+      <ul>
+        {beliefs.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="wrap grid">
+      <h2>How I work</h2>
+      <div class="stack">
+        <p>I begin with access and tracking. Then I look at your site the way a customer would, on a phone, starting with the search they’d type.</p>
+        <p>From there I make a short list in order of what should matter most. I fix the first thing before I talk about the tenth.</p>
+        <p>You get a report every month. It covers calls, forms or demos and compares them with your starting numbers. If something didn’t work, the report says so.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section near together">
+    <div class="wrap">
+      <h2>What it’s like to work together</h2>
+      <p class="lead">You’ll write to me and I’ll write back. I ask a lot of questions at the start because you know your customers better than I do. After that, most of what I need is a yes or no on a page.</p>
+      <p class="lead">I’ll tell you when I think you’re about to waste money, even if you’d be spending it with me.</p>
+      <div class="actions"><a class="link" href="/pricing/">See what it costs</a></div>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Let’s look at your website."
+    text="Ask for a free review first. It’s the easiest way to find out if you like how I think."
+  />
+</Base>
+
+<style>
+  .background .text { grid-column: 1 / 10; }
+  .background .lead { margin-top: 20px; max-width: 58ch; }
+  .with-photo img { grid-column: 1 / 5; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .with-photo .text { grid-column: 6 / 13; align-self: center; }
+
+  .beliefs ul { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 64px; margin-top: 40px; }
+  .beliefs h3 { font: 500 28px/1.25 var(--serif); letter-spacing: -0.012em; }
+  .beliefs li p { margin-top: 8px; max-width: 48ch; }
+
+  .how h2 { grid-column: 1 / 5; }
+  .how .stack { grid-column: 5 / 12; }
+  .together .lead { margin-top: 20px; max-width: 58ch; }
+  .together .actions { margin-top: 12px; }
+
+  @media (max-width: 860px) {
+    .how h2, .how .stack { grid-column: 1 / -1; }
+    .how .stack { margin-top: 16px; }
+    .with-photo img, .with-photo .text { grid-column: 1 / -1; }
+    .with-photo .text { margin-top: 28px; }
+  }
+  @media (max-width: 640px) {
+    .background .text { grid-column: 1 / -1; }
+    .beliefs ul { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+    .beliefs h3 { font-size: 25px; }
+  }
+</style>

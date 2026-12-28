@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  trail: { label: string; href: string }[];
+}
+const { title, trail } = Astro.props;
+---
+<section class="on-green">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="small">
+      <ol>
+        {trail.map((item, i) =>
+          i < trail.length - 1
+            ? <li><a href={item.href}>{item.label}</a></li>
+            : <li aria-current="page">{item.label}</li>
+        )}
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    <div class="body"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-block: 28px 72px; }
+  ol { display: flex; flex-wrap: wrap; align-items: center; min-height: 44px; color: var(--on-green); }
+  li + li::before { content: '/'; margin-inline: 10px; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; }
+  h1 { white-space: pre-line; max-width: 20ch; margin-top: 16px; }
+  .body:not(:empty) { margin-top: 24px; }
+  .body :global(.lead) { max-width: 56ch; }
+  .body :global(.actions) { margin-top: 32px; }
+  @media (max-width: 640px) {
+    .wrap { padding-block: 12px 52px; }
+    h1 { margin-top: 8px; }
+    .body :global(.btn) { width: 100%; }
+  }
+</style>

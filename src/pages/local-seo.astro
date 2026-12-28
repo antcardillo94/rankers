@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Offer from '../components/Offer.astro';
+import Questions from '../components/Questions.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { localOffer, refundPromise, leadsPromise, profileNote } from '../config/offers';
+import { localQuestions } from '../config/questions';
+import { service } from '../lib/schema';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Local SEO', href: '/local-seo/' }];
+
+const steps = [
+  ['They search', 'It’s 9:40 on a Tuesday night in Cranston. The dishwasher line just burst.'],
+  ['They scan', 'Google shows a short list of plumbers. Two of them mention emergency work and have reviews from this month. Those two get a look.'],
+  ['They check', 'They open one website. The page is about emergency plumbing, it names Cranston and the phone number is at the top.'],
+  ['They call', 'Call tracking records it. You see it in your monthly report, next to your starting numbers.'],
+];
+
+const topics = [
+  ['Google Maps', [
+    'I set the right categories, fill in your services and keep photos and posts current. Those details tell Google which searches you fit.',
+    profileNote,
+  ]],
+  ['Service and town pages', [
+    'Each main service gets its own page. Towns you want more work in get one too, as long as there’s something real to say about the jobs you do there.',
+  ]],
+  ['Listings', [
+    'Old addresses and dead phone numbers confuse customers as well as Google. I find the wrong listings and correct them at the source.',
+  ]],
+  ['Reviews', [
+    'I set up a simple request that goes out after the job is done. I also write replies, so nobody’s review sits there unanswered.',
+  ]],
+  ['Links', [
+    'I look for links you can earn close to home. Suppliers, trade groups and the teams you already sponsor are good places to start.',
+  ]],
+  ['Call tracking', [
+    'I set this up before anything else. Without it, neither of us can tell if the work is paying for itself.',
+  ]],
+] as const;
+---
+<Base
+  title="Local SEO for home service businesses | Rankers.so"
+  description="Local SEO for roofers, plumbers, HVAC and other trades in Rhode Island and nearby. Google profile, pages, reviews and call tracking for $1,200 a month."
+  og="local-seo"
+  ogAlt="Local SEO that gets your phone ringing. Rankers.so"
+  trail={trail}
+  schema={[service(localOffer, '/local-seo/', ['Rhode Island', 'Southeastern Massachusetts', 'Eastern Connecticut'])]}
+>
+  <PageHero title="Local SEO that gets your phone ringing" trail={trail}>
+    <p class="lead">I work on your Google profile, your website and your reviews, so people nearby can find you and feel good about calling.</p>
+    <div class="actions">
+      <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
+      <a class="link" href="#price">See the price</a>
+    </div>
+  </PageHero>
+
+  <section class="section tint example">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2>How one search turns into a call</h2>
+        <p class="muted">This is a made-up example, not a client.</p>
+        <p class="phrase">emergency plumber near me</p>
+      </div>
+      <ol>
+        {steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section topics">
+    <div class="wrap">
+      <h2>What I work on</h2>
+      <div class="list">
+        {topics.map(([name, text]) => (
+          <div class="grid"><h3>{name}</h3><div class="stack">{text.map((t) => <p>{t}</p>)}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section near area">
+    <div class="wrap">
+      <h2>I take one client per trade in each area.</h2>
+      <p class="lead">I’m based in Providence. I cover Rhode Island, southeastern Massachusetts and eastern Connecticut. If I already work with a roofer in your town, I’ll tell you before you spend any time on this.</p>
+    </div>
+  </section>
+
+  <div class="after-area">
+    <Offer title="Local SEO, one flat price" offer={localOffer} promises={[refundPromise, leadsPromise]} note={profileNote} />
+  </div>
+
+  <Questions title="Local questions" items={localQuestions} />
+
+  <FinalCta
+    title="See how you look to someone searching nearby."
+    text="Send me your website and the towns you serve. I’ll show you who comes up first and what I’d fix."
+  />
+</Base>
+
+<style>
+  .intro { grid-column: 1 / 7; }
+  .intro .muted { margin-top: 12px; }
+  .phrase { margin-top: 40px; font: 500 clamp(36px, 5vw, 68px)/1.08 var(--serif); letter-spacing: -0.024em; max-width: 9em; text-wrap: balance; }
+  .example ol { grid-column: 8 / 13; }
+  .example li + li { margin-top: 28px; }
+  .example li p { margin-top: 4px; }
+
+  .list { margin-top: 36px; }
+  .list > div { border-top: 1px solid var(--line); padding-block: 24px 28px; }
+  .list h3 { grid-column: 1 / 5; }
+  .list .stack { grid-column: 5 / 13; }
+
+  .area h2 { font-size: clamp(30px, 4vw, 54px); max-width: 17em; }
+  .area .lead { margin-top: 24px; max-width: 58ch; }
+  .after-area :global(#price), .after-area + :global(#faq) { padding-top: 0; }
+
+  @media (max-width: 860px) {
+    .intro, .example ol, .list h3, .list .stack { grid-column: 1 / -1; }
+    .phrase { margin-top: 28px; }
+    .example ol { margin-top: 32px; }
+    .list { margin-top: 24px; }
+    .list > div { padding-block: 20px; }
+    .list .stack { margin-top: 6px; }
+  }
+</style>

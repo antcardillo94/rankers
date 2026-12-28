@@ -1,78 +1,52 @@
 # rankers.so
 
-One-page marketing site for Rankers, a local SEO agency. A single self-contained `index.html` with vanilla HTML, inline CSS, and one small vanilla JS block. No framework, no build step, no dependencies.
+Website for Rankers.so, an independent SEO practice. Built with Astro and TypeScript as static pages, styled with plain CSS and hosted on Vercel.
 
-## Files
+## Commands
 
-| File | Purpose |
-|---|---|
-| `index.html` | The entire site: markup, styles, and script in one file |
-| `fonts/` | Self-hosted woff2 fonts (Overpass, Public Sans, IBM Plex Mono, latin subset) |
-| `og-default.png` | 1200x630 Open Graph image |
-| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icon set built from the pin mark |
-| `robots.txt`, `sitemap.xml` | Crawl files, single URL |
-| `vercel.json` | Headers, cache rules, clean URLs, and the www to apex redirect |
-| `.vercelignore` | Files that should not be served on the deployment |
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Type check, then production build into `dist/` |
+| `npm run preview` | Serve the last build at http://localhost:4321 |
+| `npm run test:links` | Check internal links, anchors, titles, canonicals and dashes in `dist/` |
+| `npm run test:overflow` | Check every page for horizontal overflow (needs `preview` running and Playwright) |
+| `npm run assets` | Redraw the share images and PNG icons (needs Playwright) |
 
-## Editing
+`scripts/shoot.mjs` takes full-page screenshots.
 
-Everything lives in `index.html`. Design tokens are CSS custom properties in `:root` at the top of the `<style>` block. Reuse those tokens and the existing classes rather than adding new colors.
+## Where things are
 
-Things to know:
+| File | Holds |
+| --- | --- |
+| `src/config/site.ts` | Owner facts, contact details and the form key |
+| `src/config/navigation.ts` | Header and footer links |
+| `src/config/offers.ts` | Prices, scope, promises and conditions. Every page reads from here. |
+| `src/config/questions.ts` | Questions for each page |
+| `src/styles/global.css` | Colors, type and shared styles |
+| `scripts/make-assets.mjs` | Wording on the share images. Rerun it when a headline or price changes. |
 
-- Fonts are latin-subset variable woff2 files. Overpass covers weights 700 to 900, Public Sans 400 to 500, IBM Plex Mono is 400 only. If you use a new weight outside those ranges, download a new subset from Google Fonts and update the `@font-face` rules.
-- The map pack animation respects `prefers-reduced-motion` and shows the final state without motion.
-- If you change the page meaningfully, update `lastmod` in `sitemap.xml`.
+Prices also appear in the meta descriptions of `/local-seo/`, `/saas-seo/` and `/pricing/`, and in the `/pricing/` title.
 
-### The CSP allows same-origin scripts only
+## Adding owner facts
 
-The Content-Security-Policy in `vercel.json` blocks every third-party origin. Adding Plausible, Fathom, or a Cal.com inline embed later means editing this line in `vercel.json`:
+Fill in the blank values in `src/config/site.ts`. Put image files in `public/images/`.
 
-```
-"value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-```
+- `result.evidence`: Screenshot, caption and reporting period under the result on the homepage
+- `photo`: 4:5 photo on the homepage and `/about/`
+- `linkedin`: Link in the footer and on `/about/`, plus `sameAs` in the schema
+- `testimonials`: Quotes under the result on the homepage
 
-Examples:
+## Articles and case studies
 
-- Plausible: append `https://plausible.io` to both `script-src` and `connect-src`.
-- Fathom: append `https://cdn.usefathom.com` to `script-src`.
-- Cal.com inline embed: append `https://app.cal.com` to `script-src` and add a new `frame-src https://app.cal.com https://cal.com;` directive, because `default-src 'self'` currently blocks third-party iframes.
+Add an `.mdx` file to `src/content/blog/` or `src/content/work/` and set `draft: false`. The first published entry creates the index page, the navigation link and the sitemap entries. Entries are drafts by default. To view drafts, run `SHOW_DRAFTS=1 npm run dev`.
 
-The one third-party origin already allowed is `https://api.web3forms.com` in `connect-src`, which the contact form needs. Nothing else is opened up.
+## Form
 
-## Contact form
+The form posts to Web3Forms. The access key is public by design. `botcheck` is the honeypot. With JavaScript, errors show inline and success appears only when Web3Forms returns `success: true`. Without JavaScript, the browser submits the form directly and Web3Forms shows its own confirmation page.
 
-The form in the final CTA posts JSON straight to [Web3Forms](https://web3forms.com) at `https://api.web3forms.com/submit`, which emails the lead to the inbox tied to the access key. No serverless function and no backend of our own.
-
-How it is wired:
-
-- The public access key lives in a hidden `access_key` input in `index.html`. Web3Forms keys are designed to be public, so it is committed rather than kept in an environment variable. There is nothing to configure in Vercel.
-- Two more hidden inputs set what the notification looks like: `subject` ("New lead from rankers.so") and `from_name` ("Rankers website"). The submitter's `email` field becomes the reply-to.
-- The script collects every field with `FormData`, POSTs it as JSON with `Accept: application/json`, and treats `success: true` in the response body as a send. Anything else falls back to offering the mailto link.
-- Changing the destination inbox is done in the Web3Forms dashboard, not in this repo. Rotating the key means pasting a new one into the hidden input.
-
-Spam handling is a hidden honeypot field named `botcheck`, the Web3Forms convention: if it comes back filled, Web3Forms drops the submission. Web3Forms also applies its own rate limiting.
-
-Validation is client side only now, in `index.html`: required name, business, and email, plus a URL check on the website field. Errors show inline under each field.
-
-The form's `action` attribute points at Web3Forms so the markup reads correctly, but the submit handler always calls `preventDefault()` and sends through `fetch`. `form-action 'self'` in the CSP stays as it is, which means a plain non-JS submit would be blocked; the form has always needed JS to work.
+The CSP in `vercel.json` allows scripts from this domain only. `form-action` includes Web3Forms so the form works without JavaScript.
 
 ## Deploying
 
-The site deploys on Vercel, connected to this GitHub repo. Production is the `main` branch: every push to `main` goes live. There is no build step; Vercel serves the repo root as static files.
-
-```sh
-git add -A
-git commit -m "Describe the change"
-git push
-```
-
-Preview deploys: push any other branch (or open a PR) and Vercel builds a unique preview URL for it, visible on the PR and in the Vercel dashboard. From a local checkout you can also run `npx vercel` for a preview and `npx vercel --prod` for production, after `npx vercel login`.
-
-Preview locally with any static server, for example:
-
-```sh
-npx http-server . -p 8080
-```
-
-Note that a plain static server will not apply the headers or redirects from `vercel.json`; those come from Vercel itself.
+Vercel builds every push. `main` is production. Other branches get a preview URL with `noindex`.

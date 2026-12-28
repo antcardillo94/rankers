@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewForm from '../components/ReviewForm.astro';
+import { site } from '../config/site';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Free SEO review', href: '/free-seo-review/' }];
+---
+<Base
+  title="Get a free SEO review of your website | Rankers.so"
+  description="Send me your website. I’ll tell you where you show up now, who’s ahead of you and the first three things I’d fix. It’s free and there’s no obligation."
+  og="free-seo-review"
+  ogAlt="Get a free SEO review. Rankers.so"
+  trail={trail}
+>
+  <PageHero title="Get a free SEO review" trail={trail}>
+    <p class="lead">I look at your website myself and write back with what I find. You can use it with or without me.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid">
+      <div class="get">
+        <h2>What you’ll get</h2>
+        <dl>
+          <div><dt>Where you show up now</dt><dd>I check the searches your customers would make, not your business name.</dd></div>
+          <div><dt>Who’s ahead of you</dt><dd>I compare you with the companies in front and point out what they do better.</dd></div>
+          <div><dt>The first three fixes</dt><dd>I put them in order, so you know what to do first.</dd></div>
+        </dl>
+      </div>
+      <div class="form"><ReviewForm /></div>
+      <div class="call">
+        <h2>Rather talk?</h2>
+        <p>Pick a time that suits you and bring your questions.</p>
+        <a class="link" href={site.booking}>Book a call</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid { grid-template-rows: auto 1fr; }
+  .get { grid-column: 1 / 6; }
+  .form { grid-column: 7 / 13; grid-row: 1 / 3; }
+  .call { grid-column: 1 / 6; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .call p { margin-top: 10px; }
+  .call .link { margin-top: 4px; }
+  .call h2 { font-size: 30px; }
+  dl { margin-top: 28px; }
+  dl > div + div { margin-top: 24px; }
+  dt { font: 600 20px/1.35 var(--sans); }
+  dd { margin-top: 4px; max-width: 42ch; }
+  @media (max-width: 860px) {
+    .get, .form, .call { grid-column: 1 / -1; grid-row: auto; }
+    .form { margin-top: 40px; }
+    .call { margin-top: 44px; border-top: 0; padding-top: 0; }
+  }
+</style>

@@ -1,0 +1,14 @@
+const button = document.querySelector<HTMLButtonElement>('.menu-button');
+
+if (button) {
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+}
