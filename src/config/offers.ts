@@ -1,60 +1,46 @@
+import { site } from './site';
+
 export interface Offer {
   id: 'local' | 'growth';
   name: string;
   price: number;
   audience: string;
-  /** Three or four lines for short pages. */
-  highlights: string[];
   scope: string[];
-  /** Scope lines that only apply to one kind of client. */
-  extras?: { local?: string; saas?: string };
+  cta: { label: string; href: string };
 }
 
 export const localOffer: Offer = {
   id: 'local',
   name: 'Local SEO',
   price: 1200,
-  audience: 'One-location service businesses',
-  highlights: [
-    'Google Business Profile management',
-    'Two new or rewritten pages a month',
-    'Review replies and a review request system',
-    'Monthly report on calls, forms and direction requests',
-  ],
+  audience: 'For single-location service businesses.',
   scope: [
-    'Google Business Profile management: categories, services, photos and a weekly post',
-    'Review replies and a review request system',
-    'Two new or rewritten pages a month',
+    'Google Business Profile management',
+    'Two new or rewritten pages monthly',
     'Citation cleanup',
-    'One or two local links a month',
-    'AI search check every quarter',
-    'Monthly report on calls, forms and direction requests',
+    'One or two relevant local links monthly',
+    'Review request system',
+    'Quarterly AI search visibility checks',
+    'Monthly performance reporting',
   ],
+  cta: { label: 'Get a free local SEO review', href: '/free-seo-review/' },
 };
 
 export const growthOffer: Offer = {
   id: 'growth',
   name: 'Growth SEO',
   price: 2000,
-  audience: 'SaaS, B2B, regional and multi-location companies',
-  highlights: [
-    'SEO strategy and technical fixes',
-    'Four new or rewritten pages a month',
-    'Three or four links or mentions a month',
-    'Monthly strategy call',
-  ],
+  audience: 'For SaaS, B2B, regional and multi-location businesses.',
   scope: [
-    'SEO strategy and technical fixes',
-    'Four new or rewritten pages a month',
-    'Three or four links or mentions a month',
-    'Monthly AI search tracking',
-    'Conversion tracking and a monthly report',
+    'SEO strategy and technical optimization',
+    'Four new or rewritten pages monthly',
+    'Three or four relevant links or mentions monthly',
+    'Monthly AI search visibility tracking',
+    'Conversion tracking and reporting',
     'Monthly strategy call',
+    'Up to three business profiles where applicable',
   ],
-  extras: {
-    local: 'Multi-location: Profile management and review requests for up to three locations',
-    saas: 'SaaS: Comparison, alternatives and product pages, with demo and signup tracking',
-  },
+  cta: { label: 'Discuss growth SEO', href: site.booking },
 };
 
 export const offers = [localOffer, growthOffer];
@@ -78,7 +64,7 @@ export const comparison: { label: string; local: string; growth: string }[] = [
   },
   {
     label: 'Strategy and fixes',
-    local: 'Urgent fixes in the first 10 days, then your most important pages',
+    local: 'Urgent fixes in month one, then your most important pages',
     growth: 'SEO strategy and technical fixes, with a monthly strategy call',
   },
   {
@@ -110,40 +96,34 @@ export const comparison: { label: string; local: string; growth: string }[] = [
   },
   { label: 'Term', local: term, growth: term },
   {
-    label: 'Promises',
-    local: '30-day money back, and more leads or I work free',
-    growth: '30-day money back',
+    label: 'Guarantees',
+    local: '30-day money-back guarantee and the local performance guarantee',
+    growth: '30-day money-back guarantee',
   },
 ];
 
-export interface Promise_ {
-  id: 'refund' | 'leads';
+export interface Guarantee {
   name: string;
   text: string;
-  /** One line for short pages. */
-  short: string;
-  conditions: string[];
+  conditions: { title: string; text: string }[];
 }
 
-export const refundPromise: Promise_ = {
-  id: 'refund',
-  name: '30-day money back',
-  text: "If you’re not happy in the first 30 days, ask and I’ll refund your full first month.",
-  short: 'Website rebuild fees are separate and not included.',
-  conditions: ['Website rebuild fees are separate and not included.'],
+export const refundGuarantee: Guarantee = {
+  name: '30-day money-back guarantee',
+  text: 'If you’re unhappy during your first 30 days, request a full refund of your first month’s SEO fee.',
+  conditions: [
+    { title: 'What’s excluded', text: 'Website rebuild fees are separate and excluded.' },
+  ],
 };
 
-export const leadsPromise: Promise_ = {
-  id: 'leads',
-  name: 'More leads or I work free (Local SEO only)',
-  text: "If tracked calls and form leads aren’t above your starting baseline by day 120, I work free until they are, for up to two months.",
-  short:
-    'Your baseline is your average monthly tracked calls and forms over the previous 90 days. I also need access and page approvals on time.',
+export const leadsGuarantee: Guarantee = {
+  name: 'Local SEO performance guarantee',
+  text: 'If tracked calls and form leads aren’t above your starting baseline by day 120, I work without a management fee for up to two additional months.',
   conditions: [
-    'Your baseline is your average monthly tracked calls and forms over the previous 90 days. If nothing was tracked, I use the first 30 days.',
-    'Seasonal businesses are compared with the same months last year when records exist.',
-    'I need website and profile access within seven days, and page approvals within five business days.',
-    "Profile suspensions you cause, moves, name changes and paused service aren’t covered.",
+    { title: 'How the baseline works', text: 'It’s your average monthly tracked calls and forms over the previous 90 days. If nothing was tracked, I use the first 30 days.' },
+    { title: 'Seasonal businesses', text: 'You’re compared with the same months last year when records exist.' },
+    { title: 'What I need from you', text: 'Website and profile access within seven days, and page approvals within five business days.' },
+    { title: 'What isn’t covered', text: 'Profile suspensions you cause, moves, name changes and paused service.' },
   ],
 };
 

@@ -1,32 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Offer from '../components/Offer.astro';
+import SaasMap from '../components/SaasMap.astro';
+import Icon from '../components/Icon.astro';
+import Art from '../components/Art.astro';
+import Result from '../components/Result.astro';
+import Plans from '../components/Plans.astro';
+import Guarantees from '../components/Guarantees.astro';
 import Questions from '../components/Questions.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { growthOffer, refundPromise } from '../config/offers';
+import { growthOffer } from '../config/offers';
 import { saasQuestions } from '../config/questions';
 import { service } from '../lib/schema';
-import { site } from '../config/site';
 
 const trail = [{ label: 'Home', href: '/' }, { label: 'SaaS SEO', href: '/saas-seo/' }];
-
 const pages = [
-  ['Alternatives pages', 'Someone has outgrown a tool they already pay for. I write the page that explains who should switch to you and who should stay put.'],
-  ['Comparison pages', 'Buyers down to two names want the differences in plain terms. I cover price, limits and setup, including the places where the other product wins.'],
-  ['Use-case pages', 'People often search for the job before they know the category. I match your product to the job and show the exact steps inside it.'],
-];
-
-const rest = [
-  [
-    ['Product-led content', 'Your product should solve the problem in the article, with real screens and steps. I skip topics where it has no honest place.'],
-    ['Refreshes', 'Older pages often have links and history already. I update or merge those before I write something new.'],
-  ],
-  [
-    ['Technical SEO', 'I check what Google can crawl, what it has indexed and where slow pages get in the way.'],
-    ['AI search', 'I track which sources come up in AI answers about your category. Then I work on getting you into them.'],
-  ],
-];
+  { icon: 'list', name: 'Alternatives pages', text: 'Someone has outgrown a tool they already pay for. I write the page that explains who should switch to you and who should stay put.' },
+  { icon: 'scales', name: 'Comparison pages', text: 'Buyers down to two names want the differences in plain terms. I cover price, limits and setup, including where the other product wins.' },
+  { icon: 'flag', name: 'Use-case pages', text: 'People often search for the job before they know the category. I match your product to the job and show the exact steps inside it.' },
+  { icon: 'software', name: 'Product-led content', text: 'Your product should solve the problem in the article, with real screens and steps. I skip topics where it has no honest place.' },
+  { icon: 'gear', name: 'Technical SEO', text: 'I check what Google can crawl, what it has indexed and where slow pages get in the way.' },
+  { icon: 'chart', name: 'Demo and signup tracking', text: 'I connect organic visits to demos and signups, so you can judge the work by what it brings in.' },
+] as const;
+// Business profiles don't apply to software companies, so this page leaves that line out.
+const offer = { ...growthOffer, audience: 'For small and mid-sized SaaS companies.', scope: growthOffer.scope.filter((s) => !s.includes('business profiles')) };
 ---
 <Base
   title="SaaS SEO consultant for comparison and product pages | Rankers.so"
@@ -40,53 +37,77 @@ const rest = [
     <p class="lead">Buyers compare tools long before they talk to sales. I help you show up in those searches with pages that make a fair case for your product.</p>
     <div class="actions">
       <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
-      <a class="link" href="#price">See the price</a>
+      <a class="btn ghost" href="#price">See the price</a>
     </div>
+    <SaasMap slot="art" />
   </PageHero>
 
-  <section class="section pages">
-    <div class="wrap grid">
-      <h2>I start with the pages closest to a demo</h2>
-      <dl>
-        {pages.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
-      </dl>
-    </div>
-  </section>
-
-  {site.result && (
-    <section class="section tint" aria-label="Result">
-      <div class="wrap">
-        <p class="display result">{site.result.sentence}</p>
-        <p class="lead">{site.experience}</p>
-      </div>
-    </section>
-  )}
-
-  <section class="section rest">
+  <section class="section" id="pages">
     <div class="wrap">
-      <h2>Then I work on everything around them</h2>
-      <div class="cols">
-        {rest.map((column) => (
-          <div>{column.map(([name, text]) => <div class="item"><h3>{name}</h3><p>{text}</p></div>)}</div>
-        ))}
+      <div class="head">
+        <h2>I start with the pages closest to a demo</h2>
+        <p class="lead muted">General articles can wait. These are the pages people read when they’re picking a product.</p>
+      </div>
+      <div class="cells">
+        {pages.map((p) => <div><Icon name={p.icon} /><h3>{p.name}</h3><p>{p.text}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section near ways">
-    <div class="wrap">
-      <h2>Two ways to work with me</h2>
-      <p class="lead"><strong>I run it.</strong> You don’t have an SEO person and don’t want to hire one yet. I set the plan, write the pages and make the fixes. You approve things and answer product questions.</p>
-      <p class="lead"><strong>I work with your team.</strong> You have writers or a marketing lead who need direction. I handle the research, briefs, edits and technical checks while they keep publishing.</p>
+  <section class="section band"><div class="wrap"><Result /></div></section>
+
+  <section class="section" id="ai-search">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Get into the answers buyers ask AI for</h2>
+        <p class="lead">Buyers ask ChatGPT and Gemini for a shortlist. Those tools lean on reviews, comparison articles and your own pages.</p>
+        <ul class="ticks">
+          <li>I collect the questions your buyers ask</li>
+          <li>I note which sources the answers rely on</li>
+          <li>I improve your pages and work on getting you into those sources</li>
+          <li>I check again every month and show you what moved</li>
+        </ul>
+        <p class="muted">I can’t promise that any AI tool will name you. I can show you why it isn’t doing so now.</p>
+      </div>
+      <Art n={4} saas />
     </div>
   </section>
 
-  <div class="tight">
-    <Offer title="Growth SEO, one flat price" offer={growthOffer} extra={growthOffer.extras?.saas} promises={[refundPromise]} />
-  </div>
+  <section class="section band" id="refreshes">
+    <div class="wrap split">
+      <Art n={6} saas />
+      <div class="stack">
+        <h2>Win back the pages that slipped</h2>
+        <p class="lead">Older pages often have links and history already. Fixing one can be quicker than starting again.</p>
+        <ul class="ticks">
+          <li>I find the pages that lost the most valuable searches</li>
+          <li>I read what now ranks above them</li>
+          <li>I rewrite or merge the page, then fix its links and title</li>
+          <li>I track the page until it settles</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <Questions title="SaaS questions" items={saasQuestions} />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Two ways to work with me</h2></div>
+      <div class="cells two">
+        <div><Icon name="compass" /><h3>I run it</h3><p>You don’t have an SEO person and don’t want to hire one yet. I set the plan, write the pages and make the fixes. You approve the work and answer product questions.</p></div>
+        <div><Icon name="link" /><h3>I work with your team</h3><p>You have writers or a marketing lead who need direction. I handle the research, briefs, edits and technical checks while they keep publishing.</p></div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section band" id="price">
+    <div class="wrap">
+      <div class="head"><h2>One plan, one price</h2></div>
+      <Plans offers={[offer]} />
+      <div class="refund"><Guarantees only="refund" /></div>
+    </div>
+  </section>
+
+  <Questions title="SaaS SEO questions" items={saasQuestions} band={false} />
   <FinalCta
     title="Find out which comparisons you’re missing from."
     text="Send me your website. I’ll look at the searches your buyers make before a demo and tell you what I’d fix first."
@@ -94,29 +115,8 @@ const rest = [
 </Base>
 
 <style>
-  .pages h2 { grid-column: 1 / 6; max-width: 11em; }
-  .pages dl { grid-column: 7 / 13; }
-  .pages dl > div + div { margin-top: 36px; }
-  dt { font: 500 28px/1.2 var(--serif); letter-spacing: -0.012em; }
-  dd { margin-top: 8px; }
-
-  .result { font-size: clamp(30px, 4vw, 54px); line-height: 1.16; letter-spacing: -0.018em; max-width: 21em; }
-  .result + .lead { margin-top: 24px; }
-
-  .cols { display: grid; grid-template-columns: 7fr 5fr; gap: 0 64px; margin-top: 36px; }
-  .item + .item { margin-top: 32px; }
-  .item p { margin-top: 6px; }
-
-  .ways .lead { max-width: 60ch; margin-top: 24px; }
-  .ways strong { font-weight: 600; }
-  .tight :global(#price), .tight + :global(#faq) { padding-top: 0; }
-
-  @media (max-width: 860px) {
-    .pages h2, .pages dl { grid-column: 1 / -1; }
-    .pages dl { margin-top: 28px; }
-    .pages dl > div + div { margin-top: 28px; }
-    dt { font-size: 25px; }
-    .cols { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-    .item + .item { margin-top: 28px; }
-  }
+  .ticks li + li { margin-top: 10px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .refund { margin-top: 48px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 </style>

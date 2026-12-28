@@ -1,0 +1,17 @@
+---
+import { site } from '../config/site';
+---
+<a class="wordmark" href="/" aria-label={`${site.name} home`} aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+  <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true">
+    <path d="M11 1C6 1 2 5 2 10c0 6.500 9 15 9 15s9-8.500 9-15c0-5-4-9-9-9z" fill="#F0A33A" />
+    <circle cx="11" cy="10" r="3.4" fill="#0D1A29" />
+  </svg>
+  <span>Rankers<b>.so</b></span>
+</a>
+
+<style>
+  .wordmark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: #fff !important; text-decoration: none; }
+  span { font: 900 22px/1 var(--display); letter-spacing: -0.04em; padding-top: 3px; }
+  b { font-weight: inherit; color: var(--amber); }
+  @media (max-width: 350px) { .wordmark { gap: 6px; } span { font-size: 19px; } }
+</style>

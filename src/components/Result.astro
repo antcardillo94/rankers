@@ -1,0 +1,45 @@
+---
+import { site } from '../config/site';
+interface Props { link?: boolean }
+const { link = false } = Astro.props;
+const { result } = site;
+---
+{result && (
+  <div class="result">
+    <div class="figures">
+      <h2><span>90K</span> <i aria-hidden="true">→</i><span class="visually-hidden"> to </span> <span class="to">300K+</span></h2>
+      <p>Monthly organic visits</p>
+      <div class="bars" aria-hidden="true"><i class="before"></i><i class="after"></i></div>
+    </div>
+    <div class="context">
+      <h3>I led content at a SaaS company through this growth.</h3>
+      <p>My job was the content side. A number like this takes more than one person, so I don’t claim every visit as mine.</p>
+      <p>{site.experience}</p>
+      {link && <a class="more" href="/work/">See the full result</a>}
+    </div>
+  </div>
+)}
+{result?.evidence && (
+  <figure>
+    <img src={result.evidence.src} alt={result.evidence.alt} width={result.evidence.width} height={result.evidence.height} loading="lazy" />
+    <figcaption class="small muted">{result.evidence.caption}{result.evidence.period && ` Reporting period: ${result.evidence.period}.`}</figcaption>
+  </figure>
+)}
+
+<style>
+  .result { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px 72px; align-items: center; }
+  h2 { font-size: clamp(50px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+  h2 i { font: 500 0.6em/1 var(--body); color: var(--green); vertical-align: 0.1em; }
+  .figures p { margin-top: 6px; font-size: 18px; color: var(--muted); }
+  .bars { display: grid; gap: 6px; margin-top: 20px; }
+  .bars i { height: 12px; border-radius: 2px; }
+  .before { width: 30%; background: #9DB0AA; }
+  .after { width: 100%; background: var(--green); }
+  h3 { font-size: 23px; }
+  .context p { margin-top: 12px; color: var(--muted); }
+  .more { margin-top: 6px; }
+  figure { margin-top: 40px; }
+  img { height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { margin-top: 12px; }
+  @media (max-width: 900px) { .result { grid-template-columns: minmax(0, 1fr); } }
+</style>

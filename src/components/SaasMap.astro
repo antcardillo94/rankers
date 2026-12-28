@@ -1,0 +1,72 @@
+---
+const routes = [
+  { query: 'best CRM for agencies', page: 'Product category page', path: '/crm-for-agencies' },
+  { query: 'HubSpot alternatives', page: 'Alternatives page', path: '/hubspot-alternatives' },
+  { query: 'CRM for small sales teams', page: 'Use-case page', path: '/small-sales-teams' },
+];
+---
+<figure class="wrapper">
+  <div class="card" role="group" aria-label="Example of searches leading to pages, and pages leading to a demo request">
+    <svg class="map" viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="560" height="420" fill="#DCE5E1" />
+      <path d="M0 58h560M0 344h560M54 0v420M286 0v420M516 0v420" stroke="#C6D3CD" stroke-width="7" />
+      <path d="M0 58h560M0 344h560M54 0v420M286 0v420M516 0v420" stroke="#EDF2EF" stroke-width="3" />
+      <path d="M-10 430L330 -10" stroke="#C6D3CD" stroke-width="9" />
+      <path d="M-10 430L330 -10" stroke="#EDF2EF" stroke-width="4" />
+      <rect x="84" y="362" width="140" height="44" fill="#CBDDD0" />
+    </svg>
+    <div class="heads"><span>What they search</span><span>Where they land</span></div>
+    <ol>
+      {routes.map((r) => (
+        <li>
+          <div class="query">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6D79" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.500-4.500" /></svg>
+            <span>{r.query}</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 40 12" width="40" height="12" fill="none" stroke="#2F7F5E" stroke-width="2" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" /></svg>
+          <div class="page"><strong>{r.page}</strong><span>{r.path}</span></div>
+        </li>
+      ))}
+    </ol>
+    <div class="demo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
+      Demo request
+    </div>
+  </div>
+  <figcaption>Illustrative example. Your searches and pages will differ.</figcaption>
+</figure>
+
+<style>
+  .wrapper { width: 100%; max-width: 560px; }
+  figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  :global(.dark) figcaption { color: var(--on-ink); }
+  .card { position: relative; padding: 20px 20px 24px; border-radius: 6px; border: 1px solid var(--line); overflow: hidden; color: var(--ink); isolation: isolate; }
+  .map { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  .heads, li { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; }
+  .heads { padding: 9px 14px; margin-bottom: 18px; background: var(--ink); border-radius: 3px; color: #fff; font: 400 12px/1.5 var(--mono); }
+  .heads span:last-child { grid-column: 3; }
+  ol { position: relative; }
+  /* The trunk every page sits on, running down to the demo request. */
+  ol::after { content: ''; position: absolute; z-index: -1; right: calc((100% - 40px) / 4); top: 40px; bottom: -30px; width: 2px; background: var(--green); }
+  li + li { margin-top: 18px; }
+  .query, .page { min-height: 72px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; }
+  .query { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.35; }
+  .query svg { flex: none; }
+  .arrow { width: 100%; padding-inline: 3px; }
+  .page { display: flex; flex-direction: column; justify-content: center; border-left: 3px solid var(--green); }
+  .page strong { font: 700 16px/1.3 var(--display); }
+  .page span { font: 400 12px/1.5 var(--mono); color: var(--muted); letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .demo { display: flex; align-items: center; justify-content: center; gap: 10px; width: calc((100% - 40px) / 2); margin: 28px 0 0 auto; min-height: 54px; padding-top: 2px; background: var(--amber); color: var(--on-amber); border-radius: 4px; font: 700 17px/1.2 var(--display); }
+  @media (max-width: 460px) {
+    .card { padding: 14px 12px 18px; }
+    .heads, li { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); }
+    .heads { padding-inline: 10px; font-size: 11px; letter-spacing: -0.03em; }
+    .query, .page { min-height: 84px; padding-inline: 10px; }
+    .query { font-size: 14px; }
+    .query svg { display: none; }
+    .page strong { font-size: 15px; }
+    .page span { font-size: 11px; }
+    .demo { width: calc((100% - 24px) / 2); font-size: 15px; }
+    ol::after { right: calc((100% - 24px) / 4); }
+  }
+</style>

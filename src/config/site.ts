@@ -1,5 +1,6 @@
 /**
- * Owner facts. Only confirmed facts belong here.
+ * Owner facts. Never publish where Anthony is based.
+ * Only confirmed facts belong here.
  * Leave a value undefined and the element that uses it disappears from the site.
  */
 interface Image {
@@ -14,8 +15,6 @@ interface Site {
   name: string;
   url: string;
   owner: string;
-  city: string;
-  region: string;
   email: string;
   booking: string;
   description: string;
@@ -36,8 +35,6 @@ export const site: Site = {
   name: 'Rankers.so',
   url: 'https://rankers.so',
   owner: 'Anthony',
-  city: 'Providence',
-  region: 'Rhode Island',
   email: 'hello@rankers.so',
   booking: 'https://cal.com/anthony-cardillo',
   description: 'SEO for local service businesses and SaaS companies.',

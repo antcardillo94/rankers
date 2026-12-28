@@ -11,7 +11,7 @@ Website for Rankers.so, an independent SEO practice. Built with Astro and TypeSc
 | `npm run preview` | Serve the last build at http://localhost:4321 |
 | `npm run test:links` | Check internal links, anchors, titles, canonicals and dashes in `dist/` |
 | `npm run test:overflow` | Check every page for horizontal overflow (needs `preview` running and Playwright) |
-| `npm run assets` | Redraw the share images and PNG icons (needs Playwright) |
+| `npm run assets` | Redraw the share images and square logo (needs Playwright) |
 
 `scripts/shoot.mjs` takes full-page screenshots.
 
@@ -21,9 +21,11 @@ Website for Rankers.so, an independent SEO practice. Built with Astro and TypeSc
 | --- | --- |
 | `src/config/site.ts` | Owner facts, contact details and the form key |
 | `src/config/navigation.ts` | Header and footer links |
-| `src/config/offers.ts` | Prices, scope, promises and conditions. Every page reads from here. |
+| `src/config/offers.ts` | Prices, scope, guarantees and conditions. Every page reads from here. |
 | `src/config/questions.ts` | Questions for each page |
 | `src/styles/global.css` | Colors, type and shared styles |
+| `src/components/Problems.astro` | The seven problems on the homepage. `Art.astro` holds their illustrations. |
+| `src/components/MapCard.astro` | The local results widget. `src/scripts/map.ts` animates it. |
 | `scripts/make-assets.mjs` | Wording on the share images. Rerun it when a headline or price changes. |
 
 Prices also appear in the meta descriptions of `/local-seo/`, `/saas-seo/` and `/pricing/`, and in the `/pricing/` title.
@@ -32,14 +34,14 @@ Prices also appear in the meta descriptions of `/local-seo/`, `/saas-seo/` and `
 
 Fill in the blank values in `src/config/site.ts`. Put image files in `public/images/`.
 
-- `result.evidence`: Screenshot, caption and reporting period under the result on the homepage
+- `result.evidence`: Screenshot, caption and reporting period, shown under the result wherever it appears
 - `photo`: 4:5 photo on the homepage and `/about/`
 - `linkedin`: Link in the footer and on `/about/`, plus `sameAs` in the schema
 - `testimonials`: Quotes under the result on the homepage
 
 ## Articles and case studies
 
-Add an `.mdx` file to `src/content/blog/` or `src/content/work/` and set `draft: false`. The first published entry creates the index page, the navigation link and the sitemap entries. Entries are drafts by default. To view drafts, run `SHOW_DRAFTS=1 npm run dev`.
+Add an `.mdx` file to `src/content/blog/` or `src/content/work/` and set `draft: false`. Case studies are listed on `/work/`, which always exists and shows the main result. The first published article creates `/blog/`, its navigation link and the sitemap entries. Entries are drafts by default. To view drafts, run `SHOW_DRAFTS=1 npm run dev`.
 
 ## Form
 

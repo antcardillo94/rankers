@@ -1,19 +1,16 @@
 ---
 import { site } from '../config/site';
 import { footerLinks, collectionLinks } from '../config/navigation';
-import { getWork, getPosts } from '../lib/content';
+import { getPosts } from '../lib/content';
+import Wordmark from './Wordmark.astro';
 
-const links = [
-  ...footerLinks,
-  ...((await getWork()).length ? [collectionLinks.work] : []),
-  ...((await getPosts()).length ? [collectionLinks.blog] : []),
-];
+const links = [...footerLinks, ...((await getPosts()).length ? [collectionLinks.blog] : [])];
 ---
-<footer class="on-green">
+<footer class="dark">
   <div class="wrap">
-    <div class="grid top">
-      <div class="who">
-        <a class="wordmark" href="/" aria-label={`${site.name} home`}>{site.name}</a>
+    <div class="top">
+      <div>
+        <Wordmark />
         <p>{site.description}</p>
       </div>
       <nav aria-label="Footer">
@@ -21,8 +18,8 @@ const links = [
       </nav>
       <div class="contact">
         <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.booking}>Book a call</a>
         {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
-        <p>{site.city}, {site.region}</p>
       </div>
     </div>
     <div class="base small">
@@ -34,30 +31,22 @@ const links = [
 </footer>
 
 <style>
-  .top { padding-block: 48px 40px; row-gap: 32px; }
-  .who { grid-column: 1 / 6; }
-  .who p { margin-top: 8px; max-width: 32ch; color: var(--on-green); }
-  .wordmark { display: inline-block; font: 600 26px/1 var(--serif); letter-spacing: -0.02em; text-decoration: none; padding-block: 9px; }
-  nav { grid-column: 6 / 10; }
-  nav ul { columns: 2; column-gap: var(--gap); }
-  .contact { grid-column: 10 / 13; }
-  nav a, .contact a, .base a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
-  nav a:hover, .contact a:hover { text-decoration-color: currentColor; }
-  .contact a { display: flex; width: fit-content; text-decoration-color: currentColor; }
-  .contact p { padding-top: 9px; color: var(--on-green); }
-  .base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; padding-bottom: 32px; }
-  .base p { color: var(--on-green); }
-  .base a { text-decoration-color: currentColor; }
+  footer { border-top: 1px solid var(--line-dark); color: var(--on-ink); }
+  .top { display: grid; grid-template-columns: 1.3fr 1.3fr auto; gap: 32px 64px; padding-block: 44px 36px; }
+  .top p { margin-top: 6px; max-width: 32ch; font-size: 16px; }
+  nav ul { columns: 2; column-gap: 32px; }
+  footer nav a, .contact a, .base a { display: flex; width: fit-content; align-items: center; min-height: 44px; font-size: 16px; text-decoration-color: transparent; }
+  .contact a:first-child { color: #fff; text-decoration-color: var(--amber); }
+  .base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 14px; border-top: 1px solid var(--line-dark); }
+  .base a { font-size: 15px; }
   .notice { margin-left: auto; }
-  @media (max-width: 1024px) {
-    .who { grid-column: 1 / -1; }
-    nav { grid-column: 1 / 8; }
-    .contact { grid-column: 8 / 13; }
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr auto; }
+    .top > :first-child { grid-column: 1 / -1; }
     .notice { margin-left: 0; }
   }
   @media (max-width: 640px) {
-    .top { padding-block: 32px 24px; row-gap: 20px; }
-    nav, .contact { grid-column: 1 / -1; }
-    .notice { order: 3; width: 100%; }
+    .top { grid-template-columns: 1fr; gap: 20px; padding-block: 36px 24px; }
+    .notice { order: 3; }
   }
 </style>

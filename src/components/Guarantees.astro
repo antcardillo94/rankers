@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { refundGuarantee, leadsGuarantee } from '../config/offers';
+interface Props { only?: 'refund' }
+const { only } = Astro.props;
+const items = [
+  { icon: 'refund', g: refundGuarantee },
+  ...(only ? [] : [{ icon: 'shield' as const, g: leadsGuarantee }]),
+] as const;
+---
+<div class:list={['guarantees', { one: only }]}>
+  {items.map(({ icon, g }) => (
+    <div class="item">
+      <Icon name={icon} size={28} />
+      <h3>{g.name}</h3>
+      <p class="text">{g.text}</p>
+      <dl>
+        {g.conditions.map((c) => <div><dt>{c.title}</dt><dd>{c.text}</dd></div>)}
+      </dl>
+    </div>
+  ))}
+</div>
+
+<style>
+  .guarantees { display: grid; grid-template-columns: 5fr 7fr; }
+  .item + .item { padding-left: 48px; border-left: 1px solid var(--line); }
+  .item:not(:last-child) { padding-right: 48px; }
+  h3 { margin-top: 16px; font-size: 23px; }
+  .text { margin-top: 10px; font-size: 18px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  dt { font: 700 17px/1.35 var(--display); }
+  dd { margin-top: 3px; color: var(--muted); }
+  .one { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  @media (max-width: 960px) {
+    .guarantees { grid-template-columns: minmax(0, 1fr); }
+    .item:not(:last-child) { padding-right: 0; }
+    .item + .item { margin-top: 36px; padding: 36px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

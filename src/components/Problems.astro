@@ -1,0 +1,116 @@
+---
+import Art from './Art.astro';
+
+const problems = [
+  {
+    title: 'Your competitors show up before you do.',
+    text: 'You’ve been in business longer, have better reviews, and do good work. Yet customers searching for your services keep finding someone else first.',
+    fix: 'I compare your website, Google Business Profile, and local search presence with the businesses appearing above you. Then I prioritize the gaps we can address.',
+    link: ['Explore local SEO', '/local-seo/'],
+  },
+  {
+    title: 'Your website gets traffic, but your phone isn’t ringing.',
+    text: 'People visit your website, read a page, and leave without calling, requesting a quote, or booking a demo.',
+    fix: 'I identify which searches attract potential customers, improve your commercial pages, and make the next step easier to take.',
+    link: ['See how I improve conversions', '/local-seo/#conversions'],
+  },
+  {
+    title: 'You don’t have time to manage SEO.',
+    text: 'You’ve got customers to serve, employees to manage, or a product to build. SEO keeps getting pushed down the list.',
+    fix: 'I take responsibility for the monthly strategy, technical priorities, content, optimization, and reporting.',
+    link: ['Explore monthly SEO services', '#services'],
+  },
+  {
+    title: 'ChatGPT recommends your competitors.',
+    text: 'Potential customers are asking AI tools which companies to hire and which products to consider. Your competitors are making the shortlist.',
+    fix: 'I examine the questions your customers ask, identify the sources appearing in answers, and improve your presence across relevant pages and publications.',
+    link: ['Explore AI search visibility', '/saas-seo/#ai-search'],
+  },
+  {
+    title: 'You’re paying for every new customer.',
+    text: 'Paid ads bring in business, but the leads slow down whenever you reduce your budget.',
+    fix: 'I build out the service, product, comparison, and location pages that can attract customers through organic search.',
+    link: ['Explore organic SEO strategy', '/saas-seo/#pages'],
+  },
+  {
+    title: 'Your best pages have started losing traffic.',
+    text: 'Pages that once generated calls or demos are slipping, and you’re unsure what changed.',
+    fix: 'I review lost rankings, competing pages, technical changes, and search intent. Then I update the pages with the greatest opportunity to recover business.',
+    link: ['See how content refreshes work', '/saas-seo/#refreshes'],
+  },
+  {
+    title: 'You’ve paid for SEO before and couldn’t tell if it worked.',
+    text: 'You received monthly reports full of rankings and traffic, but nobody could tell you how much business SEO generated.',
+    fix: 'I establish your starting numbers and track calls, forms, qualified inquiries, signups, or demos so we can evaluate the work against meaningful business outcomes.',
+    link: ['See what I report', '/local-seo/#reporting'],
+  },
+];
+---
+<section class="section band" id="problems">
+  <div class="wrap">
+    <div class="head">
+      <h2>What’s stopping customers from finding you?</h2>
+      <p class="lead muted">If you’ve been investing in SEO and still aren’t seeing enough business from it, one of these might sound familiar.</p>
+    </div>
+    <div class="problem-list">
+      {problems.map((p, i) => (
+        <article class="problem">
+          <div class="problem-art"><Art n={(i + 1) as 1} /></div>
+          <div class="problem-text">
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <p class="fix"><strong>What I do:</strong> {p.fix}</p>
+              <a class="more" href={p.link[1]}>{p.link[0]}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="end">
+      <p class="display">Recognize any of these problems?</p>
+      <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
+    </div>
+  </div>
+</section>
+<script src="../scripts/problems.ts"></script>
+
+<style>
+  .problem { display: grid; grid-template-columns: 46fr 54fr; column-gap: 72px; align-items: center; padding-block: 32px; }
+  .problem-text { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 20px; }
+  .num { display: grid; place-items: center; width: 34px; height: 34px; padding-top: 2px; border-radius: 3px; background: #E2E9E5; color: var(--muted); font: 800 16px/1 var(--display); transition: background-color 200ms, color 200ms; }
+  h3 { font-size: 25px; line-height: 1.22; letter-spacing: -0.018em; padding-top: 3px; }
+  h3 + p { margin-top: 12px; color: var(--muted); }
+  .fix { margin-top: 14px; }
+  .fix strong { font-weight: 600; }
+  .more { margin-top: 8px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 56px; padding: 28px 32px; background: var(--ink); color: #fff; border-radius: 6px; }
+  .end p { font-size: 25px; line-height: 1.25; padding-top: 4px; }
+
+  @media (min-width: 901px) {
+    .is-live { display: grid; grid-template-columns: 46fr 54fr; grid-template-rows: repeat(7, auto); column-gap: 72px; }
+    .is-live .problem { display: contents; }
+    .is-live .problem-art { grid-column: 1; grid-row: 1 / -1; align-self: start; position: sticky; top: max(24px, calc(50vh - 280px)); opacity: 0; transition: opacity 200ms; }
+    .is-live .problem-art :global(.art) { min-height: 560px; }
+    .is-live .is-active .problem-art { opacity: 1; z-index: 1; }
+    .is-live .problem-text { grid-column: 2; padding-block: 44px; border-top: 1px solid var(--line); }
+    .is-live .problem:first-child .problem-text { border-top: 0; padding-top: 12px; }
+    .is-live .problem:last-child .problem-text { padding-bottom: 12px; }
+    .is-live .is-active .num { background: var(--amber); color: var(--on-amber); }
+  }
+  @media (max-width: 1100px) { .problem, .is-live { column-gap: 44px !important; } }
+  @media (max-width: 900px) {
+    .problem { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
+    .problem + .problem { border-top: 1px solid var(--line); }
+    .problem:first-child { padding-top: 0; }
+    .problem-text { order: -1; }
+    .end { margin-top: 24px; }
+  }
+  @media (max-width: 640px) {
+    .problem-text { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    h3 { font-size: 23px; }
+    .end { padding: 24px 20px; }
+    .end .btn { width: 100%; }
+  }
+</style>

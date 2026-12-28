@@ -1,310 +1,230 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import MapCard from '../components/MapCard.astro';
+import SaasMap from '../components/SaasMap.astro';
+import Problems from '../components/Problems.astro';
+import Result from '../components/Result.astro';
+import Plans from '../components/Plans.astro';
+import Guarantees from '../components/Guarantees.astro';
+import Process from '../components/Process.astro';
 import Questions from '../components/Questions.astro';
 import FinalCta from '../components/FinalCta.astro';
-import PromiseBlock from '../components/Promise.astro';
-import Price from '../components/Price.astro';
 import { site } from '../config/site';
-import { offers, refundPromise, leadsPromise, rebuild, usd } from '../config/offers';
 import { homeQuestions } from '../config/questions';
-import { getWork } from '../lib/content';
 
-const searches = [
-  {
-    group: 'Local',
-    rows: [
-      ['emergency plumber near me', 'Has water on the floor'],
-      ['roof repair providence ri', 'Wants three quotes this week'],
-      ['hvac installation cranston', 'Is comparing two companies'],
-    ],
-  },
-  {
-    group: 'SaaS',
-    rows: [
-      ['asana alternatives for agencies', 'Has a budget and a shortlist'],
-      ['best crm for small sales teams', 'Needs to pick one this month'],
-      ['workflow automation for small teams', 'Is tired of spreadsheets'],
-    ],
-  },
+const localWork = [
+  'Google Business Profile management', 'Local search optimization', 'Service and location pages',
+  'Review generation systems', 'Local links and citations', 'Call and form tracking',
 ];
-
-const problems = [
-  ['Competitors with worse reviews show up above me.', 'I compare your Google profile and website with theirs, then fix the gaps that matter first.'],
-  ['We get traffic but no calls or demos.', 'I start with the pages closest to a sale and make the next step obvious.'],
-  ["I paid for SEO before and couldn’t tell if it worked.", 'I record your starting numbers. Every month you see calls, forms or demos next to them.'],
-  ['ChatGPT recommends other companies.', 'I find out which sources it relies on and work on getting you into them.'],
+const saasWork = [
+  'Technical SEO', 'Product page optimization', 'Competitor comparison pages', 'Alternative pages',
+  'Commercial content strategy', 'Content refreshes', 'AI search visibility', 'Demo and signup tracking',
 ];
-
-const work = [
-  [
-    ['Strategy', 'Which searches are worth going after and in what order'],
-    ['Technical fixes', 'Crawling, indexing, site speed and structure'],
-    ['Pages and content', 'New service, comparison and location pages, plus rewrites of old ones'],
-  ],
-  [
-    ['Google Business Profile', 'Categories, services, photos, posts and review replies'],
-    ['Links and mentions', 'Local groups, suppliers, trade press and industry sites'],
-    ['AI search', 'Where you appear in AI answers and what would get you named'],
-  ],
+const industries = [
+  { icon: 'home', name: 'Home services', text: 'Roofing, HVAC, plumbing, electrical, remodeling, restoration, and other service-area businesses.' },
+  { icon: 'software', name: 'SaaS companies', text: 'Software companies looking to attract qualified buyers, increase demos, and build organic acquisition.' },
+  { icon: 'scales', name: 'Professional services', text: 'Law firms, consultants, and specialist service providers.' },
+  { icon: 'pin', name: 'Multi-location businesses', text: 'Businesses managing visibility across several locations, branches, or service areas.' },
+  { icon: 'health', name: 'Healthcare and dental', text: 'Practices looking to reach patients searching for specific services and nearby providers.' },
+  { icon: 'factory', name: 'B2B companies', text: 'Manufacturers, regional companies, and specialist businesses with valuable commercial search opportunities.' },
+] as const;
+const services = [
+  { icon: 'compass', name: 'SEO strategy', text: 'I decide which searches are worth going after and put the work in order.' },
+  { icon: 'gear', name: 'Technical SEO', text: 'I fix the crawling, indexing, speed and structure problems that hold pages back.' },
+  { icon: 'page', name: 'Content and page optimization', text: 'I write new service, comparison and location pages, then improve the ones you already have.' },
+  { icon: 'pin', name: 'Google Business Profile management', text: 'I keep categories, services, photos and posts current and reply to reviews.' },
+  { icon: 'link', name: 'Links and authority building', text: 'I earn relevant links and mentions, starting with the groups and suppliers you already know.' },
+  { icon: 'chart', name: 'Reporting and measurement', text: 'I track calls, forms, demos and AI answers against your starting numbers.' },
+] as const;
+const handle = [
+  ['Strategy', 'I choose what to work on and tell you why.'],
+  ['Execution', 'I write the pages, make the fixes and earn the links.'],
+  ['Communication', 'You write to me and I write back.'],
+  ['Reporting', 'I show you what changed, including what didn’t work.'],
 ];
-
-const days = [
-  ['Days 1 to 10', 'I get access, set up tracking and record your starting numbers. Urgent fixes start here.'],
-  ['Days 11 to 30', 'I fix your most important pages and clean up wrong business listings.'],
-  ['Days 31 to 60', 'New pages go live. I start earning links.'],
-  ['Days 61 to 90', 'You and I review the results and plan the next quarter.'],
-];
-
-const studies = (await getWork()).slice(0, 3);
-const { result, photo, testimonials } = site;
+const { photo, testimonials } = site;
 ---
 <Base
-  title="SEO for local service businesses and SaaS | Rankers.so"
-  description="I’m Anthony, an independent SEO consultant in Providence, RI. I help local service businesses and SaaS companies get found when buyers are choosing."
+  title="SEO for local businesses and SaaS companies | Rankers.so"
+  description="I’m Anthony, an independent SEO consultant. I help local businesses and SaaS companies get more calls, leads and demos from Google, Maps and AI search."
 >
-  <section class="hero on-green">
+  <section class="dark hero">
     <div class="wrap">
-      <p class="lead">Hi, I’m Anthony, the SEO consultant behind Rankers.</p>
-      <h1>Get found when your customers are ready to buy.</h1>
-      <p class="lead sub">I do SEO for local service businesses and SaaS companies. I help you show up on Google and in AI answers when buyers are choosing.</p>
+      <p class="hi">Hi, I’m Anthony, the SEO consultant behind Rankers.</p>
+      <h1>I help businesses get found when customers are <em>ready to buy.</em></h1>
+      <p class="lead">I help local businesses and SaaS companies get more calls, qualified leads, and demos through Google, Maps, and AI search. I handle the strategy, technical SEO, and content myself.</p>
       <div class="actions">
         <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
-        <a class="link" href="/pricing/">See pricing</a>
+        <a class="btn ghost" href="#services">See how I work</a>
       </div>
     </div>
   </section>
 
-  <section class="section searches">
+  <section class="proof" aria-label="Experience">
     <div class="wrap">
-      <h2>What are your customers searching for?</h2>
-      {searches.map(({ group, rows }) => (
-        <div class="group">
-          <h3>{group}</h3>
-          <ul>
-            {rows.map(([phrase, note]) => (
-              <li><p class="phrase">{phrase}</p><p class="note">{note}</p></li>
-            ))}
-          </ul>
-        </div>
+      <Result link />
+      {testimonials.map((t) => (
+        <figure class="quote">
+          <blockquote class="lead">“{t.quote}”</blockquote>
+          <figcaption class="small muted">{t.name}, {t.role}</figcaption>
+        </figure>
       ))}
-      <div class="after">
-        <p class="lead">These people already know what they need. My job is to put you in front of them and make you easy to choose.</p>
-        <div class="actions">
-          <a class="link" href="/local-seo/">SEO for local businesses</a>
-          <a class="link" href="/saas-seo/">SEO for SaaS companies</a>
-        </div>
+    </div>
+  </section>
+
+  <Problems />
+
+  <section class="section dark" id="local">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="label">Local SEO</p>
+        <h2>Get more calls from the towns you serve.</h2>
+        <p class="lead">When someone searches for a roofer, plumber, electrician, or another local service, the businesses they find first have an opportunity to win the job.</p>
+        <p>I improve your Google Business Profile, website, service pages, and local authority to help customers find you across your service area.</p>
+        <ul class="ticks">{localWork.map((w) => <li>{w}</li>)}</ul>
+        <a class="btn" href="/local-seo/">Explore local SEO</a>
+      </div>
+      <MapCard />
+    </div>
+  </section>
+
+  <section class="section" id="saas">
+    <div class="wrap split">
+      <SaasMap />
+      <div class="copy">
+        <p class="label">SaaS SEO</p>
+        <h2>Reach buyers while they’re comparing software.</h2>
+        <p class="lead">Your potential customers are researching alternatives, comparing products, and looking for solutions to specific problems.</p>
+        <p class="muted">I help you create and improve the pages that answer those questions and give buyers a reason to consider your product.</p>
+        <ul class="ticks">{saasWork.map((w) => <li>{w}</li>)}</ul>
+        <a class="btn" href="/saas-seo/">Explore SaaS SEO</a>
       </div>
     </div>
   </section>
 
-  <section class="section tint problems">
+  <section class="section band" id="who">
     <div class="wrap">
-      <h2>Sound familiar?</h2>
+      <div class="head">
+        <h2>Who I work with.</h2>
+        <p class="lead muted">I work with businesses that depend on being found when customers are actively looking for what they sell.</p>
+      </div>
+      <div class="cells">
+        {industries.map((c) => <div><Icon name={c.icon} /><h3>{c.name}</h3><p>{c.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark services" id="services">
+    <div class="wrap">
+      <div class="head"><h2>What I handle each month.</h2></div>
       <ul>
-        {problems.map(([problem, answer]) => (
-          <li class="grid"><h3>“{problem}”</h3><p class="lead">{answer}</p></li>
+        {services.map((s) => (
+          <li><Icon name={s.icon} size={26} /><div><h3>{s.name}</h3><p>{s.text}</p></div></li>
         ))}
       </ul>
     </div>
   </section>
 
-  {(result || studies.length > 0 || testimonials.length > 0) && (
-    <section class="section proof" aria-label="Results">
-      <div class="wrap">
-        {result && <p class="display">{result.sentence}</p>}
-        {result?.evidence && (
-          <figure>
-            <img src={result.evidence.src} alt={result.evidence.alt} width={result.evidence.width} height={result.evidence.height} loading="lazy" />
-            <figcaption class="small muted">{result.evidence.caption}{result.evidence.period && ` Reporting period: ${result.evidence.period}.`}</figcaption>
-          </figure>
-        )}
-        {testimonials.map((t) => (
-          <figure>
-            <blockquote class="lead">“{t.quote}”</blockquote>
-            <figcaption class="small muted">{t.name}, {t.role}</figcaption>
-          </figure>
-        ))}
-        {studies.length > 0 && (
-          <ul class="studies">
-            {studies.map((s) => <li><a class="link" href={`/work/${s.id}/`}>{s.data.client}: {s.data.result}</a></li>)}
-          </ul>
-        )}
-      </div>
-    </section>
-  )}
-
-  <section class="section near monthly" id="services">
-    <div class="wrap grid">
-      <h2>What you get each month</h2>
-      {work.map((column) => (
-        <dl>
-          {column.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
-        </dl>
-      ))}
-    </div>
-  </section>
-
-  <section class="section near pricing" id="packages">
+  <section class="section" id="packages">
     <div class="wrap">
-      <h2>Two plans, priced up front</h2>
-      <div class="offers">
-        {offers.map((offer) => (
-          <div class="offer">
-            <h3>{offer.name}</h3>
-            <p class="muted">{offer.audience}</p>
-            <Price amount={offer.price} />
-            <ul class="scope">{offer.highlights.map((h) => <li>{h}</li>)}</ul>
-          </div>
-        ))}
+      <div class="head">
+        <h2>Two plans with the prices up front.</h2>
+        <p class="lead muted">Both start with six months, then continue month to month.</p>
       </div>
-      <p class="terms">Both plans run for six months, then month to month. Website rebuilds are {usd(rebuild.price)}, or {usd(rebuild.retainerPrice)} with a six-month retainer. <a href="/pricing/">See the full scope and terms</a></p>
-      <div class="promises">
-        <PromiseBlock promise={refundPromise} full />
-        <PromiseBlock promise={leadsPromise} full />
-      </div>
+      <Plans />
+      <a class="more" href="/pricing/">Compare the plans line by line</a>
     </div>
   </section>
 
-  <section class="section near first" id="process">
+  <section class="section band" id="guarantees">
     <div class="wrap">
-      <h2>Your first 90 days</h2>
-      <ol>
-        {days.map(([range, text]) => (
-          <li class="grid"><h3 class="display">{range}</h3><p>{text}</p></li>
-        ))}
-      </ol>
+      <div class="head"><h2>Two guarantees, with the conditions in plain view.</h2></div>
+      <Guarantees />
     </div>
   </section>
 
-  <section class={`section near direct${photo ? ' with-photo' : ''}`}>
-    <div class="wrap grid">
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="head"><h2>Your first 90 days with Rankers.</h2></div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="section dark" id="about">
+    <div class:list={['wrap', 'split', 'founder', { photo }]}>
       {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />}
-      <div class="text">
-        <h2>You’ll work directly with me</h2>
-        <div class="columns">
-          <p class="lead">I’m Anthony. I’m based in Providence, Rhode Island. {site.experience}</p>
-          <p class="lead">I run Rankers on my own. The person who looks at your website is the person who fixes it, writes to you and answers your questions.</p>
-        </div>
-        <a class="link" href="/about/">More about me</a>
+      <div class="copy">
+        <h2>You’ll work directly with me.</h2>
+        <p class="lead">I’m Anthony. {site.experience}</p>
+        <p>I run Rankers on my own, so the person who reviews your website is the person who fixes it. You won’t be sold by one person and handed to another.</p>
+        <a class="btn ghost" href="/about/">More about me</a>
       </div>
+      {!photo && (
+        <dl class="panel">
+          {handle.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+      )}
     </div>
   </section>
 
-  <div class="faq"><Questions items={homeQuestions} /></div>
-
-  <FinalCta
-    id="book"
-    title="Find out what’s holding your website back."
-    text="Send me your website. I’ll look at where you show up, who’s ahead of you and what I’d fix first."
-  />
+  <Questions items={homeQuestions} />
+  <FinalCta id="book" />
 </Base>
 
 <style>
-  /* Hero */
-  .hero .wrap { padding-block: 64px 96px; }
-  .hero h1 { font-size: clamp(38px, 5.2vw, 70px); line-height: 1.08; letter-spacing: -0.018em; margin-top: 20px; max-width: 16.5em; }
-  .hero .sub { margin-top: 28px; max-width: 54ch; }
-  .hero .actions { margin-top: 36px; }
+  .hero .wrap { padding-block: 84px 92px; text-align: center; }
+  .hero .hi { margin-inline: auto; font-size: 18px; font-weight: 500; }
+  .hero h1 { max-width: 900px; margin: 18px auto 0; font-size: clamp(42px, 5.3vw, 72px); line-height: 1.07; letter-spacing: -0.028em; }
+  .hero em { font-style: normal; color: var(--amber); white-space: nowrap; }
+  .hero .lead { max-width: 640px; margin: 24px auto 0; }
+  .hero .actions { justify-content: center; margin-top: 34px; }
 
-  /* Search phrases */
-  .group { margin-top: 48px; }
-  .group h3 { color: var(--muted); padding-bottom: 12px; }
-  .group li { display: grid; grid-template-columns: minmax(0, 1fr) 14.4em; column-gap: var(--gap); align-items: baseline; border-top: 1px solid var(--line); padding-block: 14px 18px; }
-  .group li:last-child { border-bottom: 1px solid var(--line); }
-  .phrase { font: 500 clamp(29px, 3.45vw, 50px)/1.16 var(--serif); letter-spacing: -0.022em; max-width: none; text-wrap: balance; }
-  .after { margin-top: 48px; }
-  .after .actions { margin-top: 12px; }
-  .after .lead { max-width: 56ch; }
+  .proof { padding-block: 64px; }
+  .quote { margin-top: 36px; }
 
-  /* Problems */
-  .problems ul { margin-top: 48px; }
-  .problems li + li { margin-top: 40px; }
-  .problems h3 { grid-column: 1 / 7; font: 500 28px/1.25 var(--serif); letter-spacing: -0.012em; max-width: 17em; }
-  .problems li p { grid-column: 7 / 13; padding-top: 2px; }
+  .copy .label { margin-bottom: 14px; }
+  .copy h2 + p { margin-top: 20px; }
+  .copy p + p { margin-top: 16px; }
+  .copy .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 28px 0 32px; font-size: 16px; }
+  .dark .copy > p:not([class]) { color: var(--on-ink); }
 
-  /* Proof */
-  .proof .display { font-size: clamp(30px, 4vw, 54px); line-height: 1.16; letter-spacing: -0.018em; max-width: 21em; }
-  .proof figure { margin-top: 40px; }
-  .proof figcaption { margin-top: 12px; }
-  .studies { margin-top: 32px; border-top: 1px solid var(--line); }
-  .studies li { border-bottom: 1px solid var(--line); padding-block: 8px; }
+  .services ul { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line-dark); }
+  .services li { display: grid; grid-template-columns: 26px 1fr; gap: 20px; padding-block: 26px; border-top: 1px solid var(--line-dark); }
+  .services li:nth-child(odd) { padding-right: 40px; }
+  .services li:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--line-dark); }
+  .services li p { margin-top: 5px; color: var(--on-ink); }
 
-  /* Monthly work */
-  .monthly .wrap { border-top: 0; }
-  .monthly h2 { grid-column: 1 / 5; max-width: 9em; }
-  .monthly dl:nth-of-type(1) { grid-column: 5 / 10; }
-  .monthly dl:nth-of-type(2) { grid-column: 10 / 13; }
-  .monthly dl > div + div { margin-top: 28px; }
-  dt { font: 600 20px/1.35 var(--sans); }
-  dd { margin-top: 4px; max-width: 34ch; }
+  #packages .more { margin-top: 16px; }
 
-  /* Pricing */
-  .offers { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; border-block: 1px solid var(--line); border-top: 3px solid var(--green); }
-  .offer { padding: 36px 40px 40px 0; }
-  .offer + .offer { padding: 36px 0 40px 40px; border-left: 1px solid var(--line); }
-  .offer :global(.price) { margin-block: 20px 24px; }
-  .terms { margin-top: 24px; max-width: none; }
-  .promises { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 40px; margin-top: 40px; }
+  .founder .btn { margin-top: 28px; }
+  .founder.photo { grid-template-columns: 380px 1fr; }
+  .founder img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .panel { padding: 10px 30px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 6px; }
+  .panel > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; align-items: baseline; padding-block: 19px; }
+  .panel > div + div { border-top: 1px solid var(--line-dark); }
+  dt { font: 700 18px/1.4 var(--display); }
+  dd { color: var(--on-ink); }
 
-  /* First 90 days */
-  .first ol { margin-top: 36px; }
-  .first li { align-items: baseline; border-top: 1px solid var(--line); padding-block: 22px; }
-  .first li h3 { grid-column: 1 / 5; font: 500 28px/1.2 var(--serif); letter-spacing: -0.012em; }
-  .first li p { grid-column: 5 / 13; }
-
-  /* Direct */
-  .direct .text { grid-column: 1 / -1; }
-  .direct .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 24px; }
-  .direct .link { margin-top: 16px; }
-  .with-photo img { grid-column: 1 / 5; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-  .with-photo .text { grid-column: 6 / 13; align-self: center; }
-  .with-photo .columns { grid-template-columns: 1fr; }
-  .faq :global(.section) { padding-top: 0; }
-
-  @media (max-width: 860px) {
-    .group li { grid-template-columns: minmax(0, 1fr); padding-block: 14px; }
-    .phrase { font-size: clamp(29px, 5.2vw, 42px); }
-    .note { color: var(--muted); margin-top: 4px; }
+  @media (max-width: 900px) {
+    #saas :global(figure) { order: 1; }
+    .founder.photo { grid-template-columns: minmax(0, 1fr); }
+    .founder img { max-width: 380px; }
   }
-  @media (max-width: 1024px) {
-    .problems h3 { font-size: 24px; }
-    .monthly h2 { grid-column: 1 / -1; max-width: none; margin-bottom: 32px; }
-    .monthly dl:nth-of-type(1) { grid-column: 1 / 8; }
-    .monthly dl:nth-of-type(2) { grid-column: 8 / 13; }
+  @media (max-width: 760px) {
+    .services ul { grid-template-columns: 1fr; }
+    .services li:nth-child(n) { padding-inline: 0; border-left: 0; }
   }
   @media (max-width: 640px) {
-    .hero .wrap { padding-block: 28px 56px; }
-    .hero h1 { margin-top: 12px; }
-    .hero .sub { margin-top: 20px; }
-    .hero .actions { margin-top: 28px; }
-    .hero .btn { width: 100%; }
-
-    .group { margin-top: 32px; }
-    .phrase { font-size: clamp(27px, 8.4vw, 42px); line-height: 1.12; }
-    .after { margin-top: 32px; }
-    .after .actions { flex-direction: column; align-items: flex-start; gap: 0; }
-
-    .problems ul { margin-top: 28px; }
-    .problems li + li { margin-top: 32px; }
-    .problems h3, .problems li p { grid-column: 1 / -1; }
-    .problems li p { padding-top: 8px; }
-
-    .monthly h2 { margin-bottom: 24px; }
-    .monthly dl:nth-of-type(n) { grid-column: 1 / -1; }
-    .monthly dl > div + div, .monthly dl + dl { margin-top: 20px; }
-    dd { max-width: none; }
-
-    .offers, .promises { grid-template-columns: 1fr; }
-    .offers { margin-top: 28px; }
-    .offer, .offer + .offer { padding: 28px 0 32px; }
-    .offer + .offer { border-left: 0; border-top: 1px solid var(--line); }
-
-    .first ol { margin-top: 24px; }
-    .first li { padding-block: 18px; }
-    .first li h3, .first li p { grid-column: 1 / -1; }
-    .first li h3 { font-size: 25px; margin-bottom: 6px; }
-    .direct .columns { grid-template-columns: 1fr; }
-    .with-photo img, .with-photo .text { grid-column: 1 / -1; }
-    .with-photo img { margin-bottom: 28px; }
+    .hero em { display: block; }
+    .hero .wrap { padding-block: 44px 56px; }
+    .hero .hi { font-size: 17px; max-width: 24em; }
+    .proof { padding-block: 48px; }
+    .copy .btn { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .copy .ticks { grid-template-columns: 1fr; }
+    .panel { padding: 8px 20px; }
+    .panel > div { grid-template-columns: 1fr; padding-block: 15px; }
   }
 </style>

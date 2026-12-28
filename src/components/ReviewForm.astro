@@ -63,24 +63,24 @@ const types = [
 <script src="../scripts/form.ts"></script>
 
 <style>
-  form { border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; }
+  form { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 36px; }
   h2 { font-size: 30px; }
   h2 + p { margin-top: 8px; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .field { margin-top: 24px; border: 0; min-width: 0; }
-  .field > label, legend { display: block; font-weight: 600; margin-bottom: 6px; padding: 0; }
+  .field > label, legend { display: block; font-weight: 500; margin-bottom: 6px; padding: 0; }
   label span { font-weight: 400; color: var(--muted); }
   input[type='text'], input[type='email'], textarea {
     display: block; width: 100%; min-height: 50px; padding: 11px 14px;
-    font: inherit; color: var(--ink); background: var(--white);
-    border: 1px solid var(--field-line); border-radius: var(--radius); transition: border-color 160ms;
+    font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid var(--field-line); border-radius: 4px; transition: border-color 160ms;
   }
   textarea { resize: vertical; }
-  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
   .hint { margin-top: 6px; color: var(--muted); }
   .types { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .types label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-  input[type='radio'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
+  input[type='radio'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
   [aria-invalid='true'] { border-color: var(--error) !important; border-width: 2px !important; }
   .error { color: var(--error); font-size: 15px; font-weight: 500; line-height: 1.5; }
   .error:not(:empty) { margin-top: 6px; }
@@ -95,7 +95,7 @@ const types = [
     #towns-field { display: none; }
     form:has(#type-local:checked) #towns-field, form:has(#type-multi:checked) #towns-field { display: block; }
   }
-  #form-region :global(.sent) { border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; }
+  #form-region :global(.sent) { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 36px; }
   #form-region :global(.sent:focus) { outline: none; }
   #form-region :global(.sent h2) { font-size: 30px; }
   #form-region :global(.sent p) { margin-top: 12px; }

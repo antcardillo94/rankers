@@ -1,0 +1,32 @@
+---
+const paths = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  software: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/>',
+  scales: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-2.5 6a2.9 2.9 0 005 0z"/><path d="M19 7l-2.5 6a2.9 2.9 0 005 0z"/>',
+  pin: '<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8z"/>',
+  health: '<path d="M12 8v8M8 12h8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+  factory: '<path d="M3 20V9l6 4V9l6 4V4h6v16z"/><path d="M8 17h2M14 17h2"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  gear: '<path d="M14.5 6.5a4 4 0 00-5.2 5.2L3.5 17.5l3 3 5.8-5.8a4 4 0 005.2-5.2l-2.7 2.7-2.4-.6-.6-2.4z"/>',
+  page: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  link: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.700l1-1"/>',
+  chart: '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+  phone: '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  refund: '<path d="M4 9h11a5 5 0 010 10H9"/><path d="M8 5L4 9l4 4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.500-4.500"/>',
+  flag: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',
+};
+export type IconName = keyof typeof paths;
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 25, class: cls } = Astro.props;
+---
+<svg class:list={['icon', cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" set:html={paths[name]} />
+
+<style>
+  .icon { color: var(--green); flex: none; }
+  :global(.dark) .icon { color: var(--amber); }
+  :global(.art) .icon, :global(.mapcard) .icon { color: inherit; }
+</style>

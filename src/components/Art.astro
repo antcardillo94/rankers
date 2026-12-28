@@ -1,0 +1,181 @@
+---
+// Seven small illustrations for the problem section. All data is made up and labeled as such.
+interface Props { n: 1 | 2 | 3 | 4 | 5 | 6 | 7; saas?: boolean }
+const { n, saas = false } = Astro.props;
+const answer = saas
+  ? { ask: 'What’s the best CRM for a small agency?', you: 'Your product', picks: [['1', 'Pipeline Desk', 'Review sites, comparisons'], ['2', 'Clientbase', 'Comparisons, own website'], ['3', 'Dealroom Lite', 'Review sites, forums']] }
+  : { ask: 'Which HVAC company should I call?', you: 'Your business', picks: [['1', 'Summit Heating & Air', 'Trade directory, reviews'], ['2', 'Blue Door HVAC', 'Local news, own website'], ['3', 'Comfort Crew', 'Reviews, own website']] };
+const keywords: [string, number, number][] = saas
+  ? [['crm for agencies', 2, 9], ['sales pipeline tool', 3, 14], ['crm with invoicing', 1, 6], ['simple crm', 4, 11]]
+  : [['emergency electrician', 2, 9], ['panel upgrade cost', 3, 14], ['ev charger install', 1, 6], ['electrician near me', 4, 11]];
+const alt = {
+  1: 'Three competitors with fewer reviews fill the top local results. Your business sits in seventh place.',
+  2: 'Website visits climb over six months while inquiries stay flat.',
+  3: 'Six SEO tasks are waiting and none of them has started.',
+  4: 'An AI answer recommends three companies. Yours is not mentioned.',
+  5: 'Paid ads bring in most new customers, referrals bring in some and organic search brings in very few.',
+  6: 'Four keywords have dropped from the top of page one to lower positions.',
+  7: 'A report connects search visits to inquiries and then to new customers, each next to its starting number.',
+}[n];
+---
+<div class="art" role="img" aria-label={`Illustrative example. ${alt}`}>
+  <div class="card" aria-hidden="true">
+    {n === 1 && (
+      <>
+        <div class="top"><span class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6D79" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.5-4.5" /></svg>plumber near me</span></div>
+        <div class="body rows">
+          {[['1', 'Northside Plumbing', '4.3', '41'], ['2', 'Quick Drain Pros', '4.1', '67'], ['3', 'Miller & Sons', '4.4', '29']].map(([r, name, s, c]) => (
+            <div class="row"><b class="rank">{r}</b><span><strong>{name}</strong><small><i>★ {s}</i> · {c} reviews</small></span></div>
+          ))}
+          <div class="gap"><i></i><i></i><i></i></div>
+          <div class="row you"><b class="rank">7</b><span><strong>Your business</strong><small><i>★ 4.9</i> · 186 reviews</small></span></div>
+        </div>
+      </>
+    )}
+    {n === 2 && (
+      <>
+        <div class="bar"><span>Last 6 months</span></div>
+        <div class="body">
+          <div class="legend"><span class="g">Website visits</span><span class="a">Inquiries</span></div>
+          <svg class="plot" viewBox="0 0 400 210">
+            <path d="M0 10h400M0 70h400M0 130h400" stroke="#E3EAE6" stroke-width="1.5" />
+            <path d="M0 190h400" stroke="#CBD6D1" stroke-width="2" />
+            <path d="M4 142L80 128L158 112L236 74L314 54L392 22V190H4z" fill="#2F7F5E" opacity=".1" />
+            <path d="M4 142L80 128L158 112L236 74L314 54L392 22" fill="none" stroke="#2F7F5E" stroke-width="4" stroke-linejoin="round" />
+            <path d="M4 172L80 170L158 173L236 169L314 172L392 171" fill="none" stroke="#F0A33A" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="392" cy="22" r="6" fill="#2F7F5E" /><circle cx="392" cy="171" r="6" fill="#F0A33A" />
+          </svg>
+          <div class="ends"><span>Visits up</span><span>Phone still quiet</span></div>
+        </div>
+      </>
+    )}
+    {n === 3 && (
+      <>
+        <div class="bar"><span>SEO to do</span><span>6 waiting</span></div>
+        <div class="body tasks">
+          {[['Update service pages', '11 weeks'], ['Fix indexing issues', '9 weeks'], ['Refresh outdated content', '8 weeks'], ['Reply to new reviews', '5 weeks'], ['Correct old listings', '4 weeks'], ['Add call tracking', '2 weeks']].map(([t, w], i) => (
+            <div class:list={['task', { late: i < 2 }]}><i class="box"></i><strong>{t}</strong><small>{w}</small></div>
+          ))}
+        </div>
+      </>
+    )}
+    {n === 4 && (
+      <>
+        <div class="bar"><span>AI answer</span></div>
+        <div class="body chat">
+          <p class="ask">{answer.ask}</p>
+          <p>These three come up most often:</p>
+          <div class="picks">
+            {answer.picks.map(([r, name, s]) => (
+              <div class="row"><b class="rank">{r}</b><span><strong>{name}</strong><small>{s}</small></span></div>
+            ))}
+          </div>
+          <div class="row missing"><b class="rank">?</b><span><strong>{answer.you}</strong><small>Not mentioned</small></span></div>
+        </div>
+      </>
+    )}
+    {n === 5 && (
+      <>
+        <div class="bar"><span>Where new customers come from</span></div>
+        <div class="body bars">
+          {[['Paid ads', 64, 'n'], ['Referrals', 28, 'g'], ['Organic search', 8, 'a']].map(([name, v, c]) => (
+            <div><div class="cap"><strong>{name}</strong><span>{v}%</span></div><div class="track"><i class={String(c)} style={`width:${v}%`}></i></div></div>
+          ))}
+          <p class="foot"><b class="rank">$</b>Turn the ads off and most new leads stop.</p>
+        </div>
+      </>
+    )}
+    {n === 6 && (
+      <>
+        <div class="bar table"><span>Keyword</span><span>Was</span><span>Now</span></div>
+        <div class="body kw">
+          {keywords.map(([k, a, b]) => (
+            <div class="table"><strong>{k}</strong><span>{a}</span><span class="now"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M5.5 0v10M1 6l4.500 4.500L10 6" /></svg>{b}</span></div>
+          ))}
+        </div>
+      </>
+    )}
+    {n === 7 && (
+      <>
+        <div class="bar"><span>Monthly report</span><span>Start → now</span></div>
+        <div class="body funnel">
+          {[['Search visits', '860', '1,240', 100], ['Calls and forms', '14', '31', 72], ['New customers', '3', '8', 46]].map(([name, a, b, w], i) => (
+            <div class:list={['step', { last: i === 2 }]} style={`width:${w}%`}><small>{name}</small><p><s>{a}</s><strong>{b}</strong></p></div>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+  <p class="note" aria-hidden="true">Illustrative example</p>
+</div>
+
+<style>
+  .art { display: grid; place-content: center; grid-template-columns: minmax(0, 400px); gap: 16px; min-height: 480px; padding: 36px 32px 24px; background: var(--ink); border-radius: 6px; color: var(--ink); font-size: 15px; line-height: 1.4; }
+  .note { font: 400 12px/1.5 var(--mono); color: var(--on-ink); }
+  .card { background: #fff; border-radius: 6px; overflow: hidden; }
+  i, small, s { font-style: normal; }
+  p { margin: 0; }
+  strong { display: block; font: 700 16px/1.3 var(--display); letter-spacing: -0.01em; }
+  small { font: 400 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: -0.02em; }
+  .top { background: #DCE5E1; padding: 14px; background-image: linear-gradient(90deg, transparent 22%, #EDF2EF 22% 23.500%, transparent 23.500% 70%, #EDF2EF 70% 71.500%, transparent 71.500%); }
+  .search { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 3px; padding: 10px 13px; font-weight: 500; }
+  .bar { display: flex; justify-content: space-between; padding: 14px 18px 12px; border-bottom: 1px solid var(--line); font: 400 12.5px/1.5 var(--mono); color: var(--muted); }
+  .body { padding: 14px; }
+  .row { display: flex; align-items: center; gap: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 4px; }
+  .row + .row { margin-top: 7px; }
+  .row small { display: block; }
+  .row small i { color: #8F560B; }
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding-top: 2px; border-radius: 3px; background: var(--paper); color: var(--muted); font: 800 15px/1 var(--display); }
+  .you { border-color: var(--amber); background: #FFFBF4; }
+  .you .rank, .foot .rank { background: var(--amber); color: var(--on-amber); }
+  .gap { display: grid; gap: 4px; justify-content: center; padding: 9px; }
+  .gap i { width: 4px; height: 4px; border-radius: 50%; background: #9DAEB6; }
+
+  .legend { display: flex; gap: 20px; padding: 4px 4px 16px; font-weight: 500; }
+  .legend span::before { content: ''; display: inline-block; width: 16px; height: 4px; margin-right: 8px; border-radius: 2px; background: var(--green); vertical-align: 4px; }
+  .legend .a::before { background: var(--amber); }
+  .plot { width: 100%; }
+  .ends { display: flex; justify-content: space-between; margin-top: 4px; padding: 12px 4px 4px; border-top: 1px solid var(--line); font: 700 15px/1.3 var(--display); }
+
+  .task { display: flex; align-items: center; gap: 12px; padding: 11px 6px; }
+  .task + .task { border-top: 1px solid var(--line); }
+  .task small { margin-left: auto; }
+  .box { width: 18px; height: 18px; border: 2px solid #9DAEB6; border-radius: 3px; }
+  .late .box { border-color: var(--amber); }
+  .late small { color: #8F560B; }
+
+  .chat > p { padding: 4px; }
+  .chat .ask { width: fit-content; margin: 0 0 12px auto; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 4px; }
+  .picks { margin-block: 8px; }
+  .missing { border: 1.5px dashed #9DAEB6; margin-top: 14px; }
+  .missing small { color: #8F560B; }
+
+  .bars { display: grid; gap: 20px; padding: 20px 18px; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; font: 400 14px/1.4 var(--mono); }
+  .track { height: 18px; margin-top: 7px; background: var(--paper); border-radius: 2px; }
+  .track i { display: block; height: 100%; border-radius: 2px; background: var(--ink-3); }
+  .track .g { background: var(--green); }
+  .track .a { background: var(--amber); }
+  .foot { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 500; }
+
+  .table { display: grid; grid-template-columns: 1fr 44px 62px; align-items: center; }
+  .table > :not(:first-child) { text-align: right; justify-content: flex-end; }
+  .kw { padding-block: 4px; padding-inline: 18px; }
+  .kw .table { padding-block: 15px; font: 400 15px/1.3 var(--mono); color: var(--muted); }
+  .kw .table + .table { border-top: 1px solid var(--line); }
+  .kw strong { color: var(--ink); }
+  .now { display: flex; align-items: center; gap: 6px; color: #8F560B; }
+
+  .funnel { display: grid; justify-items: center; gap: 22px; padding: 20px 18px; }
+  .step { position: relative; padding: 11px 14px 10px; background: var(--paper); border-radius: 4px; text-align: center; }
+  .step + .step::before { content: ''; position: absolute; left: 50%; top: -22px; width: 2px; height: 22px; background: var(--green); }
+  .step small { white-space: nowrap; }
+  .step p { display: flex; justify-content: center; align-items: baseline; gap: 12px; font: 400 15px/1.2 var(--mono); color: var(--muted); }
+  .step s { text-decoration: none; }
+  .step s::after { content: ' →'; }
+  .step strong { font-size: 24px; color: var(--ink); }
+  .last { background: var(--amber); }
+  .last small, .last p, .last strong { color: var(--on-amber); }
+  @media (max-width: 900px) { .art { min-height: 0; padding: 24px 24px 18px; } }
+  @media (max-width: 480px) { .art { padding: 16px 14px 12px; gap: 10px; } .last { min-width: 150px; } }
+</style>

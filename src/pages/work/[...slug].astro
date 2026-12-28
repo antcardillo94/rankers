@@ -1,16 +1,17 @@
 ---
-// Builds /work/ and /work/[slug]/ only when at least one published entry exists.
+// /work/ is the results page. /work/[slug]/ pages appear once a case study is published.
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Prose from '../../components/Prose.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { getWork } from '../../lib/content';
+import Result from '../../components/Result.astro';
+import Art from '../../components/Art.astro';
 import { site } from '../../config/site';
 
 export async function getStaticPaths() {
   const entries = await getWork();
-  if (!entries.length) return [];
   return [
     { params: { slug: undefined }, props: { entries } },
     ...entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
@@ -22,10 +23,10 @@ interface Props {
   entry?: CollectionEntry<'work'>;
 }
 const { entries = [], entry } = Astro.props;
-const root = [{ label: 'Home', href: '/' }, { label: 'Work', href: '/work/' }];
+const root = [{ label: 'Home', href: '/' }, { label: 'Results', href: '/work/' }];
 const trail = entry ? [...root, { label: entry.data.title, href: `/work/${entry.id}/` }] : root;
 const Content = entry && (await render(entry)).Content;
-const title = entry ? entry.data.title : 'Results from client work';
+const title = entry ? entry.data.title : 'Results I can show you';
 const schema = entry
   ? [{
       '@type': 'Article',
@@ -41,34 +42,54 @@ const schema = entry
 ---
 <Base
   title={`${title} | Rankers.so`}
-  description={entry ? entry.data.description : 'Case studies from SEO work by Anthony at Rankers.so.'}
+  description={entry ? entry.data.description : 'Organic visits grew from 90K to over 300K a month while I led content at a SaaS company. See the result and how I’d measure yours.'}
   trail={trail}
   schema={schema}
+  og={entry ? 'home' : 'results'}
   type={entry ? 'article' : 'website'}
   noindex={entry?.data.draft}
 >
   <PageHero title={title} trail={trail}>
-    {entry && <p class="lead">{entry.data.result}{entry.data.period && ` Reporting period: ${entry.data.period}.`}</p>}
+    {entry
+      ? <p class="lead">{entry.data.result}{entry.data.period && ` Reporting period: ${entry.data.period}.`}</p>
+      : <p class="lead">I only publish numbers I can stand behind, so this page is short.</p>}
   </PageHero>
-  <section class="section">
-    <div class="wrap">
-      {Content && <Prose><Content /></Prose>}
-      {!entry && (
-        <ul>
-          {entries.map((e) => (
-            <li><h2><a href={`/work/${e.id}/`}>{e.data.title}</a></h2><p>{e.data.result}</p></li>
-          ))}
-        </ul>
+  {Content && <section class="section"><div class="wrap"><Prose><Content /></Prose></div></section>}
+  {!entry && (
+    <Fragment>
+      <section class="section"><div class="wrap"><Result /></div></section>
+      {entries.length > 0 && (
+        <section class="section band"><div class="wrap">
+          <h2>Case studies</h2>
+          <ul>
+            {entries.map((e) => (
+              <li><h3><a href={`/work/${e.id}/`}>{e.data.title}</a></h3><p>{e.data.result}</p></li>
+            ))}
+          </ul>
+        </div></section>
       )}
-    </div>
-  </section>
-  <FinalCta
-    title="Find out what’s holding your website back."
-    text="Send me your website. I’ll look at where you show up, who’s ahead of you and what I’d fix first."
-  />
+      <section class="section band">
+        <div class="wrap split">
+          <div class="stack">
+            <h2>How I’ll measure yours</h2>
+            <p class="lead">Traffic is only useful if it turns into customers. I record your starting numbers first, then report on the ones your business runs on.</p>
+            <ul class="ticks">
+              <li>Local businesses see calls, forms and direction requests</li>
+              <li>SaaS companies see demos and signups</li>
+              <li>Everyone sees what I did and what comes next</li>
+            </ul>
+          </div>
+          <Art n={7} />
+        </div>
+      </section>
+    </Fragment>
+  )}
+  <FinalCta />
 </Base>
 
 <style>
-  li { padding-block: 28px; border-top: 1px solid var(--line); }
-  li p { margin-top: 8px; }
+  ul:not(.ticks) { margin-top: 28px; }
+  ul:not(.ticks) li { padding-block: 22px; border-top: 1px solid var(--line); }
+  li p { margin-top: 6px; color: var(--muted); }
+  .ticks li + li { margin-top: 10px; }
 </style>

@@ -1,27 +1,28 @@
-// Redraws the share images and PNG icons. Run it after changing a page headline.
+// Redraws the share images and the square logo. Run it after changing a page headline.
 // Needs Playwright with Chromium installed.
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const font = (name) =>
-  readFileSync(`node_modules/@fontsource-variable/${name}/files/${name}-latin-wght-normal.woff2`).toString('base64');
+const font = (name) => readFileSync(`src/assets/fonts/${name}.woff2`).toString('base64');
 const css = `
-  @font-face { font-family: Besley; font-weight: 400 900; src: url(data:font/woff2;base64,${font('besley')}); }
-  @font-face { font-family: Franklin; font-weight: 100 900; src: url(data:font/woff2;base64,${font('libre-franklin')}); }
-  body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 80px; background: #12372A; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-  b { font: 600 40px/1 Besley; letter-spacing: -0.02em; }
-  h1 { margin: 0; font: 500 84px/1.08 Besley; letter-spacing: -0.02em; text-wrap: balance; }
-  p { margin: 0; font: 400 28px/1.4 Franklin; color: #DCE7DF; }`;
+  @font-face { font-family: Overpass; font-weight: 100 900; src: url(data:font/woff2;base64,${font('overpass-latin')}); }
+  @font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url(data:font/woff2;base64,${font('public-sans-latin')}); }
+  body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 68px 80px 64px; background: #0D1A29; color: #fff; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 14px solid #F0A33A; }
+  div { display: flex; align-items: center; gap: 16px; font: 900 44px/1 Overpass; letter-spacing: -0.04em; }
+  em { font-style: normal; color: #F0A33A; }
+  h1 { margin: 0; font: 750 82px/1.06 Overpass; letter-spacing: -0.028em; text-wrap: balance; }
+  p { margin: 0; font: 400 29px/1.4 'Public Sans'; color: #AEC1CE; }`;
+const pin = '<svg width="37" height="44" viewBox="0 0 22 26"><path d="M11 1C6 1 2 5 2 10c0 6.5 9 15 9 15s9-8.5 9-15c0-5-4-9-9-9z" fill="#F0A33A"/><circle cx="11" cy="10" r="3.4" fill="#0D1A29"/></svg>';
 
-const local = 'Local service businesses';
 const cards = {
-  home: ['Get found when your customers are ready to buy.', 'SEO for local service businesses and SaaS companies'],
-  'local-seo': ['Local SEO that gets your phone ringing', local],
-  'saas-seo': ['Get on the shortlist before the demo', 'SEO for B2B SaaS companies'],
-  pricing: ['Know the price before you call', 'Local SEO $1,200 a month. Growth SEO $2,000 a month.'],
-  about: ['I’m Anthony. I do the work myself.', 'Independent SEO consultant in Providence, Rhode Island'],
-  'free-seo-review': ['Get a free SEO review', 'Where you show up, who’s ahead and what to fix first'],
+  home: ['I help businesses get found when customers are <em>ready to buy.</em>', 'SEO for local businesses and SaaS companies'],
+  'local-seo': ['Local SEO that gets your <em>phone ringing</em>', 'For roofers, plumbers, HVAC and other service businesses'],
+  'saas-seo': ['Get on the shortlist <em>before the demo</em>', 'SEO for B2B SaaS companies'],
+  results: ['<em>90K → 300K+</em> monthly organic visits', 'Growth at a SaaS company while I led content'],
+  pricing: ['Know the price <em>before you call</em>', 'Local SEO $1,200 a month. Growth SEO $2,000 a month.'],
+  about: ['I’m Anthony. I do the <em>work myself.</em>', 'Independent SEO consultant'],
+  'free-seo-review': ['Get a <em>free SEO review</em>', 'Where you show up, who’s ahead and what to fix first'],
   privacy: ['Privacy', 'What the form collects and where it goes'],
 };
 
@@ -29,25 +30,13 @@ mkdirSync('public/og', { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [name, [title, line]] of Object.entries(cards)) {
-  await page.setContent(`<style>${css}</style><b>Rankers.so</b><h1>${title}</h1><p>${line}</p>`);
+  await page.setContent(`<style>${css}</style><div>${pin}<span>Rankers<em>.so</em></span></div><h1>${title}</h1><p>${line}</p>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `public/og/${name}.png` });
 }
 
-const svg = readFileSync('public/favicon.svg', 'utf8');
-const icon = async (size) => {
-  await page.setViewportSize({ width: size, height: size });
-  await page.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
-  return page.screenshot();
-};
-writeFileSync('public/apple-touch-icon.png', await icon(180));
-writeFileSync('public/icon-512.png', await icon(512));
-// An .ico file is a 22-byte header followed by the PNG itself.
-const png = await icon(32);
-const head = Buffer.alloc(22);
-head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
-head.writeUInt8(32, 6); head.writeUInt8(32, 7);
-head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
-head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
-writeFileSync('public/favicon.ico', Buffer.concat([head, png]));
+// Square logo for the schema. The favicon files are the original pin icons.
+await page.setViewportSize({ width: 512, height: 512 });
+await page.setContent(`<style>body{margin:0;height:512px;display:grid;place-items:center;background:#0D1A29}svg{width:270px;height:auto}</style>${pin}`);
+await page.screenshot({ path: 'public/icon-512.png' });
 await browser.close();

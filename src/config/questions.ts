@@ -23,7 +23,7 @@ const guarantee: Question = {
   q: 'Can you guarantee rankings?',
   a: [
     "No. Nobody controls Google’s results, so be careful with anyone who says they can.",
-    "I put my own fee on the line instead. You get a 30-day money-back promise on either plan. Local SEO clients also get the leads promise, with its conditions listed on the pricing page.",
+    "I put my own fee on the line instead. Both plans come with a 30-day money-back guarantee. Local SEO also has a performance guarantee tied to your calls and form leads, with every condition listed on the pricing page.",
   ],
 };
 
@@ -134,7 +134,7 @@ const whySix: Question = {
   q: 'Why six months?',
   a: [
     'New pages usually need three to five months to settle in search. Six months gives the work time to show up in your calls or demos.',
-    "You’re covered by the 30-day promise if you change your mind early.",
+    "You’re covered by the 30-day guarantee if you change your mind early.",
   ],
 };
 

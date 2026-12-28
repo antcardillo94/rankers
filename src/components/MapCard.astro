@@ -1,0 +1,90 @@
+---
+// The original Rankers map widget. The server renders the finished state;
+// scripts/map.ts replays the climb when the widget scrolls into view.
+const rows = [
+  { name: 'Apex Roofing Co.', stars: '4.9', reviews: 312, miles: '1.2', from: 2, to: 0, you: true },
+  { name: 'Coastline Roofers', stars: '4.6', reviews: 88, miles: '2.4', from: 0, to: 1 },
+  { name: 'Statewide Exteriors', stars: '4.4', reviews: 51, miles: '3.1', from: 1, to: 2 },
+];
+---
+<figure class="wrapper">
+  <div class="mapcard" role="group" aria-label="Example of local search results for roof repair near me">
+    <div class="map-field">
+      <svg class="map" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="480" height="160" fill="#DCE5E1" />
+        <path d="M0 34h480M0 112h480M74 0v160M196 0v160M318 0v160M410 0v160" stroke="#C6D3CD" stroke-width="7" />
+        <path d="M0 34h480M0 112h480M74 0v160M196 0v160M318 0v160M410 0v160" stroke="#EDF2EF" stroke-width="3" />
+        <path d="M-10 158L214 -8" stroke="#C6D3CD" stroke-width="9" />
+        <path d="M-10 158L214 -8" stroke="#EDF2EF" stroke-width="4" />
+        <rect x="204" y="62" width="106" height="42" fill="#CBDDD0" />
+        <rect x="330" y="122" width="62" height="28" fill="#D2DDD8" />
+        <circle class="ring" cx="240" cy="116" r="8" />
+        <circle class="ring two" cx="240" cy="116" r="8" />
+        <circle class="ring three" cx="240" cy="116" r="8" />
+        <path d="M240 88c-7 0-12.500 5.600-12.500 12.500 0 9 12.500 20 12.500 20s12.500-11 12.500-20c0-6.900-5.500-12.500-12.500-12.500z" fill="#0D1A29" />
+        <circle cx="240" cy="100.500" r="4.600" fill="#F0A33A" />
+      </svg>
+      <div class="query">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6D79" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.500-4.500" /></svg>
+        <span class="text">roof repair near me</span>
+        <span class="geo">Your town</span>
+      </div>
+    </div>
+    <div class="pack-head"><span>Local pack</span><span class="live">Sample results</span></div>
+    <ol class="pack">
+      {rows.map((r) => (
+        <li class:list={['row', { 'is-top': r.you }]} style={`--at: ${r.to}`} data-from={r.from} data-to={r.to} data-you={r.you ? '' : undefined}>
+          <span class="rank">{r.to + 1}</span>
+          <span class="biz">
+            <span class="name">{r.name}</span>
+            <span class="meta"><span class="stars">★ {r.stars}</span> · {r.reviews} reviews · {r.miles} mi</span>
+          </span>
+          {r.you && <span class="you">Your business</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption>Illustrative example with made-up businesses. Nobody can guarantee a position.</figcaption>
+</figure>
+<script src="../scripts/map.ts"></script>
+
+<style>
+  .wrapper { width: 100%; max-width: 540px; justify-self: end; }
+  figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--on-ink); }
+  .mapcard { background: var(--card); color: var(--ink); border-radius: 6px; overflow: hidden; }
+  .map-field { position: relative; height: 164px; background: #DCE5E1; overflow: hidden; }
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring { fill: none; stroke: var(--green); stroke-width: 1.5; opacity: 0.35; animation: pulse 3.4s ease-out infinite; }
+  .two { animation-delay: 1.1s; }
+  .three { animation-delay: 2.2s; }
+  @keyframes pulse { 0% { r: 8px; opacity: 0.6; } 100% { r: 78px; opacity: 0; } }
+  .query { position: absolute; inset: 16px 16px auto; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #fff; border-radius: 3px; box-shadow: 0 3px 10px rgb(13 26 41 / 0.14); }
+  .query svg { flex: none; }
+  .text { font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .geo { margin-left: auto; padding-left: 12px; border-left: 1px solid var(--line); font: 400 12px/1.5 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .pack-head { display: flex; justify-content: space-between; padding: 15px 20px 12px; border-bottom: 1px solid var(--line); font: 400 12px/1.5 var(--mono); color: var(--muted); }
+  .pack-head span:first-child { letter-spacing: 0.12em; text-transform: uppercase; }
+  .live { color: #276B4F; }
+  .live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--green); vertical-align: 1px; }
+  .pack { position: relative; height: 270px; }
+  .row {
+    position: absolute; inset: 12px 12px auto; height: 78px; transform: translateY(calc(84px * var(--at)));
+    display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    transition: transform 0.75s cubic-bezier(0.22, 0.85, 0.25, 1), border-color 0.5s, background-color 0.5s;
+  }
+  .row.is-top { border-color: var(--amber); background: #FFFBF4; z-index: 1; }
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding-top: 2px; border-radius: 3px; background: var(--paper); color: var(--muted); font: 800 15px/1 var(--display); transition: background-color 0.5s, color 0.5s; }
+  .is-top .rank { background: var(--amber); color: var(--on-amber); }
+  .biz { min-width: 0; flex: 1; }
+  .name, .meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font: 700 17px/1.3 var(--display); letter-spacing: -0.012em; }
+  .meta { margin-top: 2px; font: 400 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: -0.02em; }
+  .stars { color: #8F560B; }
+  .you { flex: none; padding: 5px 8px; border-radius: 2px; background: var(--ink); color: var(--amber); font: 400 11px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s 0.3s; }
+  .is-top .you { opacity: 1; }
+  @media (max-width: 900px) { .wrapper { justify-self: start; } }
+  @media (max-width: 460px) {
+    .you { display: none; }
+    .is-top .name::after { content: ' (you)'; font-weight: 700; color: #8F560B; }
+  }
+</style>

@@ -12,7 +12,6 @@ export const organization = {
   email: site.email,
   description: site.description,
   logo: `${site.url}/icon-512.png`,
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'RI', addressCountry: 'US' },
   founder: { '@id': personId },
 };
 
@@ -27,14 +26,13 @@ export const person = {
   ...(site.linkedin && { sameAs: [site.linkedin] }),
 };
 
-export const service = (offer: Offer, path: string, areaServed?: string[]) => ({
+export const service = (offer: Offer, path: string) => ({
   '@type': 'Service',
   name: offer.name,
   serviceType: 'Search engine optimization',
   url: `${site.url}${path}`,
   provider: { '@id': orgId },
   audience: { '@type': 'BusinessAudience', name: offer.audience },
-  ...(areaServed && { areaServed }),
   offers: {
     '@type': 'Offer',
     priceCurrency: 'USD',

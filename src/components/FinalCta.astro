@@ -2,29 +2,30 @@
 import { site } from '../config/site';
 interface Props {
   id?: string;
-  title: string;
-  text: string;
+  title?: string;
+  text?: string;
 }
-const { id, title, text } = Astro.props;
+const {
+  id,
+  title = 'Let’s find out what’s holding your SEO back.',
+  text = 'Send me your website and I’ll show you where you’re losing visibility, what your competitors are doing differently, and what I’d fix first.',
+} = Astro.props;
 ---
-<section class="on-green" id={id}>
-  <div class="wrap"><div class="inner">
+<section class="dark section" id={id}>
+  <div class="wrap">
     <h2>{title}</h2>
     <p class="lead">{text}</p>
     <div class="actions">
       <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
-      <a class="link" href={site.booking}>Book a call</a>
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
-  </div></div>
+  </div>
 </section>
 
 <style>
-  .inner { padding-block: 104px; border-bottom: 1px solid rgb(220 231 223 / 0.35); }
-  h2 { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.1; max-width: 21ch; }
-  .lead { margin-top: 24px; max-width: 52ch; }
-  .actions { margin-top: 32px; }
-  @media (max-width: 640px) {
-    .inner { padding-block: 64px 56px; }
-    .btn { width: 100%; }
-  }
+  .wrap { text-align: center; }
+  h2 { font-size: clamp(34px, 4.2vw, 54px); max-width: 15em; margin-inline: auto; }
+  .lead { margin: 20px auto 0; max-width: 56ch; text-wrap: balance; }
+  .actions { justify-content: center; margin-top: 32px; gap: 14px 28px; }
+  .email { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 </style>

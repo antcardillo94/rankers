@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+const months = [
+  { icon: 'compass', name: 'Month one', text: 'Establish tracking, review the website, identify technical issues, fix immediate problems and prioritize opportunities.' },
+  { icon: 'page', name: 'Month two', text: 'Publish and improve important pages, strengthen search visibility, and begin relevant authority-building work.' },
+  { icon: 'chart', name: 'Month three', text: 'Review performance, identify what is generating inquiries, and prioritize the next round of improvements.' },
+] as const;
+---
+<ol>
+  {months.map((m, i) => (
+    <li>
+      <span class="stop" aria-hidden="true">{`0${i + 1}`}</span>
+      <h3><Icon name={m.icon} size={22} />{m.name}</h3>
+      <p>{m.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  li { position: relative; }
+  li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: 56px; right: -28px; height: 2px; background: repeating-linear-gradient(90deg, #9DB0AA 0 9px, transparent 9px 18px); }
+  .stop { display: grid; place-items: center; width: 44px; height: 44px; padding-top: 2px; border: 2px solid var(--green); border-radius: 50%; font: 800 16px/1 var(--display); }
+  li:last-child .stop { background: var(--amber); border-color: var(--amber); }
+  h3 { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 22px; }
+  h3 :global(svg) { margin-top: -4px; }
+  p { margin-top: 8px; color: var(--muted); max-width: 40ch; }
+  @media (max-width: 760px) {
+    ol { grid-template-columns: 1fr; gap: 0; }
+    li { padding: 0 0 32px 64px; }
+    li:last-child { padding-bottom: 0; }
+    .stop { position: absolute; left: 0; top: 0; }
+    li:not(:last-child)::after { top: 52px; bottom: 8px; left: 21px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(#9DB0AA 0 9px, transparent 9px 18px); }
+    h3 { margin-top: 0; padding-top: 9px; }
+  }
+</style>

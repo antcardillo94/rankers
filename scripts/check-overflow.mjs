@@ -6,19 +6,19 @@ const base = process.env.BASE ?? 'http://localhost:4321';
 const paths = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html')).map((p) => '/' + p.replace(/index\.html$/, ''));
 const browser = await chromium.launch();
 let bad = 0;
-await Promise.all([320, 375, 430, 768, 1024, 1280, 1920].map(async (width) => {
+await Promise.all([320, 375, 390, 768, 1024, 1280, 1440, 1920].map(async (width) => {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   for (const path of paths) {
     await page.goto(base + path);
     await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => (d.open = true)); return document.fonts.ready; });
     const found = await page.evaluate(() => {
       const w = document.documentElement.clientWidth;
-      const over = [...document.querySelectorAll('body *')].filter((e) => !e.closest('.trap, .skip, .visually-hidden') && e.getBoundingClientRect().right > w + 0.5);
+      const over = [...document.querySelectorAll('body *')].filter((e) => !e.closest('.trap, .skip, .visually-hidden, svg *') && e.getBoundingClientRect().right > w + 0.5);
       return { scroll: document.documentElement.scrollWidth > w, over: over.slice(0, 3).map((e) => e.outerHTML.slice(0, 90)) };
     });
     if (found.scroll || found.over.length) { bad++; console.error(width, path, found); }
   }
 }));
 await browser.close();
-console.log(`${paths.length} pages at 7 widths, ${bad} with overflow`);
+console.log(`${paths.length} pages at 8 widths, ${bad} with overflow`);
 process.exit(bad ? 1 : 0);
