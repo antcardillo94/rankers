@@ -35,6 +35,7 @@ const links = [...footerLinks, ...((await getPosts()).length ? [collectionLinks.
   .top { display: grid; grid-template-columns: 1.3fr 1.3fr auto; gap: 32px 64px; padding-block: 44px 36px; }
   .top p { margin-top: 6px; max-width: 32ch; font-size: 16px; }
   nav ul { columns: 2; column-gap: 32px; }
+  nav li { break-inside: avoid; }
   footer nav a, .contact a, .base a { display: flex; width: fit-content; align-items: center; min-height: 44px; font-size: 16px; text-decoration-color: transparent; }
   .contact a:first-child { color: #fff; text-decoration-color: var(--amber); }
   .base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 14px; border-top: 1px solid var(--line-dark); }

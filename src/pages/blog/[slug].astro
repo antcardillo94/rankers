@@ -1,0 +1,148 @@
+---
+import { render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { categoryPath, formatDate, getPosts, lastChanged, relatedTo, type Post } from '../../lib/content';
+import { blogImage } from '../../lib/blog-images';
+import { article } from '../../lib/schema';
+import { site } from '../../config/site';
+import { services, type ServiceId } from '../../data/pricing';
+
+interface Props { post: Post }
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { seo } = data;
+const { Content, headings } = await render(post.entry);
+const cover = blogImage(data.cover?.image);
+const social = blogImage(seo.socialImage) ?? cover;
+const socialImage = social && (await getImage({ src: social, width: 1200, height: 630, fit: 'cover', format: 'jpeg', layout: 'none' }));
+const image = {
+  src: socialImage?.src ?? '/og/blog.png',
+  alt: (!seo.socialImage && data.cover?.alt) || data.title,
+};
+const description = seo.description ?? (data.description || data.title);
+const updated = lastChanged(post) > data.published ? lastChanged(post) : undefined;
+const related = relatedTo(post, await getPosts());
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = toc.filter((h) => h.depth === 2).length >= 3;
+
+const serviceFor: Record<string, ServiceId> = { 'Local SEO': 'local', 'Google Business Profile': 'local', 'SaaS SEO': 'saas' };
+const service = serviceFor[data.category ?? ''];
+const offers = service ? [services[service]] : Object.values(services);
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: data.title, href: post.path }];
+---
+<Base
+  title={seo.title ?? `${data.title} | Rankers.so`}
+  description={description}
+  canonical={seo.canonical}
+  noindex={data.draft || seo.noindex}
+  type="article"
+  image={image}
+  socialTitle={seo.socialTitle ?? seo.title ?? data.title}
+  socialDescription={seo.socialDescription ?? description}
+  article={{ published: data.published, updated, section: data.category, tags: data.tags }}
+  trail={trail}
+  schema={[article(post, `${site.url}${post.path}`, `${site.url}${image.src}`, description)]}
+>
+  <article>
+    <PageHero label={data.category} title={data.title} trail={trail}>
+      {data.description && <p class="lead">{data.description}</p>}
+      <p class="facts">
+        <span>By {data.author}</span>
+        <span>Published <time datetime={data.published.toISOString().slice(0, 10)}>{formatDate(data.published)}</time></span>
+        {updated && <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></span>}
+        <span>{post.minutes} min read</span>
+      </p>
+    </PageHero>
+
+    <div class:list={['wrap', 'layout', { showToc }]}>
+      {showToc && (
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <nav aria-label="On this page">
+            <ol>{toc.map((h) => <li class:list={{ sub: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        </details>
+      )}
+      <div class="column">
+        {cover && (
+          <figure>
+            <Image src={cover} alt={data.cover?.alt ?? ''} width={Math.min(cover.width, 1440)} sizes="(min-width: 820px) 720px, calc(100vw - 40px)" loading="eager" fetchpriority="high" />
+            {data.cover?.caption && <figcaption>{data.cover.caption}</figcaption>}
+          </figure>
+        )}
+        <ArticleBody><Content /></ArticleBody>
+
+        <aside class="author" aria-label="About the author">
+          <h2>Written by {data.author}</h2>
+          {data.author === site.owner && <p>{site.experience} I run Rankers on my own and do the work myself. <a href="/about/">More about {site.owner}</a></p>}
+          <ul>
+            {offers.map((s) => <li><a href={s.path}>{s.name} services</a></li>)}
+            {offers.map((s) => <li><a href={s.pricingPath}>{s.name} pricing</a></li>)}
+            {data.category && <li><a href={categoryPath(data.category)}>More on {data.category}</a></li>}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section band">
+      <div class="wrap">
+        <h2 class="next">Related articles</h2>
+        <PostGrid posts={related} />
+      </div>
+    </section>
+  )}
+  <FinalCta service={service} title="Want me to look at your website?" text="Send it to me and I’ll show you where you’re losing visibility and what I’d fix first." />
+</Base>
+
+<style>
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 26px; max-width: none; margin-top: 24px; font-size: 16px; color: var(--on-ink); }
+  article :global(nav ol) { flex-wrap: nowrap; }
+  article :global(nav li) { flex: none; }
+  article :global(nav li[aria-current]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  article :global(h1) { max-width: 20em; font-size: clamp(34px, 4.2vw, 54px); overflow-wrap: break-word; }
+
+  .layout { padding-block: 56px var(--space); }
+  .column { min-width: 0; max-width: 720px; margin-inline: auto; }
+  .showToc { display: grid; grid-template-columns: minmax(0, 720px) 280px; justify-content: space-between; align-items: start; gap: 40px 64px; }
+  .showToc .column { width: 100%; margin: 0; grid-area: 1 / 1; }
+
+  .toc { grid-column: 2; position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow-y: auto; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  summary { font: 700 18px/1.4 var(--display); cursor: pointer; }
+  .toc ol { margin-top: 10px; }
+  .toc li { font-size: 16px; line-height: 1.4; }
+  .toc a { display: block; padding-block: 6px; text-decoration-color: transparent; overflow-wrap: anywhere; }
+  .toc a:hover { text-decoration-color: var(--amber-deep); }
+  .toc .sub { padding-left: 16px; color: var(--muted); }
+
+  figure { margin-bottom: 40px; }
+  figure :global(img) { width: 100%; height: auto; border-radius: 6px; }
+  figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+  .author { margin-top: 64px; padding: 28px 30px 20px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .author h2 { font-size: 23px; }
+  .author p { margin-top: 8px; }
+  .author ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+  .author li a { display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; }
+  .next { margin-bottom: 28px; font-size: 32px; }
+
+  @media (max-width: 1080px) {
+    .showToc { grid-template-columns: minmax(0, 720px); justify-content: center; }
+    .toc { position: static; grid-column: 1; max-height: none; }
+    .showToc .column { grid-area: auto; }
+    .toc a { padding-block: 10px; }
+  }
+  @media (max-width: 640px) { .layout { padding-top: 32px; } .author { padding: 24px 20px 14px; } }
+</style>

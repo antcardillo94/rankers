@@ -10,7 +10,7 @@ const root = resolve('.vercel/output/static');
 const { routes } = JSON.parse(readFileSync('.vercel/output/config.json', 'utf8'));
 const rules = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const { default: app } = await import(pathToFileURL(resolve('.vercel/output/functions/_render.func/.vercel/output/server/entry.mjs')).href);
-const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', xml: 'application/xml', txt: 'text/plain', ico: 'image/x-icon' };
+const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', xml: 'application/xml', txt: 'text/plain', ico: 'image/x-icon' };
 
 export const render = (path) => app.fetch(new Request(`https://rankers.so${path}`));
 

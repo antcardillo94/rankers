@@ -11,6 +11,8 @@ import Process from '../components/Process.astro';
 import Questions from '../components/Questions.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { site } from '../config/site';
+import PostGrid from '../components/PostGrid.astro';
+import { getPosts } from '../lib/content';
 import { homeQuestions } from '../config/questions';
 
 const localWork = [
@@ -37,6 +39,7 @@ const services = [
   { icon: 'link', name: 'Links and authority building', text: 'I earn relevant links and mentions, starting with the groups and suppliers you already know.' },
   { icon: 'chart', name: 'Reporting and measurement', text: 'I track calls, forms, demos and AI answers against your starting numbers.' },
 ] as const;
+const posts = await getPosts();
 const handle = [
   ['Strategy', 'I choose what to work on and tell you why.'],
   ['Execution', 'I write the pages, make the fixes and earn the links.'],
@@ -168,6 +171,16 @@ const { photo, testimonials } = site;
     </div>
   </section>
 
+  {posts.length > 0 && (
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="head"><h2>From the blog</h2></div>
+        <PostGrid posts={posts.slice(0, 3)} />
+        <a class="more all" href="/blog/">See every article</a>
+      </div>
+    </section>
+  )}
+
   <Questions items={homeQuestions} />
   <FinalCta id="book" />
 </Base>
@@ -194,6 +207,8 @@ const { photo, testimonials } = site;
   .services li:nth-child(odd) { padding-right: 40px; }
   .services li:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--line-dark); }
   .services li p { margin-top: 5px; color: var(--on-ink); }
+
+  .all { margin-top: 24px; }
 
   .founder .btn { margin-top: 28px; }
   .founder.photo { grid-template-columns: 380px 1fr; }

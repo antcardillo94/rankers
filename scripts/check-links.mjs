@@ -26,8 +26,12 @@ for (const [path, source] of Object.entries(html)) {
     if (map.has(value)) errors.push(`${path}: same title or description as ${map.get(value)}`);
     map.set(value, path);
   }
-  if (path !== '/404.html' && !source.includes(`rel="canonical" href="https://rankers.so${path}"`)) errors.push(`${path}: wrong canonical`);
-  if (/[—–]/.test(source)) errors.push(`${path}: contains a dash character`);
+  const article = /^\/blog\/[^/]+\/$/.test(path);
+  const noindex = source.includes('name="robots" content="noindex');
+  // An article can point its canonical at another website or be hidden from search engines.
+  if (!noindex && !(article && /rel="canonical" href="https:/.test(source)) && !source.includes(`rel="canonical" href="https://rankers.so${path}"`)) errors.push(`${path}: wrong canonical`);
+  // Site copy avoids dashes. Articles are the author's own writing.
+  if (!path.startsWith('/blog/') && /[—–]/.test(source.replace(/<section[^>]*id="articles"[\s\S]*?<\/section>/, ''))) errors.push(`${path}: contains a dash character`);
 }
 console.log(`${Object.keys(html).length} pages, ${links} internal links and assets, ${errors.length} problems`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

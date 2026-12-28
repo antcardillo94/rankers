@@ -1,0 +1,43 @@
+<div class="article"><slot /></div>
+
+<style is:global>
+  .article { font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
+  .article p { max-width: none; }
+  .article > * + * { margin-top: 22px; }
+  .article > :first-child { margin-top: 0; }
+  .article h2, .article h3, .article h4 { scroll-margin-top: 24px; }
+  .article h2 { margin-top: 52px; font-size: clamp(27px, 2.8vw, 34px); line-height: 1.18; }
+  .article h3 { margin-top: 38px; font-size: 24px; line-height: 1.25; }
+  .article h4 { margin: 30px 0 0; font: 700 20px/1.35 var(--display); letter-spacing: -0.01em; }
+  .article h5, .article h6 { margin: 26px 0 0; font: 700 18px/1.4 var(--display); }
+  .article :is(h2, h3, h4, h5, h6) + * { margin-top: 12px; }
+  .article a { font-weight: 500; }
+  .article strong { font-weight: 650; }
+
+  .article ul { list-style: disc; padding-left: 26px; }
+  .article ol { list-style: decimal; padding-left: 26px; }
+  .article li { padding-left: 4px; }
+  .article li::marker { color: var(--green); font-weight: 600; }
+  .article li + li, .article li > :is(ul, ol) { margin-top: 9px; }
+  .article li > p + p { margin-top: 12px; }
+  .article li:has(> input) { list-style: none; margin-left: -22px; }
+
+  .article blockquote { padding: 4px 0 4px 24px; border-left: 4px solid var(--amber); font-size: 20px; line-height: 1.6; }
+  .article blockquote > * + * { margin-top: 14px; }
+  .article hr { height: 1px; margin-block: 44px; border: 0; background: var(--line); }
+  .article img { width: auto; max-width: 100%; height: auto; margin-inline: auto; border-radius: 6px; }
+
+  .article .table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .article table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .article > table { display: block; overflow-x: auto; }
+  .article :is(th, td) { min-width: 130px; padding: 13px 18px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .article :is(th, td) > p + p { margin-top: 8px; }
+  .article thead th { background: var(--ink); border-top: 0; color: #fff; font: 700 16px/1.4 var(--display); }
+  .article [align='right'] { text-align: right; }
+  .article [align='center'] { text-align: center; }
+
+  .article code { font: 0.88em/1.5 var(--mono); }
+  .article :not(pre) > code { padding: 2px 6px; background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow-wrap: anywhere; }
+  .article pre { padding: 20px 22px; border-radius: 6px; overflow-x: auto; font-size: 17px; }
+  @media (max-width: 640px) { .article { font-size: 17px; line-height: 1.68; } .article h2 { margin-top: 42px; } .article blockquote { font-size: 18px; padding-left: 18px; } }
+</style>

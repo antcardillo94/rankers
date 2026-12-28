@@ -1,0 +1,181 @@
+# Pages CMS configuration. It describes the blog editor at https://app.pagescms.org/
+# Field names must match src/content.config.ts.
+media:
+  - name: blog-images
+    label: Blog images
+    icon: Image01
+    input: src/assets/blog
+    output: ../../assets/blog
+    extensions: [jpg, jpeg, png, webp, avif, gif]
+    rename: safe
+    maxsize: 8MB
+
+settings:
+  site:
+    branches:
+      main:
+        url: https://rankers.so
+
+content:
+  - name: blog
+    label: Blog articles
+    icon: News01
+    type: collection
+    path: src/content/blog
+    # The file is named once, when the article is created. Editing the title never renames it.
+    filename: '{fields.slug}.md'
+    subfolders: false
+    exclude: [.gitkeep]
+    operations:
+      rename: false
+    create:
+      label: New article
+    site:
+      path: /blog/{fields.slug}/
+    view:
+      fields: [title, category, published, draft]
+      primary: title
+      sort: [published, title, category]
+      search: [title, description, category]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: On keeps the article off the website. Turn it off and save to publish.
+      - name: title
+        label: Article title
+        type: string
+        required: true
+        options:
+          maxlength: 140
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers and single hyphens, for example local-seo-cost
+        description: 'The last part of the address, for example `local-seo-cost`. Leave it alone after you publish because changing it breaks existing links. If you duplicated an article, enter a new one.'
+        options:
+          maxlength: 80
+      - name: description
+        label: Short description
+        type: text
+        required: true
+        description: One or two sentences. Shown under the title and on the blog page. Search engines see it too unless you fill in a meta description.
+        options:
+          maxlength: 300
+      - name: cover
+        label: Featured image
+        type: object
+        fields:
+          - name: image
+            label: Cover image
+            type: image
+            description: A wide image works best, at least 1520 pixels across.
+            options:
+              media: blog-images
+          - name: alt
+            label: Alt text
+            type: string
+            description: Say what the image shows, for people who can't see it.
+          - name: caption
+            label: Caption (optional)
+            type: string
+      - name: body
+        label: Article
+        type: rich-text
+        description: 'Type `/` to add headings, tables or images. Start with Heading 2 because the title is already Heading 1. Upload images instead of pasting them from another website.'
+        options:
+          media: blog-images
+      - name: category
+        label: Category
+        type: reference
+        description: Add new categories under Blog categories in the sidebar.
+        options:
+          collection: blog-categories
+          value: '{title}'
+          label: '{title}'
+          search: title
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Used to pick related articles.
+      - name: author
+        label: Author
+        type: string
+        default: Anthony
+      - name: published
+        label: Publish date
+        type: date
+        required: true
+        description: With Draft off, an article with a future date stays hidden until that day.
+      - name: updated
+        label: Last updated
+        type: date
+        default: ''
+        description: Fill this in after a real update. Leave it empty otherwise.
+      - name: featured
+        label: Feature this article
+        type: boolean
+        default: false
+        description: Puts it at the top of the blog page. If several are on, the newest one wins.
+      - name: seo
+        label: SEO and social settings (optional)
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+          - name: title
+            label: SEO title
+            type: string
+            description: Around 60 characters. Uses the article title when empty.
+          - name: description
+            label: Meta description
+            type: text
+            description: Around 155 characters. Uses the short description when empty.
+          - name: socialTitle
+            label: Social sharing title
+            type: string
+            description: Uses the SEO title when empty.
+          - name: socialDescription
+            label: Social sharing description
+            type: text
+            description: Uses the meta description when empty.
+          - name: socialImage
+            label: Social sharing image
+            type: image
+            description: Cropped to 1200 by 630 pixels. Uses the cover image when empty.
+            options:
+              media: blog-images
+          - name: canonical
+            label: Canonical URL
+            type: string
+            pattern:
+              regex: '^(https://.+)?$'
+              message: Enter a full address that starts with https://
+            description: Only for an article first published on another website. Enter that address.
+          - name: noindex
+            label: Hide from search engines
+            type: boolean
+            default: false
+
+  - name: blog-categories
+    label: Blog categories
+    icon: Tag01
+    type: file
+    path: src/data/blog-categories.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Category name
+        type: string
+        required: true
+        description: Renaming a category doesn't change articles that already use the old name.

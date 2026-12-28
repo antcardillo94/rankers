@@ -1,0 +1,13 @@
+---
+import { formatDate, type Post } from '../lib/content';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<p class="meta">
+  <time datetime={post.data.published.toISOString().slice(0, 10)}>{formatDate(post.data.published)}</time>
+  <span>{post.minutes} min read</span>
+</p>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+</style>

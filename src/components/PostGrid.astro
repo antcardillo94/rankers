@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import PostMeta from './PostMeta.astro';
+import { blogImage } from '../lib/blog-images';
+import type { Post } from '../lib/content';
+interface Props { posts: Post[]; heading?: 'h2' | 'h3'; feature?: boolean }
+const { posts, heading: H = 'h3', feature = false } = Astro.props;
+const items = posts.map((post) => ({ post, cover: blogImage(post.data.cover?.image) }));
+---
+<ul class:list={['posts', { feature }]}>
+  {items.map(({ post, cover }) => (
+    <li class:list={{ plain: !cover }}>
+      {cover && (
+        <Image
+          src={cover} alt="" width={Math.min(cover.width, 1440)}
+          sizes={feature ? '(min-width: 900px) 640px, calc(100vw - 40px)' : '(min-width: 1240px) 370px, (min-width: 900px) 30vw, (min-width: 600px) 45vw, calc(100vw - 40px)'}
+        />
+      )}
+      <div class="text">
+        {(feature || post.data.category) && <p class="label">{[feature && 'Featured', post.data.category].filter(Boolean).join(' / ')}</p>}
+        <H><a href={post.path}>{post.data.title}</a></H>
+        <p class="excerpt">{post.data.description}</p>
+        <PostMeta post={post} />
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  li { position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 6px; transition: border-color 160ms; }
+  li:hover { border-color: var(--ink); }
+  .plain { border-top: 4px solid var(--amber); }
+  li :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .text { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 22px; }
+  .label { margin-bottom: 10px; }
+  h2, h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  a { text-decoration-color: transparent; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  li:hover a { text-decoration-color: var(--amber-deep); }
+  .excerpt { margin-block: 10px 18px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .text :global(.meta) { margin-top: auto; }
+
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) {
+    .feature li:not(.plain) { flex-direction: row; }
+    .feature li :global(img) { width: 55%; aspect-ratio: auto; min-height: 340px; }
+    .feature .text { justify-content: center; padding: 40px; }
+    .feature h2, .feature h3 { font-size: 32px; line-height: 1.16; }
+    .feature .excerpt { font-size: 18px; }
+    .feature .text :global(.meta) { margin-top: 0; }
+  }
+  @media (max-width: 960px) { .posts:not(.feature) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .posts:not(.feature) { grid-template-columns: minmax(0, 1fr); } .text { padding: 22px 20px 20px; } }
+</style>

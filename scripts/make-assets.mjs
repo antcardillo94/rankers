@@ -23,6 +23,7 @@ const cards = {
   pricing: ['Straightforward <em>SEO pricing</em>', 'Compare monthly plans for local businesses and SaaS'],
   'local-seo-pricing': ['Local SEO <em>pricing</em>', 'Three monthly plans for businesses that depend on local customers'],
   'saas-seo-pricing': ['SaaS SEO <em>pricing</em>', 'Three monthly plans built around customer acquisition'],
+  blog: ['The Rankers <em>blog</em>', 'Local and SaaS SEO, explained by Anthony'],
   about: ['I’m Anthony. I do the <em>work myself.</em>', 'Independent SEO consultant'],
   'free-seo-review': ['Get a <em>free SEO review</em>', 'Where you show up, who’s ahead and what to fix first'],
   privacy: ['Privacy', 'What the form collects and where it goes'],

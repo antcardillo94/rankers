@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { lastChanged, type Post } from './content';
 import { plansFor, planTitle, services, type ServiceId } from '../data/pricing';
 
 const orgId = `${site.url}/#organization`;
@@ -47,6 +48,23 @@ export const service = (id: ServiceId, path: string) => ({
       unitText: 'month',
     },
   })),
+});
+
+export const article = (post: Post, url: string, image: string, description: string) => ({
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: post.data.title,
+  description,
+  image,
+  datePublished: post.data.published.toISOString(),
+  dateModified: lastChanged(post).toISOString(),
+  author: post.data.author === site.owner ? { '@id': personId } : { '@type': 'Person', name: post.data.author },
+  publisher: { '@id': orgId },
+  mainEntityOfPage: url,
+  wordCount: post.words,
+  inLanguage: 'en',
+  ...(post.data.category && { articleSection: post.data.category }),
+  ...(post.data.tags.length && { keywords: post.data.tags.join(', ') }),
 });
 
 export const breadcrumbs = (trail: { label: string; href: string }[]) => ({

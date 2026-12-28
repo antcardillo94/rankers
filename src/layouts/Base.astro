@@ -5,6 +5,7 @@ import publicSans from '../assets/fonts/public-sans-latin.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
+import { getPosts } from '../lib/content';
 import { organization, person, breadcrumbs } from '../lib/schema';
 
 interface Props {
@@ -17,15 +18,25 @@ interface Props {
   schema?: object[];
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** Only for a page that was first published somewhere else. */
+  canonical?: string;
+  /** Replaces the /og/ image. */
+  image?: { src: string; alt: string };
+  socialTitle?: string;
+  socialDescription?: string;
+  article?: { published: Date; updated?: Date; section?: string; tags: string[] };
 }
 
 const {
   title, description, og = 'home', ogAlt = `${site.name}. ${site.description}`,
   trail, schema = [], noindex = false, type = 'website',
+  socialTitle = title, socialDescription = description, article,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const image = `${site.url}/og/${og}.png`;
+const pageUrl = new URL(Astro.url.pathname, site.url).href;
+const canonical = Astro.props.canonical ?? pageUrl;
+const image = Astro.props.image ?? { src: `/og/${og}.png`, alt: ogAlt };
+const hasBlog = (await getPosts()).length > 0;
 const isPreview = process.env.VERCEL_ENV === 'preview';
 const hidden = noindex || isPreview;
 const graph = {
@@ -45,13 +56,22 @@ const graph = {
     <meta name="theme-color" content="#0D1A29" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={`${site.url}${image.src}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:image:alt" content={image.alt} />
+    {article && (
+      <Fragment>
+        <meta property="article:published_time" content={article.published.toISOString()} />
+        {article.updated && <meta property="article:modified_time" content={article.updated.toISOString()} />}
+        {article.section && <meta property="article:section" content={article.section} />}
+        {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+      </Fragment>
+    )}
+    {hasBlog && <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml" />}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -65,7 +85,7 @@ const graph = {
         #local-fields, #saas-fields { display: block !important; }
       </style>
     </noscript>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

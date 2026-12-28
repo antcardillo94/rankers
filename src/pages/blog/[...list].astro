@@ -1,0 +1,96 @@
+---
+// Builds /blog/, its category pages and their later pages. Nothing is built until an article is published.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { categoriesIn, getPosts, type Post } from '../../lib/content';
+
+interface Props {
+  posts: Post[];
+  featured?: Post;
+  /** Unset on the main list. */
+  category?: string;
+  base: string;
+  page: number;
+  pages: number;
+}
+
+export async function getStaticPaths() {
+  const size = 9;
+  const all = await getPosts();
+  if (!all.length) return [];
+  const paginate = (posts: Post[], base: string, category?: string) => {
+    const featured = category ? undefined : posts.find((p) => p.data.featured);
+    const rest = posts.filter((p) => p !== featured);
+    const pages = Math.max(1, Math.ceil(rest.length / size));
+    return Array.from({ length: pages }, (_, i) => ({
+      params: { list: `${base}${i ? `page/${i + 1}/` : ''}`.slice('/blog/'.length, -1) || undefined },
+      props: { posts: rest.slice(i * size, (i + 1) * size), featured: i ? undefined : featured, category, base, page: i + 1, pages },
+    }));
+  };
+  return [...paginate(all, '/blog/'), ...categoriesIn(all).flatMap((c) => paginate(c.posts, c.path, c.name))];
+}
+
+const { posts, featured, category, base, page, pages } = Astro.props;
+const categories = categoriesIn(await getPosts());
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+const later = page > 1 ? `, page ${page}` : '';
+const trail = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  ...(category ? [{ label: category, href: base }] : []),
+];
+---
+<Base
+  title={`${category ? `${category} articles` : 'Local and SaaS SEO blog'}${later} | Rankers.so`}
+  description={`${category ? `Articles about ${category} by Anthony at Rankers.so` : 'Practical articles on local and SaaS SEO by Anthony at Rankers.so'}${later}.`}
+  og="blog"
+  ogAlt="The Rankers blog. Rankers.so"
+  trail={trail}
+>
+  <PageHero label={category && 'Blog'} title={`${category ?? 'The Rankers blog'}${later}`} trail={trail}>
+    {!category && <p class="lead">I write about how local businesses and SaaS companies get found in search, and what I’d do about it.</p>}
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      {categories.length > 0 && (
+        <nav class="categories" aria-label="Categories">
+          <ul>
+            <li><a href="/blog/" aria-current={!category ? 'true' : undefined}>All articles</a></li>
+            {categories.map((c) => <li><a href={c.path} aria-current={c.name === category ? 'true' : undefined}>{c.name}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      {featured && <div class="featured"><PostGrid posts={[featured]} heading="h2" feature /></div>}
+      {posts.length > 0 && (
+        <Fragment>
+          <h2 class:list={{ 'visually-hidden': !featured }}>{featured ? 'Recent articles' : 'Articles'}</h2>
+          <PostGrid posts={posts} />
+        </Fragment>
+      )}
+      {pages > 1 && (
+        <nav class="pages" aria-label="Pages">
+          {page > 1 && <a class="btn ghost" href={href(page - 1)}>Newer articles</a>}
+          <span>Page {page} of {pages}</span>
+          {page < pages && <a class="btn ghost" href={href(page + 1)}>Older articles</a>}
+        </nav>
+      )}
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+
+<style>
+  .section { padding-top: 48px; }
+  .categories { margin-bottom: 32px; }
+  .categories ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .categories a { display: flex; align-items: center; min-height: 44px; padding: 2px 16px 0; background: #fff; border: 1px solid var(--line); border-radius: 4px; font-size: 16px; font-weight: 500; text-decoration: none; }
+  .categories a:hover { border-color: var(--ink); }
+  .categories a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .featured { margin-bottom: 56px; }
+  h2:not(.visually-hidden) { margin-bottom: 24px; font-size: 30px; }
+  .pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: 48px; }
+  .pages span { color: var(--muted); }
+</style>
