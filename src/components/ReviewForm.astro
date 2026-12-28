@@ -1,12 +1,16 @@
 ---
 import { site } from '../config/site';
-
-const types = [
-  ['Local service', 'local'],
-  ['SaaS', 'saas'],
-  ['Multi-location', 'multi'],
-  ['Other', 'other'],
+import PricingSummary from './PricingSummary.astro';
+import { plansFor, planTitle, services, usd } from '../data/pricing';
+import type { Selection } from '../lib/selection';
+interface Props { selection: Selection }
+const { selection } = Astro.props;
+const choices = [
+  ['Local SEO', 'local'],
+  ['SaaS SEO', 'saas'],
+  ['Not sure yet', 'unsure'],
 ];
+const goals = ['Demo requests', 'Free trials', 'Paid signups', 'Something else'];
 ---
 <div id="form-region">
 <form id="review-form" action={site.form.action} method="POST" aria-labelledby="form-title">
@@ -21,10 +25,17 @@ const types = [
     <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
+  <PricingSummary selection={selection} />
+
   <div class="field">
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
     <p class="error" id="name-error"></p>
+  </div>
+  <div class="field">
+    <label for="business">Business name</label>
+    <input id="business" name="business_name" type="text" autocomplete="organization" required aria-describedby="business-error" />
+    <p class="error" id="business-error"></p>
   </div>
   <div class="field">
     <label for="email">Email</label>
@@ -37,18 +48,56 @@ const types = [
     <p class="hint small" id="website-hint">For example, yourbusiness.com</p>
     <p class="error" id="website-error"></p>
   </div>
-  <fieldset class="field" id="type-group" aria-describedby="type-error">
-    <legend>Business type</legend>
+  <fieldset class="field" id="service-group" aria-describedby="service-error">
+    <legend>What do you need help with?</legend>
     <div class="types">
-      {types.map(([label, id]) => (
-        <label for={`type-${id}`}><input id={`type-${id}`} type="radio" name="business_type" value={label} required />{label}</label>
+      {choices.map(([label, id]) => (
+        <label for={`service-${id}`}><input id={`service-${id}`} type="radio" name="service" value={label} data-id={id} checked={selection.service === id} required />{label}</label>
       ))}
     </div>
-    <p class="error" id="type-error"></p>
+    <p class="error" id="service-error"></p>
   </fieldset>
-  <div class="field" id="towns-field">
-    <label for="towns">Towns you serve <span>(optional)</span></label>
-    <input id="towns" name="towns" type="text" />
+  <div class="field">
+    <label for="plan">Monthly plan</label>
+    <select id="plan" name="plan">
+      <option value="">Not sure yet</option>
+      {Object.values(services).map((s) => (
+        <optgroup label={s.name}>
+          {plansFor(s.id).map((p) => <option value={p.id} selected={selection.plan?.id === p.id}>{planTitle(p)}, {usd(p.price)}/month</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </div>
+  <div id="local-fields">
+    <div class="field">
+      <label for="location">Primary business location <span>(optional)</span></label>
+      <input id="location" name="primary_location" type="text" />
+    </div>
+    <div class="field">
+      <label for="areas">Towns or areas you serve <span>(optional)</span></label>
+      <input id="areas" name="service_areas" type="text" />
+    </div>
+    <div class="field">
+      <label for="locations">Number of locations <span>(optional)</span></label>
+      <input id="locations" name="number_of_locations" type="text" inputmode="numeric" />
+    </div>
+  </div>
+  <div id="saas-fields">
+    <div class="field">
+      <label for="category">Product or software category <span>(optional)</span></label>
+      <input id="category" name="product_category" type="text" />
+    </div>
+    <div class="field">
+      <label for="goal">Primary conversion goal <span>(optional)</span></label>
+      <select id="goal" name="conversion_goal">
+        <option value="">Choose one</option>
+        {goals.map((g) => <option>{g}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="priorities">Current SEO priorities <span>(optional)</span></label>
+      <input id="priorities" name="seo_priorities" type="text" />
+    </div>
   </div>
   <div class="field">
     <label for="message">Anything I should know? <span>(optional)</span></label>
@@ -70,15 +119,15 @@ const types = [
   .field { margin-top: 24px; border: 0; min-width: 0; }
   .field > label, legend { display: block; font-weight: 500; margin-bottom: 6px; padding: 0; }
   label span { font-weight: 400; color: var(--muted); }
-  input[type='text'], input[type='email'], textarea {
+  input[type='text'], input[type='email'], textarea, select {
     display: block; width: 100%; min-height: 50px; padding: 11px 14px;
     font: inherit; color: var(--ink); background: #fff;
     border: 1px solid var(--field-line); border-radius: 4px; transition: border-color 160ms;
   }
   textarea { resize: vertical; }
-  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
   .hint { margin-top: 6px; color: var(--muted); }
-  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .types { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 26px; }
   .types label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
   input[type='radio'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
   [aria-invalid='true'] { border-color: var(--error) !important; border-width: 2px !important; }
@@ -90,10 +139,10 @@ const types = [
   .status:not(:empty) { margin-top: 16px; }
   .privacy { margin-top: 16px; }
 
-  /* Towns only matter for local and multi-location. A noscript rule keeps it visible without JavaScript. */
+  /* Each service has its own questions. A noscript rule keeps both sets visible without JavaScript. */
   @supports selector(:has(*)) {
-    #towns-field { display: none; }
-    form:has(#type-local:checked) #towns-field, form:has(#type-multi:checked) #towns-field { display: block; }
+    #local-fields, #saas-fields { display: none; }
+    form:has(#service-local:checked) #local-fields, form:has(#service-saas:checked) #saas-fields { display: block; }
   }
   #form-region :global(.sent) { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 36px; }
   #form-region :global(.sent:focus) { outline: none; }
@@ -102,5 +151,7 @@ const types = [
   @media (max-width: 640px) {
     form, #form-region :global(.sent) { padding: 24px 20px 28px; }
     h2 { font-size: 26px; }
+    .types { grid-template-columns: 1fr 1fr; }
+    select { padding-inline: 10px 4px; }
   }
 </style>

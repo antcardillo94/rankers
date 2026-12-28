@@ -1,16 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import MapCard from '../components/MapCard.astro';
-import Icon from '../components/Icon.astro';
-import Art from '../components/Art.astro';
-import Plans from '../components/Plans.astro';
-import Guarantees from '../components/Guarantees.astro';
-import Questions from '../components/Questions.astro';
-import FinalCta from '../components/FinalCta.astro';
-import { localOffer, profileNote } from '../config/offers';
-import { localQuestions } from '../config/questions';
-import { service } from '../lib/schema';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import MapCard from '../../components/MapCard.astro';
+import Icon from '../../components/Icon.astro';
+import Art from '../../components/Art.astro';
+import PricingGrid from '../../components/PricingGrid.astro';
+import Guarantees from '../../components/Guarantees.astro';
+import Questions from '../../components/Questions.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { fromPrice, profileNote, usd } from '../../data/pricing';
+import { localQuestions } from '../../config/questions';
+import { service } from '../../lib/schema';
 
 const trail = [{ label: 'Home', href: '/' }, { label: 'Local SEO', href: '/local-seo/' }];
 
@@ -32,17 +32,17 @@ const steps = [
 ---
 <Base
   title="Local SEO for home service businesses | Rankers.so"
-  description="Local SEO for roofers, plumbers, HVAC and other trades. Google Business Profile, service pages, reviews and call tracking for $1,200 a month."
+  description={`Local SEO for roofers, plumbers, HVAC and other trades. Google Business Profile, service pages, reviews and call tracking from ${usd(fromPrice('local'))} a month.`}
   og="local-seo"
   ogAlt="Local SEO that gets your phone ringing. Rankers.so"
   trail={trail}
-  schema={[service(localOffer, '/local-seo/')]}
+  schema={[service('local', '/local-seo/')]}
 >
   <PageHero title="Local SEO that gets your phone ringing" trail={trail}>
     <p class="lead">I work on your Google profile, your website and your reviews, so people nearby can find you and feel good about calling.</p>
     <div class="actions">
-      <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
-      <a class="btn ghost" href="#price">See the price</a>
+      <a class="btn" href="/free-seo-review/?service=local">Get a free SEO review</a>
+      <a class="btn ghost" href="#price">See the plans</a>
     </div>
     <MapCard slot="art" />
   </PageHero>
@@ -93,20 +93,22 @@ const steps = [
 
   <section class="section" id="price">
     <div class="wrap">
-      <div class="head"><h2>One plan, one price</h2><p class="lead muted">{profileNote}</p></div>
-      <Plans offers={[localOffer]} />
+      <div class="head"><h2>Local SEO plans from {usd(fromPrice('local'))} a month</h2><p class="lead muted">The main difference is how many towns and pages I cover. {profileNote}</p></div>
+      <PricingGrid service="local" compact />
+      <p class="compare"><a class="btn ghost" href="/local-seo/pricing/">Compare local SEO plans&nbsp;→</a></p>
     </div>
   </section>
 
   <section class="section band">
     <div class="wrap">
       <div class="head"><h2>Both guarantees apply</h2></div>
-      <Guarantees />
+      <Guarantees service="local" />
     </div>
   </section>
 
   <Questions title="Local SEO questions" items={localQuestions} band={false} />
   <FinalCta
+    service="local"
     title="See how you look to someone searching nearby."
     text="Send me your website and the towns you serve. I’ll show you who comes up first and what I’d fix."
   />
@@ -121,6 +123,7 @@ const steps = [
   .steps h3 { margin-top: 18px; }
   .steps p { margin-top: 6px; font-size: 16px; color: var(--muted); }
   .ticks li + li { margin-top: 10px; }
+  .compare { max-width: none; margin-top: 32px; text-align: center; }
   .area { padding-block: 64px; }
   .area .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; align-items: center; }
   @media (max-width: 900px) {

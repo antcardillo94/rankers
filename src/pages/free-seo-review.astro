@@ -3,8 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ReviewForm from '../components/ReviewForm.astro';
 import Icon from '../components/Icon.astro';
+import { readSelection } from '../lib/selection';
 import { site } from '../config/site';
 
+export const prerender = false;
+// Vercel keeps one copy per URL and clears them on every deployment.
+Astro.response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=86400');
+
+const selection = readSelection(Astro.url.searchParams);
 const trail = [{ label: 'Home', href: '/' }, { label: 'Free SEO review', href: '/free-seo-review/' }];
 ---
 <Base
@@ -28,7 +34,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Free SEO review', href: '
           <li><Icon name="gear" /><div><h3>The first three fixes</h3><p>I put them in order, so you know what to do first.</p></div></li>
         </ol>
       </div>
-      <div class="form"><ReviewForm /></div>
+      <div class="form"><ReviewForm selection={selection} /></div>
       <div class="call">
         <div><h2>Rather talk?</h2><p>Pick a time that suits you and bring your questions.</p></div>
         <a class="btn ghost" href={site.booking}>Book a call</a>

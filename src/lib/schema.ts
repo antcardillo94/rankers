@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import type { Offer } from '../config/offers';
+import { plansFor, planTitle, services, type ServiceId } from '../data/pricing';
 
 const orgId = `${site.url}/#organization`;
 const personId = `${site.url}/#anthony`;
@@ -26,24 +26,27 @@ export const person = {
   ...(site.linkedin && { sameAs: [site.linkedin] }),
 };
 
-export const service = (offer: Offer, path: string) => ({
+export const service = (id: ServiceId, path: string) => ({
   '@type': 'Service',
-  name: offer.name,
+  name: services[id].name,
   serviceType: 'Search engine optimization',
+  description: services[id].blurb,
   url: `${site.url}${path}`,
   provider: { '@id': orgId },
-  audience: { '@type': 'BusinessAudience', name: offer.audience },
-  offers: {
+  offers: plansFor(id).map((plan) => ({
     '@type': 'Offer',
+    name: planTitle(plan),
+    description: plan.description,
+    url: `${site.url}${services[id].pricingPath}`,
+    price: plan.price,
     priceCurrency: 'USD',
-    price: offer.price,
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
-      price: offer.price,
+      price: plan.price,
       priceCurrency: 'USD',
       unitText: 'month',
     },
-  },
+  })),
 });
 
 export const breadcrumbs = (trail: { label: string; href: string }[]) => ({

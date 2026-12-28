@@ -1,0 +1,43 @@
+---
+import { rebuild } from '../data/addons';
+import { usd, type ServiceId } from '../data/pricing';
+interface Props { service?: ServiceId; heading?: 'h2' | 'h3' }
+const { service = 'local', heading: H = 'h2' } = Astro.props;
+---
+<div class="rebuild" id="rebuild">
+  <div class="copy">
+    <p class="label">One-time project</p>
+    <H class="title">Need a better website?</H>
+    <p>If your existing website is difficult to navigate, outdated, or holding back your SEO, I can rebuild it alongside your search strategy.</p>
+    <ul class="ticks">{rebuild.included.map((i) => <li>{i}</li>)}</ul>
+  </div>
+  <div class="cost">
+    <dl>
+      <div><dt>Standalone website rebuild</dt><dd>{usd(rebuild.price)}</dd></div>
+      <div><dt>With a six-month SEO retainer</dt><dd>{usd(rebuild.retainerPrice)}</dd></div>
+    </dl>
+    <p>{rebuild.payment} Additional pages are {usd(rebuild.pagePrice)} each. Monthly plans don’t include a rebuild.</p>
+    <a class="btn ghost" href={`/free-seo-review/?service=${service}&addon=rebuild`}>Discuss a website rebuild</a>
+  </div>
+</div>
+
+<style>
+  .rebuild { display: grid; grid-template-columns: 1.35fr 1fr; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .copy, .cost { padding: 34px 36px; }
+  .title { margin-top: 10px; font-size: 27px; line-height: 1.2; }
+  .copy > p:not(.label) { margin-top: 10px; color: var(--muted); }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 24px; margin-top: 20px; font-size: 16px; line-height: 1.45; }
+  .cost { background: var(--paper); border-left: 1px solid var(--line); }
+  dl > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  dl > div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  dt { font-size: 16px; line-height: 1.4; }
+  dd { font: 750 28px/1.2 var(--display); letter-spacing: -0.02em; }
+  .cost p { margin: 16px 0 20px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .btn { width: 100%; border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+  @media (max-width: 900px) {
+    .rebuild { grid-template-columns: minmax(0, 1fr); }
+    .cost { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) { .copy, .cost { padding: 26px 22px; } ul { grid-template-columns: 1fr; } }
+</style>

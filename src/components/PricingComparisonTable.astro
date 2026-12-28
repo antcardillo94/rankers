@@ -1,0 +1,99 @@
+---
+import { comparison, plansFor, planHref, services, usd, type ServiceId } from '../data/pricing';
+interface Props { service: ServiceId }
+const { service } = Astro.props;
+const plans = plansFor(service);
+const cls = (i: number) => `col c${i}`;
+---
+<div class="compare">
+  <fieldset class="picker">
+    <legend>Show plan</legend>
+    <div>
+      {plans.map((p, i) => (
+        <label><input type="radio" name="compare-plan" value={i} checked={p.recommended} /><span>{p.name}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <table role="table">
+    <caption class="visually-hidden">{services[service].name} plans compared</caption>
+    <colgroup><col class="first" /><col /><col /><col /></colgroup>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Feature</th>
+        {plans.map((p, i) => <th role="columnheader" scope="col" class={cls(i)}>{p.name}<span>{usd(p.price)}/month</span></th>)}
+      </tr>
+    </thead>
+    {comparison[service].map((group) => (
+      <tbody role="rowgroup">
+        <tr role="row" class="group"><th role="rowheader" colspan="4" scope="rowgroup">{group.name}</th></tr>
+        {group.rows.map((row) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">{row.label}</th>
+            {row.cells.map((cell, i) => (
+              <td role="cell" class={cls(i)}>
+                {cell === true && <Fragment><i class="yes" aria-hidden="true"></i><span class="visually-hidden">Included</span></Fragment>}
+                {cell === false && <Fragment><i class="no" aria-hidden="true"></i><span class="visually-hidden">Not included</span></Fragment>}
+                {typeof cell === 'string' && cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+    <tfoot role="rowgroup">
+      <tr role="row">
+        <td role="cell" class="blank"></td>
+        {plans.map((p, i) => (
+          <td role="cell" class={cls(i)}><a class:list={['btn', { ghost: !p.recommended }]} href={planHref(p)} data-plan={p.id} aria-label={`Choose ${p.name}, ${services[service].name}`}>Choose {p.name}</a></td>
+        ))}
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .first { width: 34%; }
+  th, td { padding: 13px 20px; border-top: 1px solid var(--line); text-align: left; font-size: 16px; font-weight: 400; line-height: 1.45; }
+  td { font-weight: 500; }
+  .col { border-left: 1px solid var(--line); }
+  .c1 { background: #FFFBF4; }
+  thead th { padding-block: 18px 16px; border-top: 0; background: var(--ink); color: #fff; font: 700 20px/1.3 var(--display); }
+  thead th:first-child { font-size: 17px; color: var(--on-ink); }
+  thead .col { border-color: var(--line-dark); }
+  thead .c1 { box-shadow: inset 0 4px var(--amber); }
+  thead span { display: block; font: 400 15px/1.5 var(--body); color: var(--on-ink); }
+  .group th { padding-block: 22px 11px; background: var(--paper); font: 700 17px/1.3 var(--display); }
+  i { display: block; }
+  .yes { width: 13px; height: 7px; margin: 5px 0 6px 2px; border: solid var(--green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .no { width: 12px; height: 2px; margin: 10px 0 10px 2px; background: #9DAEB6; }
+  tfoot td { padding-block: 20px; }
+  .btn { width: 100%; padding-inline: 10px; }
+  .btn.ghost { border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+  .picker { display: none; }
+
+  /* Phones show one plan at a time next to the feature names. */
+  @media (max-width: 760px) {
+    .picker { display: block; position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--pad)) 12px; padding: 12px var(--pad); border: 0; background: var(--band); }
+    legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .picker div { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; background: #fff; }
+    label { position: relative; }
+    label + label { border-left: 1px solid var(--ink); }
+    label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    label span { display: grid; place-items: center; min-height: 46px; padding-top: 2px; font: 700 16px/1.2 var(--display); }
+    label input:checked + span { background: var(--ink); color: #fff; }
+    label input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: -4px; }
+    /* Explicit roles in the markup keep this a table for screen readers once the rows become grids. */
+    table, thead, tbody, tfoot { display: block; }
+    tr { display: grid; grid-template-columns: 1.3fr 1fr; }
+    .group, tfoot tr { grid-template-columns: 1fr; }
+    th, td { padding: 13px 14px; }
+    .col { display: none; }
+    .compare:has([value='0']:checked) .c0, .compare:has([value='1']:checked) .c1, .compare:has([value='2']:checked) .c2 { display: block; }
+    .blank { display: none; }
+    tfoot .col { border-left: 0; }
+    .c1 { background: #fff; }
+    thead .c1 { background: var(--ink); box-shadow: none; }
+  }
+</style>

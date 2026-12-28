@@ -13,7 +13,12 @@ export const headerLinks: NavLink[] = [
 
 export const reviewLink: NavLink = { label: 'Get a free review', href: '/free-seo-review/' };
 
-export const footerLinks: NavLink[] = [...headerLinks, reviewLink];
+export const footerLinks: NavLink[] = [
+  ...headerLinks,
+  { label: 'Local SEO pricing', href: '/local-seo/pricing/' },
+  { label: 'SaaS SEO pricing', href: '/saas-seo/pricing/' },
+  reviewLink,
+];
 
 /** Added to the header and footer only once a published entry exists. */
 export const collectionLinks = {

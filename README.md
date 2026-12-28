@@ -1,15 +1,15 @@
 # rankers.so
 
-Website for Rankers.so, an independent SEO practice. Built with Astro and TypeScript as static pages, styled with plain CSS and hosted on Vercel.
+Website for Rankers.so, an independent SEO practice. Built with Astro and TypeScript as static pages plus two server-rendered ones, styled with plain CSS and hosted on Vercel.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Local development server |
-| `npm run build` | Type check, then production build into `dist/` |
+| `npm run build` | Type check, then production build into `.vercel/output/` |
 | `npm run preview` | Serve the last build at http://localhost:4321 |
-| `npm run test:links` | Check internal links, anchors, titles, canonicals and dashes in `dist/` |
+| `npm run test:links` | Check internal links, anchors, titles, canonicals and dashes in the build |
 | `npm run test:overflow` | Check every page for horizontal overflow (needs `preview` running and Playwright) |
 | `npm run assets` | Redraw the share images and square logo (needs Playwright) |
 
@@ -21,14 +21,24 @@ Website for Rankers.so, an independent SEO practice. Built with Astro and TypeSc
 | --- | --- |
 | `src/config/site.ts` | Owner facts, contact details and the form key |
 | `src/config/navigation.ts` | Header and footer links |
-| `src/config/offers.ts` | Prices, scope, guarantees and conditions. Every page reads from here. |
+| `src/data/pricing.ts` | Plans, prices, quantities and the comparison tables |
+| `src/data/addons.ts` | Add-ons and the website rebuild |
+| `src/data/guarantees.ts` | Guarantees, conditions and terms |
+| `src/data/pricing-faqs.ts` | Pricing questions |
+| `src/lib/quote.ts` | Add-on rules and totals |
 | `src/config/questions.ts` | Questions for each page |
 | `src/styles/global.css` | Colors, type and shared styles |
 | `src/components/Problems.astro` | The seven problems on the homepage. `Art.astro` holds their illustrations. |
 | `src/components/MapCard.astro` | The local results widget. `src/scripts/map.ts` animates it. |
-| `scripts/make-assets.mjs` | Wording on the share images. Rerun it when a headline or price changes. |
+| `scripts/make-assets.mjs` | Wording on the share images. Rerun it when a headline changes. |
 
-Prices also appear in the meta descriptions of `/local-seo/`, `/saas-seo/` and `/pricing/`, and in the `/pricing/` title.
+## Changing prices
+
+Edit the number in `src/data/pricing.ts` or `src/data/addons.ts`. Cards, tables, questions, meta descriptions, schema, the estimate and the form all read from there.
+
+`/pricing/` and `/free-seo-review/` render on the server because they read the URL (`?service=saas`, `?plan=local-growth&addon=location&qty-location=2`). Unknown IDs are ignored and prices are never read from the URL. Vercel caches each URL until the next deployment.
+
+The form posts from the browser to Web3Forms, so treat the totals in an email as an estimate and confirm them before you invoice.
 
 ## Adding owner facts
 

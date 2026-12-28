@@ -1,0 +1,37 @@
+---
+import Guarantees from './Guarantees.astro';
+import { guaranteesFor, noPromise, terms } from '../data/guarantees';
+import type { ServiceId } from '../data/pricing';
+interface Props { service: ServiceId }
+const { service } = Astro.props;
+const single = guaranteesFor(service).length === 1;
+---
+<section class="section" id="guarantees">
+  <div class="wrap">
+    <div class="head"><h2>Guarantees and terms</h2></div>
+    <div class:list={[{ single }]}>
+      <Guarantees service={service} />
+      <div class="terms">
+        <h3>On every plan</h3>
+        <ul class="ticks">{terms.map((t) => <li>{t}</li>)}</ul>
+        <p>{noPromise}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .terms { margin-top: 48px; padding: 28px 32px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  h3 { font-size: 21px; }
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 32px; margin-top: 16px; }
+  .terms p { margin-top: 18px; color: var(--muted); }
+  .single { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+  .single .terms { margin: 0; }
+  .single ul { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    ul { grid-template-columns: 1fr 1fr; }
+    .terms p { margin-top: 18px; color: var(--muted); }
+  .single { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  }
+  @media (max-width: 600px) { ul { grid-template-columns: 1fr; } .terms { padding: 24px 20px; } }
+</style>

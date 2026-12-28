@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { services, fromPrice, usd } from '../data/pricing';
+---
+<div class="grid">
+  {Object.values(services).map((s) => (
+    <article class="card">
+      <h3><Icon name={s.icon} size={28} />{s.name}</h3>
+      <p class="price">From <strong>{usd(fromPrice(s.id))}</strong>/month</p>
+      <p class="blurb">{s.blurb}</p>
+      <ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul>
+      <a class="btn" href={s.pricingPath}>View {s.name.replace('Local', 'local')} pricing&nbsp;→</a>
+      <a class="all" href={s.path}>Explore {s.name.replace('Local', 'local')} services</a>
+    </article>
+  ))}
+</div>
+<div class="terms">
+  <p>All plans include a six-month initial commitment, followed by month-to-month service. You retain ownership of your website, content, and accounts.</p>
+  <a class="more" href="/pricing/">Compare all SEO plans</a>
+</div>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr auto auto; column-gap: 24px; }
+  .card { display: grid; grid-row: span 6; grid-template-rows: subgrid; padding: 36px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  h3 { display: flex; align-items: center; gap: 12px; font-size: 25px; line-height: 1.2; }
+  h3 :global(svg) { margin-top: -5px; }
+  .price { margin-top: 18px; color: var(--muted); }
+  strong { margin-inline: 3px 2px; font: 750 44px/1.1 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+  .blurb { margin-top: 10px; }
+  ul { margin: 22px 0 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
+  li { padding-block: 5px; }
+  .card .ticks li::before { top: 0.82em; }
+  .all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 6px 0 -14px; font-weight: 500; font-size: 16px; }
+  .terms { display: flex; align-items: center; justify-content: space-between; gap: 12px 40px; margin-top: 28px; }
+  .terms p { max-width: 74ch; font-size: 16px; color: var(--muted); }
+  .terms a { flex: none; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 20px; }
+    .card { padding: 26px 22px; }
+    .terms { flex-direction: column; align-items: flex-start; }
+  }
+</style>

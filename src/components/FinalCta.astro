@@ -4,9 +4,11 @@ interface Props {
   id?: string;
   title?: string;
   text?: string;
+  service?: 'local' | 'saas';
 }
 const {
   id,
+  service,
   title = 'Let’s find out what’s holding your SEO back.',
   text = 'Send me your website and I’ll show you where you’re losing visibility, what your competitors are doing differently, and what I’d fix first.',
 } = Astro.props;
@@ -16,7 +18,7 @@ const {
     <h2>{title}</h2>
     <p class="lead">{text}</p>
     <div class="actions">
-      <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
+      <a class="btn" href={`/free-seo-review/${service ? `?service=${service}` : ''}`}>Get a free SEO review</a>
       <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>

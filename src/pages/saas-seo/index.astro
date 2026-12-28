@@ -1,17 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import SaasMap from '../components/SaasMap.astro';
-import Icon from '../components/Icon.astro';
-import Art from '../components/Art.astro';
-import Result from '../components/Result.astro';
-import Plans from '../components/Plans.astro';
-import Guarantees from '../components/Guarantees.astro';
-import Questions from '../components/Questions.astro';
-import FinalCta from '../components/FinalCta.astro';
-import { growthOffer } from '../config/offers';
-import { saasQuestions } from '../config/questions';
-import { service } from '../lib/schema';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SaasMap from '../../components/SaasMap.astro';
+import Icon from '../../components/Icon.astro';
+import Art from '../../components/Art.astro';
+import Result from '../../components/Result.astro';
+import PricingGrid from '../../components/PricingGrid.astro';
+import Guarantees from '../../components/Guarantees.astro';
+import Questions from '../../components/Questions.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { fromPrice, usd } from '../../data/pricing';
+import { saasQuestions } from '../../config/questions';
+import { service } from '../../lib/schema';
 
 const trail = [{ label: 'Home', href: '/' }, { label: 'SaaS SEO', href: '/saas-seo/' }];
 const pages = [
@@ -22,22 +22,20 @@ const pages = [
   { icon: 'gear', name: 'Technical SEO', text: 'I check what Google can crawl, what it has indexed and where slow pages get in the way.' },
   { icon: 'chart', name: 'Demo and signup tracking', text: 'I connect organic visits to demos and signups, so you can judge the work by what it brings in.' },
 ] as const;
-// Business profiles don't apply to software companies, so this page leaves that line out.
-const offer = { ...growthOffer, audience: 'For small and mid-sized SaaS companies.', scope: growthOffer.scope.filter((s) => !s.includes('business profiles')) };
 ---
 <Base
   title="SaaS SEO consultant for comparison and product pages | Rankers.so"
-  description="SEO for small and mid-sized B2B SaaS. Comparison, alternatives and use-case pages, refreshes, technical fixes and AI search tracking for $2,000 a month."
+  description={`SEO for B2B SaaS. Comparison, alternatives and use-case pages, refreshes, technical fixes and AI search tracking from ${usd(fromPrice('saas'))} a month.`}
   og="saas-seo"
   ogAlt="Get on the shortlist before the demo. Rankers.so"
   trail={trail}
-  schema={[service(growthOffer, '/saas-seo/')]}
+  schema={[service('saas', '/saas-seo/')]}
 >
   <PageHero title="Get on the shortlist before the demo" trail={trail}>
     <p class="lead">Buyers compare tools long before they talk to sales. I help you show up in those searches with pages that make a fair case for your product.</p>
     <div class="actions">
-      <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
-      <a class="btn ghost" href="#price">See the price</a>
+      <a class="btn" href="/free-seo-review/?service=saas">Get a free SEO review</a>
+      <a class="btn ghost" href="#price">See the plans</a>
     </div>
     <SaasMap slot="art" />
   </PageHero>
@@ -101,14 +99,16 @@ const offer = { ...growthOffer, audience: 'For small and mid-sized SaaS companie
 
   <section class="section band" id="price">
     <div class="wrap">
-      <div class="head"><h2>One plan, one price</h2></div>
-      <Plans offers={[offer]} />
-      <div class="refund"><Guarantees only="refund" /></div>
+      <div class="head"><h2>SaaS SEO plans from {usd(fromPrice('saas'))} a month</h2><p class="lead muted">The main difference is how much I publish each month and how often we talk.</p></div>
+      <PricingGrid service="saas" compact />
+      <p class="compare"><a class="btn ghost" href="/saas-seo/pricing/">Compare SaaS SEO plans&nbsp;→</a></p>
+      <div class="refund"><Guarantees service="saas" /></div>
     </div>
   </section>
 
   <Questions title="SaaS SEO questions" items={saasQuestions} band={false} />
   <FinalCta
+    service="saas"
     title="Find out which comparisons you’re missing from."
     text="Send me your website. I’ll look at the searches your buyers make before a demo and tell you what I’d fix first."
   />
@@ -117,6 +117,7 @@ const offer = { ...growthOffer, audience: 'For small and mid-sized SaaS companie
 <style>
   .ticks li + li { margin-top: 10px; }
   .two { grid-template-columns: 1fr 1fr; }
+  .compare { max-width: none; margin-top: 32px; text-align: center; }
   .refund { margin-top: 48px; }
   @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServicePricingPage from '../../components/ServicePricingPage.astro';
+import { fromPrice, usd } from '../../data/pricing';
+import { service } from '../../lib/schema';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Local SEO', href: '/local-seo/' }, { label: 'Pricing', href: '/local-seo/pricing/' }];
+---
+<Base
+  title="Local SEO Pricing & Monthly Packages | Rankers"
+  description={`Compare local SEO packages starting at ${usd(fromPrice('local'))} per month. Get Google Business Profile management, local content, citations, link building, and lead tracking.`}
+  og="local-seo-pricing"
+  ogAlt="Local SEO pricing. Rankers.so"
+  trail={trail}
+  schema={[service('local', '/local-seo/pricing/')]}
+>
+  <PageHero label="Local SEO pricing" title="Local SEO packages for businesses that depend on local customers." trail={trail}>
+    <p class="lead">Whether you’re trying to get more calls in your hometown or expand into surrounding service areas, I’ll manage the SEO work that helps customers find and contact your business.</p>
+    <p class="lead">Every plan includes Google Business Profile management, content, technical SEO, link building, citations, and monthly reporting.</p>
+    <div class="actions">
+      <a class="btn" href="#plans">Compare plans</a>
+      <a class="btn ghost" href="/free-seo-review/?service=local">Get a free SEO review</a>
+    </div>
+  </PageHero>
+  <ServicePricingPage service="local" />
+</Base>

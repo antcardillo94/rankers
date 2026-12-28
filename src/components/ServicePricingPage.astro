@@ -1,0 +1,100 @@
+---
+// The shared body of /local-seo/pricing/ and /saas-seo/pricing/.
+import Icon from './Icon.astro';
+import PricingGrid from './PricingGrid.astro';
+import PricingComparisonTable from './PricingComparisonTable.astro';
+import PlanDeliverables from './PlanDeliverables.astro';
+import PricingAddOns from './PricingAddOns.astro';
+import WebsiteRebuildOffer from './WebsiteRebuildOffer.astro';
+import GuaranteeSection from './GuaranteeSection.astro';
+import Questions from './Questions.astro';
+import FinalCta from './FinalCta.astro';
+import { included, linkBuilding, ownership, profileNote, services, type ServiceId } from '../data/pricing';
+import { pricingFaqs } from '../data/pricing-faqs';
+interface Props { service: ServiceId }
+const { service } = Astro.props;
+const { name, path } = services[service];
+const inText = service === 'local' ? 'local SEO' : name;
+const other = services[service === 'local' ? 'saas' : 'local'];
+---
+<section class="section plans" id="plans">
+  <div class="wrap">
+    <h2 class="visually-hidden">{name} plans</h2>
+    <PricingGrid service={service} />
+    <p class="under">Prices are in USD. {service === 'local' && profileNote} <a href={path}>See how I do {inText}</a></p>
+  </div>
+</section>
+
+<section class="section band" id="compare">
+  <div class="wrap">
+    <div class="head"><h2>Compare {inText} plans</h2></div>
+    <PricingComparisonTable service={service} />
+    {service === 'saas' && <p class="under">All content types listed in the comparison table are eligible uses of the monthly content allocation. They are not additional deliverables on top of the stated monthly content quantities.</p>}
+    <PlanDeliverables service={service} />
+  </div>
+</section>
+
+<section class="section" id="add-ons">
+  <div class="wrap">
+    <div class="head">
+      <h2>Need something extra?</h2>
+      <p class="lead muted">Add additional work to your monthly plan or get help with a specific project.</p>
+    </div>
+    <PricingAddOns service={service} />
+  </div>
+</section>
+
+<section class="section dark" id="links">
+  <div class="wrap">
+    <div class="head">
+      <h2>Link building is included in every plan.</h2>
+      <p class="lead">You don’t need to purchase a separate backlink package. Every monthly plan includes outreach and link building relevant to your business and industry.</p>
+    </div>
+    <div class="lists">
+      {linkBuilding[service].map((l) => <div><h3>{l.name}</h3><ul class="ticks">{l.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    </div>
+    <div class="clear">
+      <p>Monthly backlink quantities are outreach and acquisition targets. Individual editorial placements depend on third-party approval. I prioritize relevance and quality when selecting opportunities.</p>
+      <p>Initial citation quantities cover relevant submissions, corrections, and profile creation during onboarding. Ongoing citation maintenance is included afterward. I only use platforms that fit your business and I’m not affiliated with the ones named here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="included">
+  <div class="wrap">
+    <div class="head">
+      <h2>What’s included in every plan?</h2>
+      <p class="lead muted">Whichever plan you choose, I’ll handle the core SEO work and keep you informed about what I’m doing, why it matters, and how it’s performing.</p>
+    </div>
+    <div class="cells">{included.map((i) => <div><Icon name={i.icon} /><h3>{i.name}</h3><p>{i.text}</p></div>)}</div>
+    <p class="own"><Icon name="shield" size={26} /><span>{ownership}</span></p>
+  </div>
+</section>
+
+<section class="section"><div class="wrap"><WebsiteRebuildOffer service={service} /></div></section>
+
+<div class="line"><GuaranteeSection service={service} /></div>
+
+<Questions title={`${name} pricing questions`} items={pricingFaqs[service]} />
+<div class="other"><p class="wrap">Looking for {other.id === 'local' ? 'local SEO' : other.name} instead? <a href={other.pricingPath}>See {other.id === 'local' ? 'local SEO' : other.name} pricing</a> or <a href={`/pricing/?service=${service}`}>go to the pricing overview</a>.</p></div>
+<FinalCta
+  service={service}
+  title="Not sure which plan fits?"
+  text="Send me your website. I’ll tell you what I’d fix first and which plan covers it."
+/>
+
+<style>
+  .plans { padding-top: 64px; }
+  .under { margin-top: 20px; max-width: 80ch; color: var(--muted); }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lists > div { padding: 28px 30px 30px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 6px; }
+  .lists ul { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; margin-top: 18px; font-size: 16px; line-height: 1.45; }
+  .clear { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; margin-top: 32px; color: var(--on-ink); }
+  .own { display: flex; align-items: center; gap: 16px; max-width: none; margin-top: 24px; font-size: 18px; font-weight: 500; }
+  .line { border-top: 1px solid var(--line); }
+  .other { background: var(--band); padding-block: 32px; text-align: center; }
+  .other p { color: var(--muted); }
+  .other a { color: var(--ink); }
+  @media (max-width: 900px) { .lists, .clear { grid-template-columns: minmax(0, 1fr); } .plans { padding-top: 44px; } }
+  @media (max-width: 480px) { .lists ul { grid-template-columns: 1fr; } .lists > div { padding: 24px 20px; } }
+</style>

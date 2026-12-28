@@ -1,0 +1,12 @@
+---
+import PricingCard from './PricingCard.astro';
+import { plansFor, type ServiceId } from '../data/pricing';
+interface Props { service: ServiceId; compact?: boolean; heading?: 'h2' | 'h3' }
+const { service, compact, heading } = Astro.props;
+---
+<div class="grid">{plansFor(service).map((plan) => <PricingCard plan={plan} compact={compact} heading={heading} />)}</div>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: 20px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 560px); grid-template-rows: none; row-gap: 20px; justify-content: center; } }
+</style>

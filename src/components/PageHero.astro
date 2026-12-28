@@ -1,9 +1,10 @@
 ---
 interface Props {
+  label?: string;
   title: string;
   trail: { label: string; href: string }[];
 }
-const { title, trail } = Astro.props;
+const { label, title, trail } = Astro.props;
 const hasArt = Astro.slots.has('art');
 ---
 <section class="dark">
@@ -19,6 +20,7 @@ const hasArt = Astro.slots.has('art');
     </nav>
     <div class:list={['inner', { split: hasArt }]}>
       <div>
+        {label && <p class="label">{label}</p>}
         <h1>{title}</h1>
         <div class="body"><slot /></div>
       </div>
@@ -34,8 +36,10 @@ const hasArt = Astro.slots.has('art');
   li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .inner { padding-top: 32px; }
   h1 { max-width: 17em; white-space: pre-line; }
+  .label { margin-bottom: 14px; }
   .body:not(:empty) { margin-top: 22px; }
   .body :global(.lead) { max-width: 56ch; }
+  .body :global(.lead + .lead) { margin-top: 14px; }
   .body :global(.actions) { margin-top: 32px; }
   @media (max-width: 640px) {
     .wrap { padding-block: 8px 56px; }

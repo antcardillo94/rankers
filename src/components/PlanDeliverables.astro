@@ -1,0 +1,39 @@
+---
+import { deliverables, plansFor, planTitle, services, type ServiceId } from '../data/pricing';
+interface Props { service: ServiceId }
+const { service } = Astro.props;
+const plans = plansFor(service);
+---
+<div class="all">
+  <h3>Every deliverable, plan by plan</h3>
+  {plans.map((p, i) => (
+    <details>
+      <summary>
+        <h4>{planTitle(p)}</h4>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14" /><path class="v" d="M8 1v14" /></svg>
+      </summary>
+      <p>{p.description}</p>
+      {i > 0 && <p>Everything included in {services[service].name.split(' ')[0]} {plans[i - 1].name}, with these increased quantities and additional services. The quantities below replace the ones in {plans[i - 1].name}.</p>}
+      <ul class="ticks">{deliverables(p).map((d) => <li>{d}</li>)}</ul>
+    </details>
+  ))}
+</div>
+
+<style>
+  .all { margin-top: 44px; }
+  h3 { margin-bottom: 18px; font-size: 24px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 4px 18px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h4 { margin: 0; font: 700 19px/1.3 var(--display); }
+  summary:hover h4 { color: var(--green); }
+  svg { flex: none; stroke: var(--ink); stroke-width: 2; }
+  details[open] .v { display: none; }
+  p { padding-bottom: 14px; color: var(--muted); }
+  ul { columns: 3; column-gap: 32px; padding-bottom: 28px; font-size: 16px; line-height: 1.45; }
+  li { break-inside: avoid; padding-block: 5px; }
+  .all .ticks li::before { top: 0.78em; }
+  @media (max-width: 960px) { ul { columns: 2; } }
+  @media (max-width: 600px) { ul { columns: 1; } }
+</style>

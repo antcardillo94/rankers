@@ -1,9 +1,11 @@
-// Checks every internal link, anchor and asset in dist/, plus basic page rules.
+// Checks every internal link, anchor and asset in the production build, plus basic page rules.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-const root = 'dist';
+import { render } from './serve.mjs';
+const root = '.vercel/output/static';
 const pages = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html'));
 const html = Object.fromEntries(pages.map((p) => ['/' + p.replace(/index\.html$/, ''), readFileSync(join(root, p), 'utf8')]));
+for (const path of ['/pricing/', '/free-seo-review/']) html[path] = await (await render(path)).text();
 const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const errors = [];
 const titles = new Map(), descriptions = new Map();
@@ -27,5 +29,5 @@ for (const [path, source] of Object.entries(html)) {
   if (path !== '/404.html' && !source.includes(`rel="canonical" href="https://rankers.so${path}"`)) errors.push(`${path}: wrong canonical`);
   if (/[—–]/.test(source)) errors.push(`${path}: contains a dash character`);
 }
-console.log(`${pages.length} pages, ${links} internal links and assets, ${errors.length} problems`);
+console.log(`${Object.keys(html).length} pages, ${links} internal links and assets, ${errors.length} problems`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

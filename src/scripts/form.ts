@@ -3,17 +3,18 @@ const form = document.querySelector<HTMLFormElement>('#review-form');
 if (form) {
   const status = document.querySelector<HTMLElement>('#form-status')!;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const typeGroup = document.querySelector<HTMLElement>('#type-group')!;
+  const group = document.querySelector<HTMLElement>('#service-group')!;
+  const plan = document.querySelector<HTMLSelectElement>('#plan')!;
   const buttonLabel = button.textContent;
   const input = (id: string) => document.getElementById(id) as HTMLInputElement;
-  const businessType = () =>
-    form.querySelector<HTMLInputElement>('input[name="business_type"]:checked')?.value ?? '';
+  const service = () => form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.dataset.id ?? '';
 
   // Inline messages replace the browser’s own bubbles once this script is running.
   form.noValidate = true;
 
   const checks: Record<string, () => string> = {
     name: () => (input('name').value.trim() ? '' : 'Enter your name.'),
+    business: () => (input('business').value.trim() ? '' : 'Enter your business name.'),
     email: () =>
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input('email').value.trim())
         ? ''
@@ -22,15 +23,15 @@ if (form) {
       /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(input('website').value.trim())
         ? ''
         : 'Enter your website address, like yourbusiness.com.',
-    type: () => (businessType() ? '' : 'Choose a business type.'),
+    service: () => (service() ? '' : 'Choose what you need help with.'),
   };
 
   const show = (key: string): boolean => {
     const message = checks[key]();
     document.getElementById(`${key}-error`)!.textContent = message;
     const targets =
-      key === 'type'
-        ? [...typeGroup.querySelectorAll<HTMLInputElement>('input')]
+      key === 'service'
+        ? [...group.querySelectorAll<HTMLInputElement>('input')]
         : [input(key)];
     for (const target of targets) {
       if (message) target.setAttribute('aria-invalid', 'true');
@@ -42,8 +43,44 @@ if (form) {
   // After a failed attempt, clear each message as soon as the field is fixed.
   form.addEventListener('input', (event) => {
     const target = event.target as HTMLInputElement;
-    const key = target.name === 'business_type' ? 'type' : target.id;
+    const key = target.name === 'service' ? 'service' : target.id;
     if (key in checks && document.getElementById(`${key}-error`)!.textContent) show(key);
+  });
+
+  // The server prices each selection. This asks it for a fresh summary and never works out a price here.
+  let latest = 0;
+  let pending: Promise<void> = Promise.resolve();
+  const refresh = async () => {
+    const run = ++latest;
+    const old = document.querySelector<HTMLElement>('#selection')!;
+    const params = new URLSearchParams(old.dataset.query);
+    if (service() !== 'unsure' && service()) params.set('service', service());
+    if (plan.value) params.set('plan', plan.value);
+    const url = `${location.pathname}?${params}`;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('No summary');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const fresh = page.querySelector('#selection');
+      if (!fresh) throw new Error('No summary');
+      if (run !== latest) return;
+      old.replaceWith(fresh);
+      history.replaceState(null, '', url);
+    } catch {
+      // Better no summary than one for the wrong plan. The plan field still goes with the form.
+      if (run === latest) old.replaceChildren();
+    }
+  };
+  form.addEventListener('change', (event) => {
+    const target = event.target as HTMLInputElement;
+    if (target === (plan as HTMLElement)) {
+      const owner = plan.value.split('-')[0];
+      if (owner) input(`service-${owner}`).checked = true;
+      if (document.getElementById('service-error')!.textContent) show('service');
+    } else if (target.name === 'service') {
+      if (plan.value && !plan.value.startsWith(service())) plan.value = '';
+    } else return;
+    pending = refresh();
   });
 
   const fail = () => {
@@ -79,20 +116,24 @@ if (form) {
     status.replaceChildren();
     const invalid = Object.keys(checks).filter((key) => !show(key));
     if (invalid.length) {
-      input(invalid[0] === 'type' ? 'type-local' : invalid[0]).focus();
+      input(invalid[0] === 'service' ? 'service-local' : invalid[0]).focus();
       return;
     }
-
-    const data: Record<string, string> = {};
-    new FormData(form).forEach((value, key) => {
-      data[key] = String(value).trim();
-    });
-    if (!['Local service', 'Multi-location'].includes(businessType())) delete data.towns;
 
     sending = true;
     button.setAttribute('aria-disabled', 'true');
     button.textContent = 'Sending';
     try {
+      await pending;
+      const data: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => {
+        const text = String(value).trim();
+        if (text || key === 'botcheck') data[key] = text;
+      });
+      const other = { local: '#saas-fields', saas: '#local-fields', unsure: '#saas-fields, #local-fields' }[service()]!;
+      form.querySelectorAll(other).forEach((set) =>
+        set.querySelectorAll<HTMLInputElement>('[name]').forEach((field) => delete data[field.name]),
+      );
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

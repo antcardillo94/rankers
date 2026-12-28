@@ -1,91 +1,101 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Plans from '../components/Plans.astro';
+import PricingServiceTabs from '../components/PricingServiceTabs.astro';
+import PricingGrid from '../components/PricingGrid.astro';
 import Guarantees from '../components/Guarantees.astro';
 import Questions from '../components/Questions.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { offers, localOffer, growthOffer, comparison, profileNote, usd } from '../config/offers';
-import { pricingQuestions } from '../config/questions';
-import { service } from '../lib/schema';
+import { included, isService, ownership, profileNote, services, usd } from '../data/pricing';
+import { addonsFor } from '../data/addons';
+import { guaranteesFor } from '../data/guarantees';
+import { commonFaqs } from '../data/pricing-faqs';
+import { service as schema } from '../lib/schema';
 
+export const prerender = false;
+// Vercel keeps one copy per URL and clears them on every deployment.
+Astro.response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=86400');
+
+const asked = Astro.url.searchParams.get('service');
+const id = isService(asked) ? asked : 'local';
+const active = services[id];
+const inText = id === 'local' ? 'local SEO' : active.name;
 const trail = [{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing/' }];
 ---
 <Base
-  title="SEO pricing: $1,200 or $2,000 a month | Rankers.so"
-  description="Local SEO is $1,200 a month and Growth SEO is $2,000. See the full scope, the terms and every condition on both guarantees."
+  title="SEO Pricing & Monthly Packages | Rankers"
+  description="Compare monthly Local SEO and SaaS SEO plans. See what each one includes, the add-ons, the guarantees and the terms before you get in touch."
   og="pricing"
-  ogAlt="Know the price before you call. Rankers.so"
+  ogAlt="Straightforward SEO pricing. Rankers.so"
   trail={trail}
-  schema={[service(localOffer, '/pricing/'), service(growthOffer, '/pricing/')]}
+  schema={[schema('local', '/local-seo/pricing/'), schema('saas', '/saas-seo/pricing/')].filter((_, i) => (i === 0) === (id === 'local'))}
 >
-  <PageHero title="Know the price before you call" trail={trail}>
-    <p class="lead">There are two monthly plans and one rebuild price. Everything you get is on this page, including the conditions.</p>
+  <PageHero title="Straightforward SEO pricing." trail={trail}>
+    <p class="lead">Choose the type of SEO you need and compare what’s included in each monthly plan.</p>
+    <p class="lead">Every plan includes strategy, content, technical SEO, link building, citations, and reporting.</p>
   </PageHero>
 
-  <section class="section"><div class="wrap">
-    <h2 class="visually-hidden">Plans</h2>
-    <Plans />
-    <p class="free">{profileNote}</p>
-  </div></section>
-
-  <section class="section band compare">
+  <section class="section plans" id="plans">
     <div class="wrap">
-      <div class="head"><h2>Compare the plans</h2></div>
-      <table role="table">
-        <caption class="visually-hidden">Local SEO and Growth SEO compared</caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th role="columnheader" scope="col"><span class="visually-hidden">What’s included</span></th>
-            {offers.map((o) => (
-              <th role="columnheader" scope="col">{o.name}<span>{usd(o.price)} per month</span></th>
-            ))}
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          {comparison.map((row) => (
-            <tr role="row">
-              <th role="rowheader" scope="row">{row.label}</th>
-              <td role="cell">{row.local}</td>
-              <td role="cell">{row.growth}</td>
-            </tr>
+      <PricingServiceTabs active={id} />
+      <h2 class="visually-hidden">{active.name} plans</h2>
+      <PricingGrid service={id} />
+      <div class="next">
+        <p>Six months to start, then month to month. Prices are in USD. {id === 'local' && profileNote}</p>
+        <a class="more" href={active.pricingPath}>See the complete {inText} pricing page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap two">
+      <div>
+        <h2>Included in every plan</h2>
+        <ul class="ticks">{included.map((i) => <li>{i.name}</li>)}</ul>
+        <p class="muted own">{ownership}</p>
+      </div>
+      <div class="extras">
+        <h2>{active.name} add-ons</h2>
+        <ul>
+          {addonsFor(id).filter((a) => a.id !== 'rebuild-retainer').map((a) => (
+            <li><span>{a.name}</span><span>{a.from && 'From '}{usd(a.price)}{a.kind === 'monthly' ? '/month' : a.kind === 'unit' ? ` ${a.unit}` : ' one-time'}</span></li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+        <a class="more" href={`${active.pricingPath}#add-ons`}>Build an estimate</a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="guarantees">
     <div class="wrap">
-      <div class="head"><h2>Both guarantees, with every condition</h2></div>
-      <Guarantees />
+      <div class="head"><h2>{guaranteesFor(id).length > 1 ? 'Two guarantees on every local plan' : 'Try it for 30 days'}</h2></div>
+      <Guarantees service={id} />
     </div>
   </section>
 
-  <Questions title="Pricing questions" items={pricingQuestions} />
+  <Questions title="Common pricing questions" items={commonFaqs(id)} />
   <FinalCta
+    service={id}
     title="Not sure which plan fits?"
     text="Send me your website. I’ll tell you what I’d fix first and which plan covers it."
   />
 </Base>
 
 <style>
-  .free { margin-top: 20px; color: var(--muted); }
-  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  th, td { text-align: left; vertical-align: top; padding: 16px 24px; border-top: 1px solid var(--line); font-weight: 400; font-size: 16px; }
-  thead th { border-top: 0; background: var(--ink); color: #fff; font: 700 20px/1.3 var(--display); }
-  thead th span:not(.visually-hidden) { display: block; font: 400 15px/1.5 var(--body); color: var(--on-ink); }
-  thead th:first-child { width: 24%; }
-  tbody th { font: 700 17px/1.45 var(--display); }
-  td + td { border-left: 1px solid var(--line); }
-  /* On phones each row label takes its own line above the two answers. */
-  @media (max-width: 640px) {
-    table, thead, tbody, caption { display: block; }
-    tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; padding: 15px 16px; }
-    tbody tr { border-top: 1px solid var(--line); }
-    thead tr { background: var(--ink); }
-    th, td, td + td { border: 0; padding: 0; }
-    tbody th { grid-column: 1 / -1; margin-bottom: 4px; }
-    thead th:first-child { position: absolute; width: 1px; }
-  }
+  .plans { padding-top: 48px; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 40px; margin-top: 24px; }
+  .next p { max-width: 62ch; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px 80px; align-items: start; }
+  .two h2 { font-size: 32px; }
+  .two ul { margin-top: 24px; }
+  .ticks li { padding-block: 6px; }
+  .two .ticks li::before { top: 0.92em; }
+  .own { margin-top: 20px; }
+  .extras li { display: flex; justify-content: space-between; gap: 20px; padding-block: 12px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+  .extras li:last-child { border-bottom: 1px solid var(--line); }
+  .extras li span:last-child { flex: none; font-weight: 500; }
+  .extras .more { margin-top: 12px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .plans { padding-top: 28px; } }
+  @media (max-width: 420px) { .extras li { flex-direction: column; gap: 2px; } }
 </style>

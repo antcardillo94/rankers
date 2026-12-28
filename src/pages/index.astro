@@ -5,7 +5,7 @@ import MapCard from '../components/MapCard.astro';
 import SaasMap from '../components/SaasMap.astro';
 import Problems from '../components/Problems.astro';
 import Result from '../components/Result.astro';
-import Plans from '../components/Plans.astro';
+import PricingOverview from '../components/PricingOverview.astro';
 import Guarantees from '../components/Guarantees.astro';
 import Process from '../components/Process.astro';
 import Questions from '../components/Questions.astro';
@@ -129,17 +129,17 @@ const { photo, testimonials } = site;
   <section class="section" id="packages">
     <div class="wrap">
       <div class="head">
-        <h2>Two plans with the prices up front.</h2>
-        <p class="lead muted">Both start with six months, then continue month to month.</p>
+        <p class="label">SEO pricing</p>
+        <h2>How much does SEO cost?</h2>
+        <p class="lead muted">Choose the type of SEO that fits your business. Every plan includes strategy, content, technical optimization, link building, and reporting. You’ll work directly with me throughout the engagement.</p>
       </div>
-      <Plans />
-      <a class="more" href="/pricing/">Compare the plans line by line</a>
+      <PricingOverview />
     </div>
   </section>
 
   <section class="section band" id="guarantees">
     <div class="wrap">
-      <div class="head"><h2>Two guarantees, with the conditions in plain view.</h2></div>
+      <div class="head"><h2>Two guarantees, with the conditions in plain view.</h2><p class="lead muted">The money-back guarantee covers every plan. The leads guarantee is for local SEO.</p></div>
       <Guarantees />
     </div>
   </section>
@@ -194,8 +194,6 @@ const { photo, testimonials } = site;
   .services li:nth-child(odd) { padding-right: 40px; }
   .services li:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--line-dark); }
   .services li p { margin-top: 5px; color: var(--on-ink); }
-
-  #packages .more { margin-top: 16px; }
 
   .founder .btn { margin-top: 28px; }
   .founder.photo { grid-template-columns: 380px 1fr; }

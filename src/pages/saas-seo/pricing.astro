@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServicePricingPage from '../../components/ServicePricingPage.astro';
+import { fromPrice, usd } from '../../data/pricing';
+import { service } from '../../lib/schema';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'SaaS SEO', href: '/saas-seo/' }, { label: 'Pricing', href: '/saas-seo/pricing/' }];
+---
+<Base
+  title="SaaS SEO Pricing & Monthly Packages | Rankers"
+  description={`Compare SaaS SEO packages starting at ${usd(fromPrice('saas'))} per month. Get SEO strategy, technical optimization, content production, link building, and organic acquisition reporting.`}
+  og="saas-seo-pricing"
+  ogAlt="SaaS SEO pricing. Rankers.so"
+  trail={trail}
+  schema={[service('saas', '/saas-seo/pricing/')]}
+>
+  <PageHero label="SaaS SEO pricing" title="SaaS SEO packages built around customer acquisition." trail={trail}>
+    <p class="lead">Get an experienced SEO consultant responsible for the strategy, content, technical improvements, and authority building behind your organic acquisition efforts.</p>
+    <p class="lead">Every plan includes hands-on execution, monthly reporting, and direct access to me.</p>
+    <div class="actions">
+      <a class="btn" href="#plans">Compare plans</a>
+      <a class="btn ghost" href="/free-seo-review/?service=saas">Get a free SaaS SEO review</a>
+    </div>
+  </PageHero>
+  <ServicePricingPage service="saas" />
+</Base>

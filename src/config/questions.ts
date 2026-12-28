@@ -23,7 +23,7 @@ const guarantee: Question = {
   q: 'Can you guarantee rankings?',
   a: [
     "No. Nobody controls Google’s results, so be careful with anyone who says they can.",
-    "I put my own fee on the line instead. Both plans come with a 30-day money-back guarantee. Local SEO also has a performance guarantee tied to your calls and form leads, with every condition listed on the pricing page.",
+    "I put my own fee on the line instead. Every plan comes with a 30-day money-back guarantee. Local SEO plans also have a guarantee tied to your calls and form leads, with every condition listed next to it.",
   ],
 };
 
@@ -117,35 +117,8 @@ const saasReporting: Question = {
   ],
 };
 
-const whichPlan: Question = {
-  q: 'Which plan do I need?',
-  a: [
-    'Local SEO fits a service business with one location. Growth SEO fits software companies, B2B firms and anyone with several locations or a wide region.',
-    "If you’re on the line between them, ask in the free review. I’ll point you to the cheaper one if it covers what you need.",
-  ],
-};
-
-const afterTerm: Question = {
-  q: 'What happens after six months?',
-  a: ['You move to month to month at the same scope. Stay as long as it earns its keep.'],
-};
-
-const whySix: Question = {
-  q: 'Why six months?',
-  a: [
-    'New pages usually need three to five months to settle in search. Six months gives the work time to show up in your calls or demos.',
-    "You’re covered by the 30-day guarantee if you change your mind early.",
-  ],
-};
-
-const adSpend: Question = {
-  q: 'Is ad spend included?',
-  a: ["No. I do SEO only, so I don’t run ads and nothing in your fee goes to Google."],
-};
-
 export const homeQuestions = [
   reviews, selfSearch, guarantee, timing, ai, website, ownership, competitors,
 ];
 export const localQuestions = [otherTowns, access, currentAgency, competitors];
 export const saasQuestions = [lowVolume, writing, engineers, saasReporting];
-export const pricingQuestions = [whichPlan, whySix, afterTerm, adSpend, ownership];

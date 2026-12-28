@@ -1,0 +1,52 @@
+---
+// Rendered on the server from plan and add-on IDs. The hidden fields travel with the form.
+import type { Selection } from '../lib/selection';
+interface Props { selection: Selection }
+const { plan, chosen, dropped, query, title, price, monthly, oneTime, hasMonthly, hasOneTime, editHref } = Astro.props.selection;
+const show = Boolean(plan) || chosen.length > 0;
+---
+<div id="selection" data-query={query}>
+  {show && (
+    <div class="summary">
+      {plan ? (
+        <Fragment>
+          <h3>Your selected plan</h3>
+          <p class="plan"><strong>{title}</strong><span>{price}</span></p>
+        </Fragment>
+      ) : <h3>Your selected work</h3>}
+      {chosen.length > 0 && (
+        <Fragment>
+          {plan && <h4>Add-ons</h4>}
+          <ul>{chosen.map((a) => <li><span>{a.label}</span><span>{a.cost}</span></li>)}</ul>
+          <dl>
+            {hasMonthly && <div><dt>Estimated monthly total</dt><dd>{monthly}</dd></div>}
+            {hasOneTime && <div><dt>Estimated one-time total</dt><dd>{oneTime}</dd></div>}
+          </dl>
+        </Fragment>
+      )}
+      {dropped.length > 0 && <p class="note">I left out {dropped.map((a) => a.name).join(', ')} so you aren’t charged twice or for something that needs a plan or rebuild first.</p>}
+      <p class="links">
+        <a href="#plan">Change plan</a>
+        <a href={editHref}>{chosen.length ? 'Edit add-ons' : 'Add extras'}</a>
+      </p>
+      <input type="hidden" name="selected_plan" value={plan ? `${title} at ${price}` : 'No monthly plan'} />
+      {chosen.length > 0 && <input type="hidden" name="selected_add_ons" value={chosen.map((a) => `${a.label}: ${a.cost}`).join('; ')} />}
+      {hasMonthly && <input type="hidden" name="estimated_monthly_total" value={monthly} />}
+      {hasOneTime && <input type="hidden" name="estimated_one_time_total" value={oneTime} />}
+    </div>
+  )}
+</div>
+
+<style>
+  .summary { margin-top: 24px; padding: 20px 22px 10px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 4px; }
+  h3 { font: 500 16px/1.4 var(--body); letter-spacing: 0; color: var(--muted); }
+  .plan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 2px; font: 700 21px/1.4 var(--display); }
+  strong { font-weight: inherit; }
+  h4 { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 16px/1.4 var(--body); color: var(--muted); }
+  li, dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 5px; font-size: 16px; line-height: 1.45; }
+  li span:last-child, dd { flex: none; max-width: 50%; text-align: right; }
+  dl { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; }
+  .note { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .links { display: flex; gap: 24px; margin-top: 4px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; }
+</style>

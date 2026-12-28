@@ -3,10 +3,10 @@ import { createRequire } from 'node:module';
 import { readdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.env.BASE ?? 'http://localhost:4321';
-const paths = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html')).map((p) => '/' + p.replace(/index\.html$/, ''));
+const paths = readdirSync('.vercel/output/static', { recursive: true }).filter((f) => f.endsWith('.html')).map((p) => '/' + p.replace(/index\.html$/, '')).concat('/pricing/', '/pricing/?service=saas', '/free-seo-review/?plan=local-growth&addon=profile&qty-profile=2', '/free-seo-review/?plan=saas-scale&addon=digital-pr');
 const browser = await chromium.launch();
 let bad = 0;
-await Promise.all([320, 375, 390, 768, 1024, 1280, 1440, 1920].map(async (width) => {
+await Promise.all([320, 375, 390, 430, 768, 1024, 1280, 1440, 1920].map(async (width) => {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   for (const path of paths) {
     await page.goto(base + path);
@@ -20,5 +20,5 @@ await Promise.all([320, 375, 390, 768, 1024, 1280, 1440, 1920].map(async (width)
   }
 }));
 await browser.close();
-console.log(`${paths.length} pages at 8 widths, ${bad} with overflow`);
+console.log(`${paths.length} pages at 9 widths, ${bad} with overflow`);
 process.exit(bad ? 1 : 0);
