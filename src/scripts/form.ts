@@ -1,3 +1,5 @@
+import { send } from '../lib/web3forms';
+
 const form = document.querySelector<HTMLFormElement>('#review-form');
 
 if (form) {
@@ -134,14 +136,7 @@ if (form) {
       form.querySelectorAll(other).forEach((set) =>
         set.querySelectorAll<HTMLInputElement>('[name]').forEach((field) => delete data[field.name]),
       );
-      const response = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(20000),
-      });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error('Not confirmed');
+      await send(form.action, data);
       succeed();
     } catch {
       fail();

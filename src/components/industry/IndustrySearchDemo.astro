@@ -1,0 +1,112 @@
+---
+// A made-up local search. The script swaps the search and the state. Without it, the first search still shows.
+import type { Industry } from '../../data/industries/types';
+interface Props { example: Industry['example'] }
+const { example } = Astro.props;
+const { listings, searches, you } = example;
+const first = searches[0];
+const rows = [...first.rivals.map((i, at) => ({ ...listings[i], rank: at + 1, you: false })), { ...you, rank: first.now, you: true }];
+// Fixed spots on the map: three for competitors, one for the visitor.
+const pins = [[128, 126], [328, 110], [374, 164], [238, 148]];
+---
+<div class="demo mapcard" data-demo={JSON.stringify({ listings, searches, you })}>
+  <div class="map-field">
+    <svg class="map" viewBox="0 0 500 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="500" height="180" fill="#DFE7E3" />
+      <path d="M-10 168C70 150 96 128 150 132s86 40 160 34 120-26 200-20v44H-10z" fill="#C9DBE2" />
+      <path d="M286 78h72v36h-72z" fill="#CBDDD0" /><path d="M28 92h40v28H28z" fill="#CBDDD0" />
+      <g fill="none" stroke="#C6D3CD">
+        <path d="M0 40h500M0 88h500M0 126h500M52 0v180M100 0v180M150 0v180M204 0v180M268 0v180M372 0v180M440 0v180" stroke-width="5" />
+        <path d="M0 64h268M204 106h168M176 0v88M320 0v126M406 40v140M472 0v88" stroke-width="3" />
+        <path d="M-10 20C120 26 210 60 300 58s130 40 220 62" stroke-width="13" />
+      </g>
+      <g fill="none" stroke="#F3F6F4">
+        <path d="M0 40h500M0 88h500M0 126h500M52 0v180M100 0v180M150 0v180M204 0v180M268 0v180M372 0v180M440 0v180" stroke-width="3" />
+        <path d="M0 64h268M204 106h168M176 0v88M320 0v126M406 40v140M472 0v88" stroke-width="1.8" />
+      </g>
+      <path d="M-10 20C120 26 210 60 300 58s130 40 220 62" fill="none" stroke="#F6E3BE" stroke-width="9" />
+      {rows.map((row, i) => (
+        <g class:list={['pin', { mine: row.you }]} data-pin={i} transform={`translate(${pins[i].join(' ')})`}>
+          <path d="M0 0c-9-11-15-17-15-26a15 15 0 0130 0c0 9-6 15-15 26z" />
+          <text y="-20.500" text-anchor="middle">{row.rank}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="query">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6D79" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.500-4.500" /></svg>
+      <span class="text" data-query>{first.query}</span>
+      <span class="geo" data-place>{example.city}, {example.state}</span>
+    </div>
+  </div>
+
+  <div class="controls needs-js">
+    <div class="chips" role="group" aria-label="Example searches">
+      {searches.map((s, i) => <button type="button" data-search={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.query}>{s.label}</button>)}
+    </div>
+    <div class="toggle" role="group" aria-label="Example visibility">
+      <button type="button" data-state="now" aria-pressed="true">Current visibility</button>
+      <button type="button" data-state="improved" aria-pressed="false">Improved visibility</button>
+    </div>
+  </div>
+
+  <ol class="pack">
+    {rows.map((row, i) => (
+      <li class:list={['row', { mine: row.you }]} data-row={i}>
+        <span class="rank" data-rank>{row.rank}</span>
+        <span class="biz">
+          <span class="name" data-name>{row.name}</span>
+          <span class="meta"><span class="stars">★ <span data-stars>{row.stars}</span></span> · <span data-reviews>{row.reviews}</span> reviews</span>
+        </span>
+        {row.you && <span class="you">You</span>}
+      </li>
+    ))}
+  </ol>
+  <p class="says" data-says>More reviews than anyone here, but {first.rivals.length} competitors show up first.</p>
+  <p class="visually-hidden" role="status" data-status></p>
+</div>
+<p class="note">Illustrative example. Actual search results vary.</p>
+<script src="../../scripts/industry/demo.ts"></script>
+
+<style>
+  .demo { background: var(--card); color: var(--ink); border-radius: 6px; overflow: hidden; }
+  .demo :focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+  .map-field { position: relative; height: 176px; }
+  .map { width: 100%; height: 100%; }
+  .pin path { fill: var(--ink); }
+  .pin text { font: 800 14px/1 var(--display); fill: #fff; }
+  .pin.mine path { fill: var(--amber); stroke: var(--on-amber); stroke-width: 1.5; }
+  .pin.mine text { fill: var(--on-amber); }
+  .query { position: absolute; inset: 12px 12px auto; display: flex; align-items: center; gap: 10px; padding: 9px 13px; background: #fff; border-radius: 3px; box-shadow: 0 3px 10px rgb(13 26 41 / 0.14); }
+  .query svg { flex: none; }
+  .text { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .geo { margin-left: auto; padding-left: 12px; border-left: 1px solid var(--line); font: 400 12.5px/1.5 var(--mono); color: var(--muted); white-space: nowrap; max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
+
+  .controls { padding: 12px 12px 0; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  button { min-height: 44px; padding: 8px 6px 6px; font: 500 14.5px/1.2 var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; }
+  button:hover { border-color: var(--ink); }
+  .chips [aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  .toggle { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; padding: 3px; background: var(--paper); border-radius: 5px; }
+  .toggle button { min-height: 44px; background: none; border-color: transparent; font: 700 15px/1.2 var(--display); }
+  .toggle [aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+  .pack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 12px 0; }
+  .row { position: relative; display: flex; align-items: center; gap: 13px; min-height: 58px; padding: 7px 13px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+  .row.mine { z-index: 1; border-color: var(--amber); background: #FFFBF4; }
+  .rank { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding-top: 2px; border-radius: 3px; background: var(--paper); color: var(--muted); font: 800 15px/1 var(--display); }
+  .mine .rank { background: var(--amber); color: var(--on-amber); }
+  .biz { min-width: 0; flex: 1; }
+  .name, .meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font: 700 16.5px/1.3 var(--display); letter-spacing: -0.012em; }
+  .meta { font: 400 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: -0.02em; }
+  .stars { color: #8F560B; }
+  .you { flex: none; padding: 5px 8px 4px; border-radius: 2px; background: var(--ink); color: var(--amber); font: 700 13px/1.3 var(--display); }
+  .says { min-height: 52px; padding: 12px 16px 14px; font-size: 15px; line-height: 1.45; font-weight: 500; max-width: none; }
+  @media (min-width: 640px) and (max-width: 960px) { .map-field { height: 250px; } }
+  @media (max-width: 430px) {
+    .query { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 10px; padding: 7px 13px 6px; }
+    .geo { grid-column: 2; margin: 0; padding: 0; border: 0; max-width: none; }
+  }
+  @media (max-width: 350px) { .name { white-space: normal; } .row { gap: 10px; padding-inline: 10px; } .chips button { font-size: 13.5px; } }
+  .note { margin-top: 12px; font-size: 14px; color: var(--on-ink); }
+</style>

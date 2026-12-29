@@ -1,0 +1,56 @@
+---
+// The whole page for one trade. A new trade needs a data file, a share image and a page that passes the data here.
+import Base from '../../layouts/Base.astro';
+import LandingHeader from './LandingHeader.astro';
+import IndustryHero from './IndustryHero.astro';
+import IndustryBenefits from './IndustryBenefits.astro';
+import IndustryProblemSection from './IndustryProblemSection.astro';
+import IndustryServiceGrid from './IndustryServiceGrid.astro';
+import IndustryROICalculator from './IndustryROICalculator.astro';
+import IndustryDeliverables from './IndustryDeliverables.astro';
+import IndustryMonthlyReport from './IndustryMonthlyReport.astro';
+import IndustryPricing from './IndustryPricing.astro';
+import IndustryGuarantees from './IndustryGuarantees.astro';
+import IndustryProcess from './IndustryProcess.astro';
+import IndustryFounder from './IndustryFounder.astro';
+import IndustryAuditForm from './IndustryAuditForm.astro';
+import StickyCta from './StickyCta.astro';
+import Questions from '../Questions.astro';
+import { industryService } from '../../lib/schema';
+import type { Industry } from '../../data/industries/types';
+
+interface Props { industry: Industry }
+const { industry } = Astro.props;
+const { seo, slug } = industry;
+---
+<Base
+  title={seo.title}
+  description={seo.description}
+  og={slug}
+  ogAlt={seo.ogAlt}
+  trail={[{ label: 'Home', href: '/' }, { label: seo.serviceName, href: `/${slug}/` }]}
+  schema={[industryService(industry)]}
+>
+  <LandingHeader slot="header" cta="Get a free SEO audit" />
+  <div data-landing={industry.id}>
+    <IndustryHero industry={industry} />
+    <IndustryBenefits items={industry.benefits} />
+    <IndustryProblemSection problems={industry.problems} />
+    <IndustryServiceGrid services={industry.services} />
+    <IndustryROICalculator calculator={industry.calculator} />
+    <IndustryDeliverables deliverables={industry.deliverables} />
+    <IndustryMonthlyReport report={industry.report} />
+    <IndustryPricing industry={industry} />
+    <IndustryGuarantees />
+    <IndustryProcess process={industry.process} />
+    <IndustryFounder founder={industry.founder} exclusivity={industry.exclusivity} />
+    <Questions title={industry.faq.title} items={industry.faq.items} band={false} />
+    <IndustryAuditForm industry={industry} />
+  </div>
+  <StickyCta label={industry.hero.cta} />
+</Base>
+<script src="../../scripts/industry/page.ts"></script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>

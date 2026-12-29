@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro';
+import type { Industry } from '../../data/industries/types';
+interface Props { deliverables: Industry['deliverables'] }
+const { title, text, items } = Astro.props.deliverables;
+---
+<section class="section band" id="included">
+  <div class="wrap">
+    <div class="head"><h2>{title}</h2><p class="lead muted">{text}</p></div>
+    <div class="cells four">
+      {items.map((d) => (
+        <div>
+          <Icon name={d.icon} />
+          <h3>{d.name}</h3>
+          <ul>{d.list.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .four > div { padding: 26px 22px 28px; background: #fff; }
+  h3 { font-size: 19px; }
+  li { padding-block: 5px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  @media (min-width: 1025px) { h3 { min-height: 2.6em; } }
+  @media (max-width: 1024px) { .four { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) {
+    .four { grid-template-columns: minmax(0, 1fr); }
+    .four > div { display: grid; grid-template-columns: 25px 1fr; column-gap: 16px; padding: 20px; }
+    h3 { margin: 0 0 4px; }
+    ul { grid-column: 2; }
+    /* Runs the list together on phones, where eight stacked lists would be a long scroll. */
+    li { display: inline; }
+    li:not(:last-child)::after { content: ' \00b7  '; }
+  }
+</style>

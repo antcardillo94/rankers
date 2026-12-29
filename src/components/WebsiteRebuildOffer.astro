@@ -1,15 +1,21 @@
 ---
 import { rebuild } from '../data/addons';
 import { usd, type ServiceId } from '../data/pricing';
-interface Props { service?: ServiceId; heading?: 'h2' | 'h3' }
-const { service = 'local', heading: H = 'h2' } = Astro.props;
+interface Props { service?: ServiceId; heading?: 'h2' | 'h3'; title?: string; text?: string; items?: string[]; href?: string }
+const {
+  service = 'local', heading: H = 'h2',
+  title = 'Need a better website?',
+  text = 'If your existing website is difficult to navigate, outdated, or holding back your SEO, I can rebuild it alongside your search strategy.',
+  items = rebuild.included,
+  href = `/free-seo-review/?service=${service}&addon=rebuild`,
+} = Astro.props;
 ---
 <div class="rebuild" id="rebuild">
   <div class="copy">
     <p class="label">One-time project</p>
-    <H class="title">Need a better website?</H>
-    <p>If your existing website is difficult to navigate, outdated, or holding back your SEO, I can rebuild it alongside your search strategy.</p>
-    <ul class="ticks">{rebuild.included.map((i) => <li>{i}</li>)}</ul>
+    <H class="title">{title}</H>
+    <p>{text}</p>
+    <ul class="ticks">{items.map((i) => <li>{i}</li>)}</ul>
   </div>
   <div class="cost">
     <dl>
@@ -17,7 +23,7 @@ const { service = 'local', heading: H = 'h2' } = Astro.props;
       <div><dt>With a six-month SEO retainer</dt><dd>{usd(rebuild.retainerPrice)}</dd></div>
     </dl>
     <p>{rebuild.payment} Additional pages are {usd(rebuild.pagePrice)} each. Monthly plans don’t include a rebuild.</p>
-    <a class="btn ghost" href={`/free-seo-review/?service=${service}&addon=rebuild`}>Discuss a website rebuild</a>
+    <a class="btn ghost" href={href} data-rebuild>Discuss a website rebuild</a>
   </div>
 </div>
 

@@ -1,0 +1,35 @@
+---
+import PricingGrid from '../PricingGrid.astro';
+import WebsiteRebuildOffer from '../WebsiteRebuildOffer.astro';
+import { rebuild } from '../../data/addons';
+import { services } from '../../data/pricing';
+import type { Industry } from '../../data/industries/types';
+interface Props { industry: Industry }
+const { pricing, rebuild: offer } = Astro.props.industry;
+const [pages, mobile, , , revision] = rebuild.included;
+---
+<section class="section band" id="pricing" data-view="pricing_view">
+  <div class="wrap">
+    <div class="head"><p class="label">{pricing.label}</p><h2>{pricing.title}</h2><p class="lead muted">{pricing.text}</p></div>
+    <PricingGrid service="local" landing={{ audience: pricing.audience, href: '#audit' }} />
+    <div class="terms">
+      <ul>
+        <li>All plans begin with a six-month commitment and continue month to month afterward.</li>
+        <li>Backlink quantities are monthly acquisition targets. Editorial placements depend on third-party approval.</li>
+        <li>Initial citations cover relevant submissions and corrections during onboarding. Ongoing maintenance is included.</li>
+      </ul>
+      <a class="more" href={`${services.local.pricingPath}#compare`}>Compare every feature</a>
+    </div>
+    <WebsiteRebuildOffer
+      title={offer.title} text={offer.text} href="#audit"
+      items={[pages, mobile, offer.pages, 'SEO-friendly implementation', 'Contact and quote request forms', revision]}
+    />
+  </div>
+</section>
+
+<style>
+  .terms { display: grid; grid-template-columns: 1fr auto; gap: 16px 48px; align-items: end; margin-block: 28px 56px; }
+  li { max-width: 78ch; font-size: 16px; color: var(--muted); }
+  li + li { margin-top: 6px; }
+  @media (max-width: 760px) { .terms { grid-template-columns: minmax(0, 1fr); margin-bottom: 44px; } .more { justify-self: start; } }
+</style>

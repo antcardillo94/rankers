@@ -1,0 +1,125 @@
+---
+import { site } from '../../config/site';
+import { localPlans, planTitle, usd } from '../../data/pricing';
+import { campaignKeys } from '../../lib/campaign';
+import type { Industry } from '../../data/industries/types';
+interface Props { industry: Industry }
+const { industry } = Astro.props;
+const { audit } = industry;
+const includes = [...audit.includes, ...(site.auditVideo ? ['Short video walkthrough'] : [])];
+const required = [
+  ['first', 'first_name', 'First name', 'given-name', 'text'],
+  ['email', 'email', 'Email address', 'email', 'email'],
+  ['business', 'business_name', audit.businessLabel, 'organization', 'text'],
+  ['place', 'city_and_state', 'City and state', 'off', 'text'],
+] as const;
+const optional = [
+  ['phone', 'phone', 'Phone number', 'tel', 'tel'],
+  ['areas', 'service_areas', 'Primary service areas', 'off', 'text'],
+] as const;
+---
+<section class="section dark" id="audit">
+  <div class="wrap grid">
+    <div class="offer">
+      <p class="label">{audit.label}</p>
+      <h2>{audit.title}</h2>
+      <p class="lead">{audit.text}</p>
+      <h3>Your free audit includes</h3>
+      <ul class="ticks">{includes.map((i) => <li>{i}</li>)}</ul>
+      <p class="talk">Rather talk first? <a href={site.booking} data-track="booking_click">Book a strategy call</a></p>
+      <p class="talk">Not in this trade? <a href="/free-seo-review/">Ask for a general SEO review</a></p>
+    </div>
+    <div id="audit-region">
+      <form id="audit-form" action={site.form.action} method="POST" aria-labelledby="audit-form-title" data-success={audit.success} data-booking={site.booking}>
+        <h3 id="audit-form-title">Where should I look?</h3>
+        <p class="small muted">Fields are required unless they say optional.</p>
+        <input type="hidden" name="access_key" value={site.form.accessKey} />
+        <input type="hidden" name="subject" value={`New ${industry.name.toLowerCase()} SEO audit request from rankers.so`} />
+        <input type="hidden" name="from_name" value="Rankers website" />
+        <input type="hidden" name="industry" value={industry.name} />
+        <input type="hidden" name="landing_page" value={`/${industry.slug}/`} />
+        {campaignKeys.map((k) => <input type="hidden" name={k} value="" disabled />)}
+        <div class="trap" aria-hidden="true"><label for="botcheck">Leave this field empty</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <div class="chosen" id="chosen-plan" hidden><span><b></b> selected</span><button type="button">Remove</button></div>
+        <div class="pair">
+          {required.map(([id, name, label, auto, type]) => (
+            <div class="field"><label for={id}>{label}</label><input id={id} name={name} type={type} autocomplete={auto} maxlength="120" required aria-describedby={`${id}-error`} /><p class="error" id={`${id}-error`}></p></div>
+          ))}
+        </div>
+        <div class="field"><label for="website">Website <span>(optional)</span></label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" aria-describedby="website-error" /><p class="error" id="website-error"></p></div>
+
+        <details id="extras">
+          <summary>Add jobs, areas or a plan <span>(optional)</span></summary>
+          <fieldset class="field"><legend>{audit.jobsLabel}</legend><div class="jobs">{audit.jobs.map((j) => <label><input type="checkbox" name="jobs_wanted" value={j} />{j}</label>)}</div></fieldset>
+          <div class="pair">{optional.map(([id, name, label, auto, type]) => <div class="field"><label for={id}>{label}</label><input id={id} name={name} type={type} autocomplete={auto} maxlength="200" /></div>)}</div>
+          <div class="field"><label for="plan">SEO plan</label>
+            <select id="plan" name="plan"><option value="">Not sure yet</option>{localPlans.map((p) => <option value={p.id} data-name={`${planTitle(p)}, ${usd(p.price)}/month`}>{p.name}, {usd(p.price)}/month</option>)}</select>
+          </div>
+          <label class="single"><input type="checkbox" id="rebuild-interest" name="website_rebuild" value="Interested" />I’d like to talk about a website rebuild too</label>
+        </details>
+
+        <button class="btn" type="submit">{audit.cta}</button>
+        <p class="status" id="audit-status" role="alert" data-email={site.email}></p>
+        <p class="small muted after">No payment required. No obligation to sign up. <a href="/privacy/">Read the privacy page</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+<script src="../../scripts/industry/audit.ts"></script>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 72px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .label { margin-bottom: 14px; }
+  .offer .lead { margin-top: 18px; }
+  .offer h3 { margin-top: 28px; }
+  .offer .ticks { margin: 10px 0 24px; }
+  .offer li { padding-block: 5px; }
+  .offer .ticks li::before { top: 0.82em; }
+  .talk { color: var(--on-ink); }
+  .talk a { display: inline-block; padding-block: 9px; color: #fff; font-weight: 500; }
+
+  #audit-region { color: var(--ink); }
+  #audit-region :global(:focus-visible) { outline-color: var(--ink); }
+  form, #audit-region :global(.sent) { background: #fff; border-radius: 6px; padding: 34px 36px; }
+  form h3 { font-size: 26px; }
+  form .muted, #audit-region .muted { color: var(--muted); }
+  form a:hover { color: var(--ink); }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .chosen { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 4px 6px 4px 16px; background: #FFFBF4; border: 1px solid var(--amber); border-radius: 4px; }
+  .chosen[hidden] { display: none; }
+  .chosen b { font-weight: 600; }
+  .chosen button { min-height: 44px; padding: 0 12px; background: none; border: 0; font: inherit; font-size: 16px; text-decoration: underline; color: inherit; cursor: pointer; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .field { margin-top: 20px; border: 0; min-width: 0; }
+  .field > label, legend { display: block; margin-bottom: 6px; padding: 0; font-weight: 500; }
+  label span, summary span { font-weight: 400; color: var(--muted); }
+  input:not([type='checkbox']), select { display: block; width: 100%; min-height: 50px; padding: 11px 14px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--field-line); border-radius: 4px; }
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+  [aria-invalid='true'] { border-color: var(--error) !important; box-shadow: 0 0 0 1px var(--error); }
+  .error, .status { color: var(--error); font-size: 15px; font-weight: 500; line-height: 1.5; }
+  .error:not(:empty) { margin-top: 6px; }
+  .status:not(:empty) { margin-top: 14px; }
+  details { margin-top: 22px; border-block: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 6px; min-height: 54px; font-weight: 500; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; font: 400 26px/1 var(--body); }
+  details[open] summary::after { content: '\2212'; }
+  details[open] { padding-bottom: 20px; }
+  details > fieldset.field { margin-top: 6px; }
+  .jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .jobs label, .single { display: flex; align-items: center; gap: 11px; min-height: 44px; font-size: 16px; line-height: 1.3; cursor: pointer; }
+  .single { margin-top: 12px; }
+  input[type='checkbox'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .btn { width: 100%; margin-top: 24px; }
+  .btn[aria-disabled='true'] { cursor: progress; }
+  .after { margin-top: 14px; }
+  #audit-region :global(.sent h3) { font-size: 28px; }
+  #audit-region :global(.sent p) { margin-top: 10px; }
+  #audit-region :global(.sent .btn) { margin-top: 22px; }
+  #audit-region :global(.sent:focus) { outline: none; }
+  @media (max-width: 1000px) { .grid { gap: 44px; } }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { form, #audit-region :global(.sent) { padding: 24px 20px; } .pair, .jobs { grid-template-columns: minmax(0, 1fr); } }
+</style>

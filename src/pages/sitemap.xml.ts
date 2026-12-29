@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
+import { electrician } from '../data/industries/electrician';
 import { site } from '../config/site';
 import { categoriesIn, getWork, getPosts, isIndexable, lastChanged } from '../lib/content';
 
-const pages = ['/', '/local-seo/', '/local-seo/pricing/', '/saas-seo/', '/saas-seo/pricing/', '/pricing/', '/about/', '/free-seo-review/', '/privacy/'];
+const pages = ['/', '/local-seo/', '/local-seo/pricing/', `/${electrician.slug}/`, '/saas-seo/', '/saas-seo/pricing/', '/pricing/', '/about/', '/free-seo-review/', '/privacy/'];
 
 export const GET: APIRoute = async () => {
   const work = await getWork();

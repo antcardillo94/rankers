@@ -155,6 +155,14 @@ export function highlights(p: Plan): string[] {
   }[p.tier];
 }
 
+/** The card list plus the calls and reporting, for landing pages that stand on their own. */
+export function landingHighlights(p: LocalPlan): string[] {
+  const calls = `${p.calls} strategy ${p.calls === 'Biweekly' ? 'calls' : 'call'}`;
+  const extra = { starter: [calls], growth: ['Monthly competitor analysis'], scale: ['Location-specific reporting'] }[p.tier];
+  const list = highlights(p);
+  return p.tier === 'starter' ? [...list, ...extra] : [...list.slice(0, -1), ...extra, calls];
+}
+
 /** The main differences, for the short previews on the service pages. */
 export function differences(p: Plan): string[] {
   const calls = `${p.calls} strategy ${p.calls === 'Monthly' || p.calls === 'Quarterly' ? 'call' : 'calls'}`;

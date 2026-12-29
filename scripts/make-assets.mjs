@@ -22,6 +22,7 @@ const cards = {
   results: ['<em>90K → 300K+</em> monthly organic visits', 'Growth at a SaaS company while I led content'],
   pricing: ['Straightforward <em>SEO pricing</em>', 'Compare monthly plans for local businesses and SaaS'],
   'local-seo-pricing': ['Local SEO <em>pricing</em>', 'Three monthly plans for businesses that depend on local customers'],
+  'electrician-seo': ['Get more <em>electrical jobs</em> from Google.', 'SEO for electricians and electrical contractors'],
   'saas-seo-pricing': ['SaaS SEO <em>pricing</em>', 'Three monthly plans built around customer acquisition'],
   blog: ['The Rankers <em>blog</em>', 'Local and SaaS SEO, explained by Anthony'],
   about: ['I’m Anthony. I do the <em>work myself.</em>', 'Independent SEO consultant'],

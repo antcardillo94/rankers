@@ -1,0 +1,73 @@
+---
+import ProblemArt from './ProblemArt.astro';
+import type { Industry } from '../../data/industries/types';
+interface Props { problems: Industry['problems'] }
+const { title, text, items, end, cta } = Astro.props.problems;
+---
+<section class="section band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>{title}</h2><p class="lead muted">{text}</p></div>
+    <div class="problem-list" style={`--count:${items.length}`}>
+      {items.map((p, i) => (
+        <article class="problem">
+          <div class="problem-text">
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <p class="fix"><strong>What I do:</strong> {p.fix}</p>
+              {p.link && <a class="more" href={p.link.href}>{p.link.label}</a>}
+            </div>
+          </div>
+          <div class="problem-art"><ProblemArt art={p.art} alt={p.alt} /></div>
+        </article>
+      ))}
+    </div>
+    <div class="end"><p class="display">{end}</p><a class="btn" href="#audit">{cta}</a></div>
+  </div>
+</section>
+<script src="../../scripts/problems.ts"></script>
+<script src="../../scripts/industry/grid.ts"></script>
+
+<style>
+  .problem { display: grid; grid-template-columns: 46fr 54fr; column-gap: 72px; align-items: center; padding-block: 32px; }
+  .problem-art { grid-column: 1; grid-row: 1; }
+  .problem-text { grid-column: 2; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 20px; }
+  .num { display: grid; place-items: center; width: 34px; height: 34px; padding-top: 2px; border-radius: 3px; background: #E2E9E5; color: var(--muted); font: 800 16px/1 var(--display); transition: background-color 200ms, color 200ms; }
+  h3 { font-size: 25px; line-height: 1.22; letter-spacing: -0.018em; padding-top: 3px; }
+  h3 + p { margin-top: 12px; color: var(--muted); }
+  .fix { margin-top: 14px; }
+  .fix strong { font-weight: 600; }
+  .more { margin-top: 8px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 48px; padding: 28px 32px; background: var(--ink); color: #fff; border-radius: 6px; }
+  .end p { font-size: 25px; line-height: 1.25; padding-top: 4px; }
+  .end .btn:focus-visible { outline-color: var(--amber); }
+  @media (min-width: 901px) {
+    .is-live { display: grid; grid-template-columns: 46fr 54fr; grid-template-rows: repeat(var(--count), auto); column-gap: 72px; }
+    .is-live .problem { display: contents; }
+    /* Hidden rather than see-through, so nothing inside an inactive one can take focus. */
+    .is-live .problem-art { grid-row: 1 / -1; align-self: start; position: sticky; top: max(24px, calc(50vh - 305px)); opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 200ms; }
+    .is-live .problem-art :global(.art) { min-height: 610px; }
+    .is-live .is-active .problem-art { opacity: 1; visibility: visible; z-index: 1; }
+    .is-live .problem-text { padding-block: 44px; border-top: 1px solid var(--line); }
+    .is-live .problem:first-child .problem-text { border-top: 0; padding-top: 12px; }
+    .is-live .problem:last-child .problem-text { padding-bottom: 12px; }
+    .is-live .is-active .num { background: var(--amber); color: var(--on-amber); }
+  }
+  @media (max-width: 1100px) { .problem, .is-live { column-gap: 40px !important; } }
+  @media (max-width: 900px) {
+    .problem { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .problem-text, .problem-art { grid-column: 1; grid-row: auto; }
+    .problem + .problem { border-top: 1px solid var(--line); }
+    .problem:first-child { padding-top: 0; }
+    .end { margin-top: 24px; }
+  }
+  @media (max-width: 640px) {
+    .problem-text { display: block; }
+    .num { float: left; margin: 0 12px 4px 0; }
+    h3 { font-size: 22px; }
+    h3 + p { clear: both; padding-top: 12px; margin-top: 0; }
+    .end { padding: 24px 20px; }
+    .end .btn { width: 100%; }
+  }
+</style>

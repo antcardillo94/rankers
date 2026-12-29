@@ -1,7 +1,8 @@
 ---
-import { highlights, differences, planHref, services, usd, type Plan } from '../data/pricing';
-interface Props { plan: Plan; compact?: boolean; heading?: 'h2' | 'h3' }
-const { plan, compact = false, heading: H = 'h3' } = Astro.props;
+import { highlights, landingHighlights, differences, planHref, services, usd, type Plan } from '../data/pricing';
+interface Props { plan: Plan; compact?: boolean; heading?: 'h2' | 'h3'; /** Set on landing pages that have their own form. */ landing?: { audience: string; href: string } }
+const { plan, compact = false, heading: H = 'h3', landing } = Astro.props;
+const list = compact ? differences(plan) : landing && plan.service === 'local' ? landingHighlights(plan) : highlights(plan);
 const titleId = `plan-${plan.id}`;
 ---
 <article class:list={['plan', { best: plan.recommended }]} aria-labelledby={titleId}>
@@ -10,13 +11,13 @@ const titleId = `plan-${plan.id}`;
       <H id={titleId}><span class="visually-hidden">{services[plan.service].name} </span>{plan.name}</H>
       {plan.recommended && <span class="tag">Recommended</span>}
     </div>
-    <p class="who">{compact ? plan.description : plan.audience}</p>
+    <p class="who">{landing?.audience ?? (compact ? plan.description : plan.audience)}</p>
   </div>
   <p class="price"><strong>{usd(plan.price)}</strong><span>/month</span></p>
-  <ul class="ticks">{(compact ? differences(plan) : highlights(plan)).map((h) => <li>{h}</li>)}</ul>
+  <ul class="ticks">{list.map((h) => <li>{h}</li>)}</ul>
   <div class="foot">
-    <a class:list={['btn', { ghost: !plan.recommended }]} href={planHref(plan)} data-plan={plan.id} aria-label={`Get started with ${plan.name}, ${services[plan.service].name}`}>Get started with {plan.name}</a>
-    {!compact && <a class="all" href={`${services[plan.service].pricingPath}#compare`} aria-label={`See the full comparison of ${services[plan.service].name} plans, ${plan.name}`}>See the full comparison</a>}
+    <a class:list={['btn', { ghost: !plan.recommended }]} href={landing?.href ?? planHref(plan)} data-plan={plan.id} aria-label={`Get started with ${plan.name}, ${services[plan.service].name}`}>Get started with {plan.name}</a>
+    {!compact && !landing && <a class="all" href={`${services[plan.service].pricingPath}#compare`} aria-label={`See the full comparison of ${services[plan.service].name} plans, ${plan.name}`}>See the full comparison</a>}
   </div>
 </article>
 

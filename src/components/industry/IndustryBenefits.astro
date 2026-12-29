@@ -1,0 +1,52 @@
+---
+import type { Industry } from '../../data/industries/types';
+import { site } from '../../config/site';
+interface Props { items: Industry['benefits'] }
+const { localResult } = site;
+---
+<section class="strip">
+  <div class="wrap">
+    <h2 class="visually-hidden">What you get</h2>
+    <ol>
+      {Astro.props.items.map((b, i) => <li><span aria-hidden="true">{`0${i + 1}`}</span><h3>{b.title}</h3><p>{b.text}</p></li>)}
+    </ol>
+    {localResult && (
+      <div class="proof">
+        <p class="figure"><strong>{localResult.figure}</strong><span>{localResult.label}</span></p>
+        <p class="lead"><b>{localResult.title}</b> {localResult.sentence}</p>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .strip { padding-block: 48px 56px; }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+  li { padding-inline: 26px; border-left: 1px solid var(--line); }
+  li:first-child { padding-left: 0; border: 0; }
+  li:last-child { padding-right: 0; }
+  li span { font: 800 16px/1 var(--display); color: #276B4F; }
+  h3 { margin-top: 10px; }
+  li p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .proof { display: grid; grid-template-columns: auto 1fr; gap: 16px 56px; align-items: center; margin-top: 44px; padding: 28px 34px; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 6px; }
+  .figure strong { display: block; font: 750 56px/1 var(--display); letter-spacing: -0.035em; }
+  .figure span { font-size: 16px; color: var(--muted); }
+  b { font-weight: 650; }
+  @media (max-width: 960px) {
+    ol { grid-template-columns: 1fr 1fr; gap: 30px 0; }
+    li:nth-child(odd) { padding-left: 0; border: 0; }
+    li:nth-child(even) { padding-right: 0; }
+  }
+  @media (max-width: 760px) { .proof { grid-template-columns: minmax(0, 1fr); padding: 24px 22px; } }
+  @media (max-width: 560px) {
+    .strip { padding-block: 40px 44px; }
+    ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    ol li { display: grid; grid-template-columns: 34px 1fr; padding: 16px 0; border: 0; }
+    li + li { border-top: 1px solid var(--line) !important; }
+    li:first-child { padding-top: 0; }
+    li span { padding-top: 5px; }
+    h3 { margin: 0; }
+    li p { grid-column: 2; }
+    .proof { margin-top: 24px; }
+  }
+</style>

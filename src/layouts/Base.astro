@@ -83,13 +83,14 @@ const graph = {
         .menu-button { display: none !important; }
         #site-nav { display: block !important; }
         #local-fields, #saas-fields { display: block !important; }
+        .needs-js { display: none !important; }
       </style>
     </noscript>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <slot name="header"><Header /></slot>
     <main id="main" tabindex="-1">
       <slot />
     </main>

@@ -1,3 +1,4 @@
+import type { Industry } from '../data/industries/types';
 import { site } from '../config/site';
 import { lastChanged, type Post } from './content';
 import { plansFor, planTitle, services, type ServiceId } from '../data/pricing';
@@ -48,6 +49,15 @@ export const service = (id: ServiceId, path: string) => ({
       unitText: 'month',
     },
   })),
+});
+
+/** SEO sold to one trade. Rankers is the provider and the trade is the audience. */
+export const industryService = ({ slug, seo }: Industry) => ({
+  ...service('local', `/${slug}/`),
+  name: seo.serviceName,
+  description: seo.description,
+  areaServed: { '@type': 'Country', name: 'United States' },
+  audience: { '@type': 'BusinessAudience', audienceType: seo.audience },
 });
 
 export const article = (post: Post, url: string, image: string, description: string) => ({

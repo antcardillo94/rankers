@@ -27,6 +27,10 @@ interface Site {
   /** Shown at 4:5. */
   photo?: Image;
   linkedin?: string;
+  /** I take one client per trade in each area. Set to false to hide the claim on industry pages. */
+  exclusivity: boolean;
+  /** Industry audits come with a video walkthrough. */
+  auditVideo: boolean;
   testimonials: { quote: string; name: string; role: string }[];
   form: { action: string; accessKey: string };
   googleNotice: string;
@@ -53,6 +57,8 @@ export const site: Site = {
   },
   photo: undefined,
   linkedin: undefined,
+  exclusivity: true,
+  auditVideo: false,
   testimonials: [],
   form: {
     action: 'https://api.web3forms.com/submit',

@@ -1,0 +1,46 @@
+---
+import type { Industry } from '../../data/industries/types';
+interface Props { process: Industry['process'] }
+const { title, months } = Astro.props.process;
+---
+<section class="section dark" id="first-90-days">
+  <div class="wrap">
+    <div class="head"><h2>{title}</h2></div>
+    <ol class="months">
+      {months.map((m, i) => (
+        <li>
+          <p class="stop"><span>{i + 1}</span>Month {['one', 'two', 'three'][i]}</p>
+          <h3>{m.title}</h3>
+          <ul class="ticks">{m.list.map((t) => <li>{t}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <p class="after">How much gets done each month follows the quantities in your plan. On <strong>day 120</strong>, I compare your calls and form leads with your starting numbers for the lead guarantee.</p>
+  </div>
+</section>
+
+<style>
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .months > li { position: relative; }
+  .months > li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: 168px; right: -32px; height: 2px; background: repeating-linear-gradient(90deg, #5A7084 0 9px, transparent 9px 18px); }
+  .stop { display: flex; align-items: center; gap: 14px; font: 700 17px/1 var(--display); color: var(--on-ink); }
+  .stop span { display: grid; place-items: center; width: 44px; height: 44px; padding-top: 3px; border: 2px solid var(--amber); border-radius: 50%; font: 800 18px/1 var(--display); color: #fff; }
+  .months > li:last-child .stop span { background: var(--amber); color: var(--on-amber); }
+  h3 { margin-top: 20px; font-size: 23px; line-height: 1.22; }
+  .ticks { margin-top: 14px; }
+  .ticks li { padding-block: 5px; font-size: 16px; color: #D5E0E8; }
+  .ticks li::before { top: 0.8em; }
+  .after { max-width: 82ch; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line-dark); color: var(--on-ink); }
+  strong { color: #fff; font-weight: 600; }
+  @media (min-width: 901px) { h3 { min-height: 2.44em; } }
+  @media (max-width: 900px) {
+    .months { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .months > li { padding-left: 64px; }
+    .stop { min-height: 44px; }
+    .stop span { position: absolute; left: 0; }
+    .months > li:not(:last-child)::after { top: 54px; bottom: -26px; left: 21px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(#5A7084 0 9px, transparent 9px 18px); }
+    h3 { margin-top: 4px; }
+    .after { margin-top: 36px; }
+  }
+  @media (max-width: 480px) { .months > li { padding-left: 58px; } }
+</style>

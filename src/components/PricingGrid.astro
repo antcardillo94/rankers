@@ -1,10 +1,10 @@
 ---
 import PricingCard from './PricingCard.astro';
-import { plansFor, type ServiceId } from '../data/pricing';
-interface Props { service: ServiceId; compact?: boolean; heading?: 'h2' | 'h3' }
-const { service, compact, heading } = Astro.props;
+import { plansFor, type ServiceId, type Tier } from '../data/pricing';
+interface Props { service: ServiceId; compact?: boolean; heading?: 'h2' | 'h3'; landing?: { audience: Record<Tier, string>; href: string } }
+const { service, compact, heading, landing } = Astro.props;
 ---
-<div class="grid">{plansFor(service).map((plan) => <PricingCard plan={plan} compact={compact} heading={heading} />)}</div>
+<div class="grid">{plansFor(service).map((plan) => <PricingCard plan={plan} compact={compact} heading={heading} landing={landing && { audience: landing.audience[plan.tier], href: landing.href }} />)}</div>
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: 20px; }

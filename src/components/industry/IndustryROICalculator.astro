@@ -1,0 +1,106 @@
+---
+import { localPlans, usd } from '../../data/pricing';
+import { roi, show } from '../../lib/roi';
+import type { Industry } from '../../data/industries/types';
+interface Props { calculator: Industry['calculator'] }
+const { title, text, cta, defaults } = Astro.props.calculator;
+const result = show(roi(defaults));
+const fields = [
+  { id: 'revenue', label: 'Average job revenue', before: '$', value: defaults.revenue.toLocaleString('en-US') },
+  { id: 'margin', label: 'Margin after direct job costs', after: '%', value: defaults.margin },
+  { id: 'closeRate', label: 'Inquiries that become customers', after: '%', value: defaults.closeRate },
+  { id: 'jobs', label: 'Extra completed jobs per month', optional: true, value: defaults.jobs },
+];
+const [revenue, ...rest] = fields;
+---
+<section class="section dark" id="calculator">
+  <div class="wrap">
+    <div class="head"><h2>{title}</h2><p class="lead">{text}</p></div>
+    <div class="calc">
+      <form id="roi" novalidate aria-label="SEO break-even calculator">
+        <p class="hint">These starting numbers are examples. Replace them with your own.</p>
+        {[revenue, null, ...rest].map((f) => f ? (
+          <div class="field">
+            <label for={`roi-${f.id}`}>{f.label}{f.optional && <span> (optional)</span>}</label>
+            <div class="box">
+              {f.before && <span aria-hidden="true">{f.before}</span>}
+              <input id={`roi-${f.id}`} data-roi={f.id} type="text" inputmode="decimal" autocomplete="off" value={f.value} aria-describedby={`roi-${f.id}-error`} />
+              {f.after && <span aria-hidden="true">{f.after}</span>}
+            </div>
+            <p class="error" id={`roi-${f.id}-error`}></p>
+          </div>
+        ) : (
+          <fieldset class="field plans">
+            <legend>Monthly SEO investment</legend>
+            <div>
+              {localPlans.map((p) => (
+                <label><input type="radio" name="roi-plan" value={p.price} checked={p.price === defaults.investment} /><span><b>{usd(p.price)}</b>{p.name}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </form>
+      <div class="results">
+        <p class="big"><strong data-out="breakEven">{result.breakEven}</strong><span>extra completed <span data-word>jobs</span> a month would cover your SEO</span></p>
+        <dl>
+          <div><dt>Contribution per job</dt><dd data-out="perJob">{result.perJob}</dd></div>
+          <div><dt>Inquiries needed to break even</dt><dd data-out="inquiries">{result.inquiries}</dd></div>
+        </dl>
+        <h3 data-extra>If you completed {defaults.jobs} extra jobs a month</h3>
+        <dl>
+          <div><dt>Additional revenue</dt><dd data-out="extraRevenue">{result.extraRevenue}</dd></div>
+          <div><dt>Contribution after SEO cost</dt><dd data-out="net">{result.net}</dd></div>
+          <div><dt>Return on SEO investment</dt><dd data-out="returned">{result.returned}</dd></div>
+        </dl>
+        <p class="visually-hidden" role="status" data-summary></p>
+        <a class="btn" href="#audit">{cta}</a>
+      </div>
+    </div>
+    <p class="small muted note">These calculations use your assumptions and illustrate potential break-even economics. They do not predict or guarantee additional jobs, leads, or revenue. Your numbers stay in your browser.</p>
+  </div>
+</section>
+<script src="../../scripts/industry/calculator.ts"></script>
+
+<style>
+  .calc { display: grid; grid-template-columns: 1fr 1fr; background: #fff; color: var(--ink); border-radius: 6px; overflow: hidden; }
+  form, .results { padding: 34px 36px 36px; min-width: 0; }
+  .calc :focus-visible { outline-color: var(--ink); }
+  .hint { color: var(--muted); font-size: 16px; }
+  .field { margin-top: 20px; border: 0; min-width: 0; }
+  label, legend { display: block; margin-bottom: 6px; padding: 0; font-weight: 500; }
+  label > span { font-weight: 400; color: var(--muted); }
+  .box { display: flex; align-items: center; border: 1px solid var(--field-line); border-radius: 4px; background: #fff; }
+  .box:focus-within { outline: 3px solid var(--ink); outline-offset: 1px; }
+  .box:has([aria-invalid]) { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+  .box span { padding-inline: 14px; color: var(--muted); }
+  .box span + input { padding-left: 0; }
+  .box input { width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; }
+  .box input:focus { outline: none; }
+  .error { font-size: 15px; font-weight: 500; color: var(--error); }
+  .error:not(:empty) { margin-top: 6px; }
+  .plans > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .plans label { position: relative; margin: 0; }
+  .plans input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .plans label > span { display: grid; place-items: center; min-height: 62px; padding: 9px 4px 6px; border: 1px solid var(--field-line); border-radius: 4px; font-size: 15px; line-height: 1.3; }
+  .plans b { font: 750 19px/1.2 var(--display); color: var(--ink); }
+  .plans input:checked + span { background: var(--ink); border-color: var(--ink); color: #C3D3DE; }
+  .plans input:checked + span b { color: #fff; }
+  .plans input:focus-visible + span { outline: 3px solid var(--amber-deep); outline-offset: 2px; }
+
+  .results { display: flex; flex-direction: column; background: var(--paper); border-left: 1px solid var(--line); }
+  .big { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; max-width: none; font: 700 20px/1.3 var(--display); letter-spacing: -0.01em; }
+  .big strong { font: 800 92px/0.9 var(--display); letter-spacing: -0.05em; color: var(--green); padding-top: 10px; }
+  .big.text { grid-template-columns: 1fr; }
+  .big.text strong { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; color: var(--muted); }
+  .big.text > span { display: none; }
+  dl { margin-top: 18px; }
+  dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 11px 9px; border-top: 1px solid var(--line); }
+  dd { font: 750 21px/1.2 var(--display); letter-spacing: -0.015em; white-space: nowrap; }
+  h3 { margin-top: 22px; }
+  h3 + dl { margin-top: 10px; }
+  .btn { width: 100%; margin-top: auto; }
+  .btn:focus-visible { outline-color: var(--ink); }
+  .note { margin-top: 18px; max-width: 90ch; }
+  @media (max-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr); } .results { border-left: 0; border-top: 1px solid var(--line); } .btn { margin-top: 24px; } }
+  @media (max-width: 640px) { form, .results { padding: 24px 20px 26px; } .big strong { font-size: 76px; } .big { font-size: 18px; gap: 16px; } dl div { font-size: 16px; } }
+</style>

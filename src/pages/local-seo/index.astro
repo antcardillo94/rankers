@@ -53,6 +53,7 @@ const steps = [
       <div class="cells">
         {topics.map((t) => <div><Icon name={t.icon} /><h3>{t.name}</h3>{t.text.map((p) => <p>{p}</p>)}</div>)}
       </div>
+      <p class="trade">Run an electrical business? <a href="/electrician-seo/">See SEO for electricians</a></p>
     </div>
   </section>
 
@@ -115,6 +116,7 @@ const steps = [
 </Base>
 
 <style>
+  .trade { margin-top: 24px; }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: #fff; border-radius: 6px; }
   .steps li { padding: 26px 24px 28px; }
   .steps li + li { border-left: 1px solid var(--line); }

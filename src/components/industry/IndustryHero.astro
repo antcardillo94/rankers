@@ -1,0 +1,38 @@
+---
+import IndustrySearchDemo from './IndustrySearchDemo.astro';
+import type { Industry } from '../../data/industries/types';
+interface Props { industry: Industry }
+const { hero, example } = Astro.props.industry;
+---
+<section class="dark" id="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="label">{hero.label}</p>
+      <h1>{hero.before} <em>{hero.emphasis}</em> {hero.after}</h1>
+      {hero.text.map((t) => <p class="lead">{t}</p>)}
+      <div class="actions">
+        <a class="btn" href="#audit" data-track="hero_cta_click">{hero.cta}</a>
+        <a class="btn ghost" href="#how">{hero.secondary}</a>
+      </div>
+      <p class="micro">{hero.note} <strong>{hero.reassurance}</strong></p>
+    </div>
+    <div class="demo"><IndustrySearchDemo example={example} /></div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 52fr 48fr; gap: 64px; align-items: center; padding-block: 60px 72px; }
+  .grid > * { min-width: 0; }
+  h1 { margin-top: 16px; font-size: clamp(40px, 4.9vw, 66px); line-height: 1.05; letter-spacing: -0.028em; }
+  em { font-style: normal; color: var(--amber); white-space: nowrap; }
+  @media (min-width: 961px) { em { display: block; } }
+  .lead { margin-top: 20px; max-width: 54ch; }
+  .lead + .lead { margin-top: 14px; }
+  .actions { margin-top: 30px; }
+  .micro { margin-top: 24px; max-width: 52ch; font-size: 16px; color: var(--on-ink); }
+  strong { font-weight: 600; color: #fff; }
+  @media (max-width: 1100px) { .grid { gap: 40px; } }
+  @media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 48px 56px; } }
+  @media (max-width: 640px) { .grid { padding-block: 32px 44px; gap: 36px; } h1 { margin-top: 12px; } }
+  @media (max-width: 350px) { h1 { font-size: 37px; } }
+</style>

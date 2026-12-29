@@ -1,0 +1,50 @@
+---
+import { site } from '../../config/site';
+import type { Industry } from '../../data/industries/types';
+interface Props { founder: Industry['founder']; exclusivity: Industry['exclusivity'] }
+const { founder, exclusivity } = Astro.props;
+const { photo } = site;
+const facts = [
+  ['SEO experience', site.experience],
+  ...(site.localResult ? [['Electrical work', site.localResult.sentence.replace('They were', 'One electrician was')]] : []),
+  ...(site.result ? [['Content work', site.result.sentence]] : []),
+];
+---
+<section class="section band" id="about">
+  <div class="wrap">
+    <div class:list={['founder', { photo }]}>
+      {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />}
+      <div>
+        <h2>{founder.title}</h2>
+        {founder.text.map((t) => <p class="lead">{t}</p>)}
+        <a class="more" href="/about/">More about me</a>
+      </div>
+      {!photo && <dl>{facts.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>}
+    </div>
+    {site.exclusivity && (
+      <div class="area">
+        <div><h2>{exclusivity.title}</h2><p>{exclusivity.text}</p></div>
+        <a class="btn" href="#audit" data-focus="place">{exclusivity.cta}</a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .founder { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .founder.photo { grid-template-columns: 340px 1fr; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .lead { margin-top: 16px; }
+  .more { margin-top: 12px; }
+  dl { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 30px; }
+  dl div { padding-block: 20px; }
+  dl div + div { border-top: 1px solid var(--line); }
+  dt { font: 700 19px/1.3 var(--display); }
+  dd { margin-top: 4px; color: var(--muted); }
+  .area { display: grid; grid-template-columns: 1fr auto; gap: 24px 56px; align-items: center; margin-top: 64px; padding: 34px 36px; background: var(--ink); color: #fff; border-radius: 6px; }
+  .area h2 { font-size: 28px; }
+  .area p { margin-top: 10px; color: var(--on-ink); }
+  .area .btn:focus-visible { outline-color: var(--amber); }
+  @media (max-width: 900px) { .founder, .founder.photo { grid-template-columns: minmax(0, 1fr); gap: 36px; } img { max-width: 320px; } }
+  @media (max-width: 760px) { .area { grid-template-columns: minmax(0, 1fr); margin-top: 44px; padding: 26px 22px; } dl { padding-inline: 22px; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+import type { Industry } from '../../data/industries/types';
+interface Props { services: Industry['services'] }
+const { title, text, items } = Astro.props.services;
+---
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head"><h2>{title}</h2><p class="lead muted">{text}</p></div>
+    <div class="cells">
+      {items.map((s) => (
+        <div class="service">
+          <Icon name={s.icon} />
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <p class="search"><span class="visually-hidden">Example search: </span><Icon name="search" size={15} />{s.search}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service { display: flex; flex-direction: column; }
+  .service .search { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; font: 400 13.5px/1.4 var(--mono); letter-spacing: -0.02em; color: var(--ink); }
+  @media (max-width: 960px) { .cells > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 600px) {
+    .service { display: grid; grid-template-columns: 25px 1fr; column-gap: 16px; padding: 20px; }
+    .service h3 { margin: 0; }
+    .service p { grid-column: 2; }
+    .service .search { padding-top: 10px; }
+  }
+</style>
