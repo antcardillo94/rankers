@@ -10,13 +10,13 @@ export const pageLinks: NavLink[] = [
   { label: 'About', href: '/about/' },
 ];
 
-/** The main menu also points to the AI search section on the homepage. */
+/** The main menu and footer also point to the AI search section on the homepage. */
 export const headerLinks: NavLink[] = pageLinks.toSpliced(2, 0, { label: 'AI Search', href: '/#ai-search' });
 
 export const reviewLink: NavLink = { label: 'Get a free review', href: '/free-seo-review/' };
 
 export const footerLinks: NavLink[] = [
-  ...pageLinks,
+  ...headerLinks,
   { label: 'Local SEO pricing', href: '/local-seo/pricing/' },
   { label: 'SaaS SEO pricing', href: '/saas-seo/pricing/' },
   reviewLink,

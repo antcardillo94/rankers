@@ -7,6 +7,8 @@ export function readSelection(params: URLSearchParams) {
   const plan = findPlan(params.get('plan'));
   const asked = params.get('service');
   const service: ServiceId | undefined = plan?.service ?? (isService(asked) ? asked : undefined);
+  // AI search isn't a service with its own plans, so it can sit next to a plan from either one.
+  const help = asked === 'ai' ? 'ai' : service;
   const available: AddOn[] = service ? addonsFor(service) : [];
   const { selected, dropped } = settle(available, Boolean(plan), fromParams(params, available));
   const chosen = available.filter((a) => selected.has(a.id)).map((a) => {
@@ -17,7 +19,7 @@ export function readSelection(params: URLSearchParams) {
   const sum = total(available, plan?.price ?? 0, selected);
   const query = toParams(selected).toString();
   return {
-    plan, service, chosen, dropped, query,
+    plan, service, help, chosen, dropped, query,
     title: plan && planTitle(plan),
     price: plan && `${usd(plan.price)}/month`,
     monthly: amount(sum.monthly, sum.monthlyFrom),

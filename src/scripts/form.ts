@@ -77,10 +77,10 @@ if (form) {
     const target = event.target as HTMLInputElement;
     if (target === (plan as HTMLElement)) {
       const owner = plan.value.split('-')[0];
-      if (owner) input(`service-${owner}`).checked = true;
+      if (owner && service() !== 'ai') input(`service-${owner}`).checked = true;
       if (document.getElementById('service-error')!.textContent) show('service');
     } else if (target.name === 'service') {
-      if (plan.value && !plan.value.startsWith(service())) plan.value = '';
+      if (service() !== 'ai' && plan.value && !plan.value.startsWith(service())) plan.value = '';
     } else return;
     pending = refresh();
   });
@@ -132,7 +132,7 @@ if (form) {
         const text = String(value).trim();
         if (text || key === 'botcheck') data[key] = text;
       });
-      const other = { local: '#saas-fields', saas: '#local-fields', unsure: '#saas-fields, #local-fields' }[service()]!;
+      const other = { local: '#saas-fields', saas: '#local-fields', ai: '#saas-fields, #local-fields', unsure: '#saas-fields, #local-fields' }[service()]!;
       form.querySelectorAll(other).forEach((set) =>
         set.querySelectorAll<HTMLInputElement>('[name]').forEach((field) => delete data[field.name]),
       );

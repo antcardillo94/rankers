@@ -3,7 +3,7 @@
 interface Props { n: 1 | 2 | 3 | 4 | 5 | 6 | 7; saas?: boolean; /** Replaces the three made-up companies in the AI answer. */ picks?: string[] }
 const { n, saas = false, picks } = Astro.props;
 const answer = saas
-  ? { ask: 'What’s the best CRM for a small agency?', you: 'Your product', picks: [['1', 'Pipeline Desk', 'Review sites, comparisons'], ['2', 'Clientbase', 'Comparisons, own website'], ['3', 'Dealroom Lite', 'Review sites, forums']] }
+  ? { ask: 'What’s the best CRM for a small agency?', you: 'Your product', picks: [['1', 'Pipeline Desk', 'Review sites, comparisons'], ['2', 'Wrenmarch', 'Comparisons, own website'], ['3', 'Dealroom Lite', 'Review sites, forums']] }
   : { ask: 'Which HVAC company should I call?', you: 'Your business', picks: [['1', 'Summit Heating & Air', 'Trade directory, reviews'], ['2', 'Blue Door HVAC', 'Local news, own website'], ['3', 'Comfort Crew', 'Reviews, own website']] };
 picks?.forEach((name, i) => { answer.picks[i][1] = name; });
 const keywords: [string, number, number][] = saas
