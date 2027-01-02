@@ -18,6 +18,8 @@ interface Site {
   email: string;
   booking: string;
   description: string;
+  /** Shown in the footer. */
+  tagline: string;
   experience: string;
   result?: {
     sentence: string;
@@ -43,6 +45,7 @@ export const site: Site = {
   email: 'hello@rankers.so',
   booking: 'https://cal.com/anthony-cardillo',
   description: 'SEO for local service businesses and SaaS companies.',
+  tagline: 'SEO and AI search for local service businesses and SaaS companies.',
   experience: "I’ve spent the past seven years working on SEO and content for B2B SaaS.",
   result: {
     sentence:

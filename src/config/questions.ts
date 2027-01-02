@@ -43,6 +43,13 @@ const ai: Question = {
   ],
 };
 
+const aeo: Question = {
+  q: 'What are AEO and GEO?',
+  a: [
+    'AEO is answer engine optimization. GEO is generative engine optimization. Both mean helping your business show up in answers from tools like ChatGPT, Perplexity, and Google’s AI Overviews. Much of the work overlaps with SEO, so I handle them together.',
+  ],
+};
+
 const website: Question = {
   q: 'Do I need a new website?',
   a: [
@@ -118,7 +125,7 @@ const saasReporting: Question = {
 };
 
 export const homeQuestions = [
-  reviews, selfSearch, guarantee, timing, ai, website, ownership, competitors,
+  reviews, selfSearch, guarantee, timing, aeo, ai, website, ownership, competitors,
 ];
 export const localQuestions = [otherTowns, access, currentAgency, competitors];
 export const saasQuestions = [lowVolume, writing, engineers, saasReporting];

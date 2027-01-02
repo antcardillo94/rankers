@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import MapCard from '../components/MapCard.astro';
 import SaasMap from '../components/SaasMap.astro';
+import Art from '../components/Art.astro';
 import Problems from '../components/Problems.astro';
 import Result from '../components/Result.astro';
 import PricingOverview from '../components/PricingOverview.astro';
@@ -22,6 +23,10 @@ const localWork = [
 const saasWork = [
   'Technical SEO', 'Product page optimization', 'Competitor comparison pages', 'Alternative pages',
   'Commercial content strategy', 'Content refreshes', 'AI search visibility', 'Demo and signup tracking',
+];
+const aiWork = [
+  'Buyer question research', 'Pages written to answer those questions', 'Mentions on the sites AI tools cite',
+  'Consistent business details and schema', 'AI answer tracking',
 ];
 const industries = [
   { icon: 'home', name: 'Home services', text: 'Roofing, HVAC, plumbing, electrical, remodeling, restoration, and other service-area businesses.' },
@@ -49,14 +54,14 @@ const handle = [
 const { photo, testimonials } = site;
 ---
 <Base
-  title="SEO for local businesses and SaaS companies | Rankers.so"
+  title="SEO & AI Search for Local Businesses and SaaS | Rankers.so"
   description="I’m Anthony, an independent SEO consultant. I help local businesses and SaaS companies get more calls, leads and demos from Google, Maps and AI search."
 >
   <section class="dark hero">
     <div class="wrap">
-      <p class="hi">Hi, I’m Anthony, the SEO consultant behind Rankers.</p>
+      <p class="hi">Hi, I’m Anthony, the SEO and AI search consultant behind Rankers.</p>
       <h1>I help businesses get found when customers are <em>ready to buy.</em></h1>
-      <p class="lead">I help local businesses and SaaS companies get more calls, qualified leads, and demos through Google, Maps, and AI search. I handle the strategy, technical SEO, and content myself.</p>
+      <p class="lead">I help local businesses and SaaS companies get more calls, qualified leads, and demos through Google, Maps, and AI tools like ChatGPT. I handle the SEO, AEO, and GEO myself.</p>
       <div class="actions">
         <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
         <a class="btn ghost" href="#services">See how I work</a>
@@ -103,6 +108,21 @@ const { photo, testimonials } = site;
         <ul class="ticks">{saasWork.map((w) => <li>{w}</li>)}</ul>
         <a class="btn" href="/saas-seo/">Explore SaaS SEO</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="ai-search">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="label">AI search (AEO and GEO)</p>
+        <h2>Get named when buyers ask AI.</h2>
+        <p class="lead">People ask ChatGPT and Perplexity who to hire and which software to buy. The answer often names only a few companies.</p>
+        <p>I find the questions your buyers ask and check who gets named. Then I work on the pages and sources behind those answers.</p>
+        <ul class="ticks">{aiWork.map((w) => <li>{w}</li>)}</ul>
+        <p class="note">AI search work is included in every plan. Nobody can promise that ChatGPT will mention you, so I show you what changes.</p>
+        <a class="btn" href="/free-seo-review/">Check my AI visibility</a>
+      </div>
+      <div class="answer"><Art n={4} saas picks={['Fernhollow', 'Tallybrook', 'Oakmere Desk']} /></div>
     </div>
   </section>
 
@@ -202,6 +222,11 @@ const { photo, testimonials } = site;
   .copy .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 28px 0 32px; font-size: 16px; }
   .dark .copy > p:not([class]) { color: var(--on-ink); }
 
+  .copy .note { margin: -8px 0 28px; font-size: 16px; color: var(--on-ink); }
+  /* The card sits straight on the dark section, like the map card does. */
+  .answer { width: 100%; max-width: 540px; justify-self: end; }
+  .answer :global(.art) { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; }
+
   .services ul { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line-dark); }
   .services li { display: grid; grid-template-columns: 26px 1fr; gap: 20px; padding-block: 26px; border-top: 1px solid var(--line-dark); }
   .services li:nth-child(odd) { padding-right: 40px; }
@@ -221,6 +246,7 @@ const { photo, testimonials } = site;
 
   @media (max-width: 900px) {
     #saas :global(figure) { order: 1; }
+    .answer { justify-self: start; }
     .founder.photo { grid-template-columns: minmax(0, 1fr); }
     .founder img { max-width: 380px; }
   }

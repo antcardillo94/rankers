@@ -3,17 +3,20 @@ export interface NavLink {
   href: string;
 }
 
-export const headerLinks: NavLink[] = [
+export const pageLinks: NavLink[] = [
   { label: 'Local SEO', href: '/local-seo/' },
   { label: 'SaaS SEO', href: '/saas-seo/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'About', href: '/about/' },
 ];
 
+/** The main menu also points to the AI search section on the homepage. */
+export const headerLinks: NavLink[] = pageLinks.toSpliced(2, 0, { label: 'AI Search', href: '/#ai-search' });
+
 export const reviewLink: NavLink = { label: 'Get a free review', href: '/free-seo-review/' };
 
 export const footerLinks: NavLink[] = [
-  ...headerLinks,
+  ...pageLinks,
   { label: 'Local SEO pricing', href: '/local-seo/pricing/' },
   { label: 'SaaS SEO pricing', href: '/saas-seo/pricing/' },
   reviewLink,

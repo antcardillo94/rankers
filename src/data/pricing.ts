@@ -355,7 +355,7 @@ export const services: Record<ServiceId, Service> = {
     blurb: 'For service businesses that want more calls, quote requests, appointments, and customers from the areas they serve.',
     includes: [
       'Google Business Profile management', 'Local keyword and competitor research', 'Service and location pages',
-      'Local link building and citations', 'Review generation and management', 'Call and form tracking',
+      'Local link building and citations', 'Review generation and management', 'AI search monitoring', 'Call and form tracking',
     ],
     path: '/local-seo/', pricingPath: '/local-seo/pricing/',
   },

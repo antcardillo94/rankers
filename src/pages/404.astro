@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { headerLinks } from '../config/navigation';
+import { pageLinks } from '../config/navigation';
 ---
 <Base title="Page not found | Rankers.so" description="This page doesn’t exist. Links to the main pages are below." noindex>
   <section class="dark">
@@ -8,7 +8,7 @@ import { headerLinks } from '../config/navigation';
       <h1>This page doesn’t exist.</h1>
       <p class="lead">The link may be old, or the address may have a typo. Try one of these.</p>
       <ul>
-        {[{ label: 'Home', href: '/' }, ...headerLinks].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {[{ label: 'Home', href: '/' }, ...pageLinks].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
       <a class="btn" href="/free-seo-review/">Get a free SEO review</a>
     </div>
